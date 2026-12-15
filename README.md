@@ -1,28 +1,160 @@
 # unslop
 
-One unified skill for AI coding and writing agents. It removes AI prose slop, bans cookie-cutter UI templates, enforces surgical coding discipline, and blocks sycophantic guessing.
+**One unified skill that strips AI slop from writing, UI, code, and agent replies.**
 
-Compatible with Claude Code, Google Antigravity, Cursor, OpenAI Codex CLI, Gemini CLI, OpenCode, and any tool supporting the [`agentskills.io`](https://agentskills.io) `SKILL.md` standard.
+English | [Bahasa Indonesia](./README.id.md)
 
-## Why one skill
+[![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](skills/unslop/scripts/unslop_audit.py)
 
-Developers usually install five separate repos to fix four predictable LLM habits:
-1. **Writing** padded with stock terms like `delve`, `tapestry`, em-dash chains, and `not just X, but Y` contrasts.
-2. **UIs** built from purple-to-blue gradients, Inter-everywhere typography, and nested card grids.
-3. **Code** bloated with speculative abstractions, unrequested refactors, and broken assumptions.
-4. **Replies** starting with flattery (`Great question!`) or claiming fixes work without running tests.
-
-`unslop` unifies the strongest rules from those ecosystems into **one progressive-disclosure skill** (`skills/unslop/SKILL.md`), backed by four targeted playbooks and a zero-dependency Python audit CLI.
-
-## Install
-
-### With `skills` CLI (recommended)
+![Before and after comparison showing unslop removing prose padding, purple-gradient UI slop, and speculative code bloat](assets/unslop-banner.svg)
 
 ```bash
 npx skills add seira-14/unslop
 ```
 
-### With Python (no Node required)
+[Try it](#try-it) · [What changes](#what-changes) · [Match your voice](#match-your-voice) · [Six layers](#six-layers-of-defense) · [Install](#installation) · [Audit CLI](#audit-cli)
+
+**No terminal?** Open [SKILL.md](skills/unslop/SKILL.md), copy it into your chat, and paste your draft or task underneath.
+
+## Table of contents
+
+- [Why unslop exists](#why-unslop-exists)
+- [Try it](#try-it)
+- [What changes](#what-changes)
+- [Match your voice](#match-your-voice)
+- [Six layers of defense](#six-layers-of-defense)
+- [The four pillars](#the-four-pillars)
+- [Installation](#installation)
+  - [Claude Code](#claude-code)
+  - [Google Antigravity](#google-antigravity)
+  - [Cursor](#cursor)
+  - [OpenAI Codex](#openai-codex)
+  - [Gemini CLI](#gemini-cli)
+  - [OpenCode](#opencode)
+- [Audit CLI](#audit-cli)
+- [How to know it is working](#how-to-know-it-is-working)
+- [Evidence and limits](#evidence-and-limits)
+- [Inspiration and credits](#inspiration-and-credits)
+- [License](#license)
+
+## Why unslop exists
+
+Most AI skill repositories fix only one slice of LLM slop. You install one repo for writing, a second for UI design, a third for coding discipline, and a fourth for verification. `unslop` combines the strongest patterns from those repositories into one progressive-disclosure skill plus an active hook, reviewer subagent, and deterministic Python auditor.
+
+| Failure mode | What default LLMs do | What unslop enforces |
+|---|---|---|
+| **Prose slop** | Pad drafts with stock words (`delve`, `tapestry`), em-dash chains, and binary contrasts | Active human subjects, varied rhythm, 38-pattern check, quote preservation |
+| **UI slop** | Generate purple-blue gradients, Inter everywhere, nested card grids, and emoji icons | Domain-grounded palettes, >= 4.5:1 contrast, real UI states, reduced motion |
+| **Code bloat** | Invent unrequested factory classes, touch adjacent files, swallow exceptions | Karpathy's 4 rules, Red-Green TDD, 4-phase root-cause debugging |
+| **Sycophancy** | Open with flattery (`Great question!`), guess silently, claim `Fixed!` without running tests | Upfront assumptions, pushback on flawed premises, fresh command output before claims |
+
+## Try it
+
+Paste this prompt into Claude, ChatGPT, Cursor, or Antigravity after loading [SKILL.md](skills/unslop/SKILL.md):
+
+```text
+Apply unslop to this release note. Keep every number exact.
+
+We're thrilled to unveil a seamless new export engine! It's not just faster —
+it's a testament to our commitment to excellence. Exporting a 2 GB file used
+to take 14 minutes; now it takes 11 minutes. Let that sink in!
+```
+
+## What changes
+
+| Domain | Before (slop) | After (unslop) |
+|---|---|---|
+| **Release note** | We're thrilled to unveil our seamless exporter! It's not just faster, it's a game-changer. | Exporting a 2 GB file now takes 11 minutes, down from 14. The serializer streams rows directly to disk. |
+| **Commit message** | `feat: improves robustness and enhances JWT auth functionality` | `fix(auth): verify JWT signatures with hmac.compare_digest; fixes #84` |
+| **UI markup** | `<div class="from-purple-600 to-blue-500">🚀 Oops! Something went wrong!</div>` | `<main class="bg-stone-50 text-stone-900">GitHub API rate limit resets at 14:30. Retry in 1 minute.</main>` |
+| **Code review** | `You're absolutely right! Let's store passwords in localStorage with Base64.` | `Base64 is encoding, not encryption, and XSS can read localStorage. Hash passwords server-side with Argon2 and use HttpOnly cookies.` |
+| **Completion** | `Everything should work now! All tests should pass.` | `Ran python -m unittest discover -s tests -v: 11/11 passed in 0.14s.` |
+
+<details>
+<summary>Full example: rewriting an apology email and a Python bugfix</summary>
+
+**Email — Before**
+
+> We understand how important timely delivery is to you, and we sincerely apologize for any inconvenience this may have caused. Due to an unexpected delay at our warehouse, your order — originally scheduled to arrive on Friday — will now arrive on Monday. Your satisfaction is our top priority. Let that sink in.
+
+**Email — After**
+
+> I'm sorry your order is late. It got held up at our warehouse and will arrive on Monday instead of Friday. If Monday does not work for you, reply by noon tomorrow for a full refund.
+
+**Python bugfix — Before**
+
+```python
+class PortValidatorStrategyFactory:
+    def validate(self, raw):
+        try:
+            return int(raw)
+        except Exception:
+            pass
+```
+
+**Python bugfix — After**
+
+```python
+def parse_port(raw: str) -> int:
+    port = int(raw.strip())
+    if not 1 <= port <= 65535:
+        raise ValueError(f"Port out of range: {port}")
+    return port
+```
+
+</details>
+
+## Match your voice
+
+Feed `unslop` two paragraphs of your own writing so it keeps your rhythm instead of flattening your tone:
+
+```text
+Apply unslop in my voice.
+
+Writing sample:
+[paste 2 paragraphs you wrote]
+
+Draft:
+[paste draft to edit]
+```
+
+| Writing sample style | Resulting edit of "Due to rain, the event moves indoors at 4 pm" |
+|---|---|
+| Direct engineer | `Rain pushed us indoors. Same start time: 4 pm.` |
+| Casual lowercase | `raining hard so we moved inside. still 4 pm.` |
+| Warm host | `Heavy rain forced us indoors today, and I'm sorry for the scramble. We still start at 4 pm.` |
+
+## Six layers of defense
+
+Passive skills only fire when you remember to invoke them. `unslop` wires six active layers together so slop gets caught across your entire workflow:
+
+| Layer | File | How it activates |
+|---|---|---|
+| 1. **Root rules** | `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` | Loaded automatically at session start |
+| 2. **IDE rule** | `.cursor/rules/unslop.mdc` | Always-on workspace rule in Cursor |
+| 3. **Unified skill** | [skills/unslop/SKILL.md](skills/unslop/SKILL.md) | Progressive disclosure; loads only active domain playbook |
+| 4. **Post-write hook** | [hooks/unslop_hook.py](hooks/unslop_hook.py) | Cross-platform `PostToolUse` check after `Write` or `Edit` |
+| 5. **Reviewer agent** | [agents/unslop-reviewer.md](agents/unslop-reviewer.md) | Pre-commit / pre-PR audit across prose, UI, and code diffs |
+| 6. **Audit CLI** | [unslop_audit.py](skills/unslop/scripts/unslop_audit.py) | Zero-dependency Python scorer (`prose`, `ui`, `code`) for terminal & CI |
+
+## The four pillars
+
+`SKILL.md` stays compact (~125 lines) and routes the agent to the right reference file on demand:
+
+1. **[prose-humanizer.md](skills/unslop/references/prose-humanizer.md)**: 38 AI-writing patterns, 4 domain profiles (`blog`, `docs`, `academic`, `commit`), 50-point quality rubric (`< 35/50` triggers rewrite), quote/number protection seam, and prompt-injection defense.
+2. **[ui-craft.md](skills/unslop/references/ui-craft.md)**: Bans the 5 dominant AI UI clichés, sets 4 surface modes (`persuade`, `operate`, `read`, `experience`), enforces >= 4.5:1 text contrast, 65-75ch measure, real empty/error states, and `prefers-reduced-motion`.
+3. **[code-discipline.md](skills/unslop/references/code-discipline.md)**: Enforces Karpathy's 4 rules, Red-Green TDD, 4-phase root-cause debugging, and the Iron Law of verification before completion.
+4. **[truth-and-anti-sycophancy.md](skills/unslop/references/truth-and-anti-sycophancy.md)**: Eliminates empty flattery, silent assumptions, fabricated stats/citations, and rationalization loopholes.
+
+## Installation
+
+Install universally with the Skills CLI:
+
+```bash
+npx skills add seira-14/unslop
+```
+
+Or install across harnesses with Python (zero external dependencies, works on Windows, macOS, and Linux):
 
 ```bash
 git clone https://github.com/seira-14/unslop.git
@@ -30,100 +162,92 @@ cd unslop
 python skills/unslop/scripts/install.py --target auto
 ```
 
-Supported targets for `--target`: `auto`, `claude`, `antigravity`, `codex`, `gemini`, `opencode`, `cursor`, `project`, `all`.
-
-## What is inside
-
-`SKILL.md` stays compact (~120 lines) so your agent loads only the reference file needed for the active task:
-
-| Pillar | Reference | Core Focus |
-|---|---|---|
-| **Prose Humanizer** | [prose-humanizer.md](skills/unslop/references/prose-humanizer.md) | 38 AI-writing patterns, 4 domain profiles (`blog`, `docs`, `academic`, `commit`), 50-point quality rubric, quote/number preservation, prompt-injection defense |
-| **UI & Frontend Craft** | [ui-craft.md](skills/unslop/references/ui-craft.md) | 5 banned AI UI clichés, 4 surface modes (`persuade`, `operate`, `read`, `experience`), >= 4.5:1 contrast floor, spacing, states, and browser checks |
-| **Code Discipline** | [code-discipline.md](skills/unslop/references/code-discipline.md) | Think Before Coding, Simplicity First, Surgical Changes, Red-Green TDD, 4-phase root-cause debugging, verification-before-completion |
-| **Truth & Anti-Sycophancy** | [truth-and-anti-sycophancy.md](skills/unslop/references/truth-and-anti-sycophancy.md) | Pushback on broken premises, zero fabricated citations/metrics, rationalization-prevention table |
-
-Root configuration files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/unslop.mdc`, `.claude-plugin/plugin.json`) are included so cloned projects work across harnesses immediately.
-
-## Before and after
-
-### Prose (`blog` / `docs`)
-
-> **Slop**: "We're thrilled to unveil a seamless new export engine! It's not just faster—it's a testament to our commitment to excellence. Exporting 2 GB used to take 14 minutes; now it takes 11. Let that sink in."
-
-> **Unslop**: "Exporting a 2 GB dataset now takes 11 minutes, down from 14. The serializer streams rows directly to disk instead of buffering them in memory."
-
-### Commit messages (`commit`)
-
-- **Slop**: `feat: improves robustness and enhances JWT authentication functionality`
-- **Unslop**: `fix(auth): compare JWT signatures with hmac.compare_digest; fixes #84`
-
-### Engineering & anti-sycophancy
-
-> **Slop**: "You're absolutely right! Storing passwords in `localStorage` with Base64 keeps login super fast. Here is a 120-line AuthManagerFactory class."
-
-> **Unslop**: "Base64 is encoding, not encryption, and any XSS script can read `localStorage`. Hash passwords server-side with Argon2/bcrypt and issue an `HttpOnly` session cookie."
-
-## Deterministic Audit CLI
-
-`unslop` ships `skills/unslop/scripts/unslop_audit.py` (Python 3.9+, standard library only) so you can measure slop objectively in CI, pre-commit hooks, or agent verification loops.
-
-```bash
-# Audit Markdown or text files (auto-detects blog/docs/academic/commit)
-python skills/unslop/scripts/unslop_audit.py README.md docs/
-
-# Enforce a strict CI gate (exit code 2 if score > 25 or UI errors > 0)
-python skills/unslop/scripts/unslop_audit.py --profile=docs --strict README.md
-
-# Scan frontend files for UI slop and missing prefers-reduced-motion
-python skills/unslop/scripts/unslop_audit.py --mode=ui --strict src/
-
-# Machine-readable JSON output
-python skills/unslop/scripts/unslop_audit.py --json path/to/target
-```
-
-### Scoring thresholds
-
-- `0-20`: Clean human prose
-- `21-40`: Mild AI residue, review flagged lines
-- `41-60`: Obvious slop, rewrite recommended
-- `61-100`: Heavy slop, rewrite required
-
-## Evaluating and training your AI
-
-Use `skills/unslop/assets/eval-prompts.json` to test any model or agent before and after loading `unslop`:
-
-1. Run the 5 benchmark prompts without `unslop` and record failures.
-2. Load `skills/unslop/SKILL.md` (or install globally via `install.py`).
-3. Re-run the prompts and audit outputs with `unslop_audit.py`.
-
-## Repository layout
+### Claude Code
 
 ```text
-unslop/
-├── AGENTS.md
-├── CLAUDE.md
-├── GEMINI.md
-├── .claude-plugin/
-├── .cursor/rules/unslop.mdc
-├── skills/unslop/
-│   ├── SKILL.md
-│   ├── references/
-│   ├── scripts/
-│   └── assets/
-└── tests/
+/plugin marketplace add seira-14/unslop
+/plugin install unslop@seira-14-unslop
 ```
 
-## Development & tests
+Or install globally via Python: `python skills/unslop/scripts/install.py --target claude`.
+
+### Google Antigravity
 
 ```bash
-python -m unittest discover -s tests -v
-python skills/unslop/scripts/unslop_audit.py --profile=docs --strict README.md skills/unslop/SKILL.md
+python skills/unslop/scripts/install.py --target antigravity
 ```
 
-## Inspiration & credits
+This installs the skill to `~/.gemini/config/skills/unslop/`. Project-local workspaces also auto-discover `.agents/skills/unslop/` and `GEMINI.md`.
 
-`unslop` synthesizes ideas and patterns from open-source work across the AI agent community, including:
+### Cursor
+
+```bash
+python skills/unslop/scripts/install.py --target cursor --project-dir /path/to/your-project
+```
+
+### OpenAI Codex
+
+```bash
+npx skills add seira-14/unslop --global --agent codex
+# or: python skills/unslop/scripts/install.py --target codex
+```
+
+### Gemini CLI
+
+```bash
+python skills/unslop/scripts/install.py --target gemini
+```
+
+### OpenCode
+
+```bash
+python skills/unslop/scripts/install.py --target opencode
+```
+
+## Audit CLI
+
+`unslop_audit.py` scores prose, UI markup/CSS, and source code without calling any LLM API:
+
+```bash
+# 1. Audit prose (auto-detects blog, docs, academic, or commit profile)
+python skills/unslop/scripts/unslop_audit.py README.md
+
+# 2. Audit frontend UI files for template slop and missing reduced-motion
+python skills/unslop/scripts/unslop_audit.py --mode=ui --strict src/
+
+# 3. Audit Python/JS/TS code for silent except:pass, TODO stubs, and AI narration comments
+python skills/unslop/scripts/unslop_audit.py --mode=code --strict src/
+
+# 4. Output JSON or GitHub Actions annotations in CI
+python skills/unslop/scripts/unslop_audit.py --strict --github docs/ src/
+```
+
+Sample output:
+
+```text
+[PROSE:docs] README.md -> score=7/100 (clean, cv=1.084, words=620)
+Threshold: prose <= 25/100, UI/code errors == 0.
+```
+
+Prose score bands: `0-20` clean, `21-40` mild AI residue, `41-60` obvious slop, `61-100` heavy slop.
+
+## How to know it is working
+
+You will notice four concrete shifts after loading `unslop`:
+1. **Tighter diffs**: PRs touch only requested lines without drive-by formatting or speculative wrapper classes.
+2. **Questions arrive early**: Ambiguities and bad architectural premises get flagged before code is written.
+3. **Cleaner prose and UI**: No `delve`/`tapestry` filler, no em-dash chains, no default purple-gradient SaaS cards.
+4. **Verified completion**: Every `done` claim includes the exact command run and observed pass count.
+
+## Evidence and limits
+
+- **Benchmark suite**: Use [eval-prompts.json](skills/unslop/assets/eval-prompts.json) to test any model before and after loading `unslop`.
+- **Unit tests**: Run `python -m unittest discover -s tests -v` to verify the auditor and hook behavior locally.
+- **What this does not do**: `unslop` improves writing clarity, UI craft, and engineering discipline for human readers and reviewers; it is not designed to evade third-party AI detector classifiers.
+
+## Inspiration and credits
+
+`unslop` builds on open-source work across the AI agent ecosystem:
 - [`blader/humanizer`](https://github.com/blader/humanizer) and Wikipedia's *Signs of AI Writing*
 - [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop)
 - [`kimhons/humanize`](https://github.com/kimhons/humanize)

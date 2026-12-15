@@ -9,7 +9,7 @@ description: >-
   playbook.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "seira-14"
 ---
 
@@ -17,7 +17,7 @@ metadata:
 
 One skill to strip AI tropes from writing, UI, code, and reasoning.
 
-Every default LLM habit has a signature: padded prose, purple-gradient SaaS cards, speculative abstractions, sycophantic agreement, and unverified "should work" claims. This skill replaces those defaults with concrete rules, progressive reference playbooks, and a deterministic audit script.
+Every default LLM habit has a signature: padded prose, purple-gradient SaaS cards, speculative abstractions, sycophantic agreement, and unverified "should work" claims. This skill replaces those defaults with concrete rules, progressive reference playbooks, a post-write hook, a reviewer subagent, and a deterministic audit script.
 
 ## Iron Laws
 
@@ -59,7 +59,7 @@ Before writing code, prose, or UI:
 Follow the active reference playbook. Keep these quick guardrails in mind at all times:
 - **Writing**: Active voice with human actors, varied sentence lengths, concrete nouns, zero chatbot wrappers ("Great question!", "Let me know if..."), and zero fake-profound closers.
 - **UI**: One bold visual anchor per screen, readable measure (65-75ch), real contrast (>= 4.5:1 body), intentional typography, and explicit hover/focus/empty/error states.
-- **Code**: Small single-purpose functions, no speculative flags or wrapper abstractions for one-time logic, no unrequested edits to adjacent files.
+- **Code**: Small single-purpose functions, no speculative flags or wrapper abstractions for one-time logic, no unrequested edits to adjacent files, no silent `except: pass`.
 
 ### 3. Deterministic Audit & Self-Critique
 
@@ -72,7 +72,8 @@ python scripts/unslop_audit.py <file-or-dir>
 Useful options:
 - `python scripts/unslop_audit.py --profile=docs README.md`: check prose against 38 AI patterns and sentence burstiness (0-100 score; target < 20).
 - `python scripts/unslop_audit.py --mode=ui src/`: scan HTML/CSS/JSX/TSX/Vue/Svelte for UI slop tells (overused defaults, purple gradients, placeholder text, unguarded animations).
-- `python scripts/unslop_audit.py --json --strict <target>`: machine-readable report; exits non-zero if thresholds fail.
+- `python scripts/unslop_audit.py --mode=code src/`: scan Python/JS/TS/Go/Rust for silent exception swallowing, stubs, AI narration comments, and debug logs.
+- `python scripts/unslop_audit.py --json --strict --github <target>`: machine-readable or GitHub Actions output; exits non-zero if thresholds fail.
 
 Then do a 30-second manual self-audit:
 - **Prose**: "What still makes this sound generated?" Fix those spots and preserve every direct quote, number, and position.

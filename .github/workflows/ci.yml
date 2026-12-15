@@ -16,7 +16,9 @@ jobs:
           python-version: "3.11"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
-      - name: Dogfood unslop audit on repository docs
-        run: python skills/unslop/scripts/unslop_audit.py --profile=docs --strict README.md skills/unslop/SKILL.md
+      - name: Dogfood unslop prose audit on repository docs
+        run: python skills/unslop/scripts/unslop_audit.py --profile=docs --strict README.md README.id.md skills/unslop/SKILL.md
+      - name: Dogfood unslop code audit on scripts and hooks
+        run: python skills/unslop/scripts/unslop_audit.py --mode=code --strict skills/unslop/scripts/ hooks/
       - name: Verify installer dry-run
         run: python skills/unslop/scripts/install.py --target all --dry-run

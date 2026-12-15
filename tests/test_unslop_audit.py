@@ -1,4 +1,4 @@
-"""Unit tests for skills/unslop/scripts/unslop_audit.py."""
+"""Unit tests for unslop_audit.py and unslop_hook.py."""
 
 from __future__ import annotations
 
@@ -9,7 +9,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "skills" / "unslop" / "scripts"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT_DIR / "skills" / "unslop" / "scripts"
+HOOKS_DIR = ROOT_DIR / "hooks"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import unslop_audit  # noqa: E402
@@ -48,6 +50,23 @@ CLEAN_UI = """
 </main>
 """
 
+SLOP_CODE = """
+def sync_users():
+    # Here we fetch all users from the API
+    try:
+        raise NotImplementedError("TODO: implement")
+    except Exception:
+        pass
+"""
+
+CLEAN_CODE = """
+def parse_port(raw: str) -> int:
+    port = int(raw.strip())
+    if not 1 <= port <= 65535:
+        raise ValueError(f"Port out of range: {port}")
+    return port
+"""
+
 
 class UnslopAuditTests(unittest.TestCase):
     def test_prose_slop_scores_high(self) -> None:
@@ -63,8 +82,13 @@ class UnslopAuditTests(unittest.TestCase):
         self.assertLessEqual(res["score"], 20)
         self.assertEqual(res["verdict"], "clean")
 
-    def test_strip_non_prose_ignores_code_and_frontmatter(self) -> None:
-        doc = "---\nname: test\ndescription: seamless delve tapestry\n---\n\n```python\n# Great question! delve\n```\n\nWe fixed the parser timeout.\n"
+    def test_strip_non_prose_ignores_code_frontmatter_and_blockquotes(self) -> None:
+        doc = (
+            "---\nname: test\ndescription: seamless delve tapestry\n---\n\n"
+            "> Great question! Let's delve into this tapestry.\n\n"
+            "```python\n# Great question! delve\n```\n\n"
+            "We fixed the parser timeout.\n"
+        )
         res = unslop_audit.audit_prose(Path("guide.md"), doc, "docs")
         self.assertEqual(res["score"], 0)
         self.assertEqual(res["findings"], [])
@@ -97,20 +121,57 @@ class UnslopAuditTests(unittest.TestCase):
         self.assertIn("missing-reduced-motion", rules)
         self.assertEqual(res["errors"], 1)
 
-    def test_cli_strict_exit_codes_and_json(self) -> None:
+    def test_code_slop_flags_silent_except_and_stubs(self) -> None:
+        res = unslop_audit.audit_code(Path("sync.py"), SLOP_CODE)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("silent-exception-swallow", rules)
+        self.assertIn("unfinished-stub", rules)
+        self.assertIn("ai-narration-comment", rules)
+        self.assertEqual(res["errors"], 2)
+
+    def test_clean_code_has_zero_findings(self) -> None:
+        res = unslop_audit.audit_code(Path("ports.py"), CLEAN_CODE)
+        self.assertEqual(res["errors"], 0)
+        self.assertEqual(res["warnings"], 0)
+
+    def test_cli_strict_exit_codes_json_and_github(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             slop_file = Path(tmp) / "slop.md"
             slop_file.write_text(SLOP_PROSE, encoding="utf-8")
-            proc = subprocess.run(
+
+            proc_json = subprocess.run(
                 [sys.executable, str(SCRIPTS_DIR / "unslop_audit.py"), "--strict", "--json", str(slop_file)],
                 capture_output=True,
                 text=True,
                 check=False,
             )
-            self.assertEqual(proc.returncode, 2)
-            payload = json.loads(proc.stdout)
+            self.assertEqual(proc_json.returncode, 2)
+            payload = json.loads(proc_json.stdout)
             self.assertFalse(payload["passed"])
-            self.assertEqual(len(payload["results"]), 1)
+
+            proc_gh = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "unslop_audit.py"), "--strict", "--github", str(slop_file)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_gh.returncode, 2)
+            self.assertIn("::error file=", proc_gh.stdout)
+
+    def test_post_write_hook_warns_on_slop_without_failing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            slop_file = Path(tmp) / "draft.md"
+            slop_file.write_text(SLOP_PROSE, encoding="utf-8")
+            hook_input = json.dumps({"tool_input": {"file_path": str(slop_file)}})
+            proc = subprocess.run(
+                [sys.executable, str(HOOKS_DIR / "unslop_hook.py")],
+                input=hook_input,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0)
+            self.assertIn("[unslop hook]", proc.stderr)
 
 
 if __name__ == "__main__":

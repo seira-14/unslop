@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Unslop strips AI slop from prose, UI, code, and agent replies</title>
+  <desc id="desc">Comparison of default LLM output against unslop output across writing, interface code, Python code, and engineering replies.</desc>
+  <style>
+    .bg { fill: #faf7f2 }
+    .card { fill: #ffffff; stroke: #dfd7ca; stroke-width: 1.5 }
+    .divider { stroke: #e5ded2; stroke-width: 1.5 }
+    .tag { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em }
+    .before-tag { fill: #a63429 }
+    .after-tag { fill: #156649 }
+    .cat { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6c6459 }
+    .body { font: 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #26221d }
+    .mono { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #26221d }
+    .strike { fill: none; stroke: #c84538; stroke-width: 2.5; stroke-linecap: round }
+    .good { fill: none; stroke: #d3ecd9; stroke-width: 18 }
+    @media (prefers-reduced-motion: no-preference) {
+      .strike, .good { stroke-dasharray: 1; animation: sweep 9s ease-in-out infinite both }
+      .d1 { animation-delay: 0.4s }
+      .d2 { animation-delay: 0.9s }
+      .d3 { animation-delay: 1.4s }
+      .g1 { animation-delay: 2.2s }
+      .g2 { animation-delay: 2.7s }
+      @keyframes sweep {
+        0%, 6% { stroke-dashoffset: 1; opacity: 1 }
+        14%, 58% { stroke-dashoffset: 0; opacity: 1 }
+        66%, 100% { stroke-dashoffset: 0; opacity: 0 }
+      }
+    }
+  </style>
+  <rect class="bg" width="840" height="360" rx="14"/>
+  <rect class="card" x="20" y="20" width="800" height="320" rx="10"/>
+  <line class="divider" x1="138" y1="20" x2="138" y2="340"/>
+  <line class="divider" x1="20" y1="180" x2="820" y2="180"/>
+
+  <!-- BEFORE -->
+  <text class="tag before-tag" x="44" y="58">SLOP</text>
+  <text class="cat" x="44" y="84">PROSE</text>
+  <text class="cat" x="44" y="116">UI</text>
+  <text class="cat" x="44" y="148">CODE</text>
+
+  <text class="body" x="160" y="84">Great question! It's not just an update — it's a pivotal tapestry.</text>
+  <path class="strike" pathLength="1" d="M160 79L282 79"/>
+  <path class="strike d1" pathLength="1" d="M292 79L620 79"/>
+
+  <text class="mono" x="160" y="116">&lt;div class="from-purple-600 to-blue-500"&gt;🚀 Oops!&lt;/div&gt;</text>
+  <path class="strike d2" pathLength="1" d="M268 111L534 111"/>
+
+  <text class="mono" x="160" y="148">class AuthFactoryImpl: except Exception: pass  # should work!</text>
+  <path class="strike d3" pathLength="1" d="M350 143L652 143"/>
+
+  <!-- AFTER -->
+  <text class="tag after-tag" x="44" y="218">UNSLOP</text>
+  <text class="cat" x="44" y="244">PROSE</text>
+  <text class="cat" x="44" y="276">UI</text>
+  <text class="cat" x="44" y="308">CODE</text>
+
+  <path class="good g1" pathLength="1" d="M160 239L575 239"/>
+  <text class="body" x="160" y="244">Exports now finish in 11 minutes, down from 14.</text>
+
+  <path class="good g2" pathLength="1" d="M160 271L625 271"/>
+  <text class="mono" x="160" y="276">&lt;main class="bg-stone-50 text-stone-900"&gt;Retry sync&lt;/main&gt;</text>
+
+  <text class="mono" x="160" y="308">def verify_token(sig): return hmac.compare_digest(...)  # 12/12 pass</text>
+</svg>
