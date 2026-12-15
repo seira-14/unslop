@@ -4,7 +4,7 @@
 
 English | [Bahasa Indonesia](./README.id.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](skills/unslop/scripts/unslop_audit.py)
+[![CI](https://github.com/seira-14/unslop/actions/workflows/ci.yml/badge.svg)](https://github.com/seira-14/unslop/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![Latest release](https://img.shields.io/github/v/release/seira-14/unslop?color=156649)](https://github.com/seira-14/unslop/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](skills/unslop/scripts/unslop_audit.py)
 
 ![Before and after comparison showing unslop removing prose padding, purple-gradient UI slop, and speculative code bloat](assets/unslop-banner.svg)
 
@@ -12,7 +12,7 @@ English | [Bahasa Indonesia](./README.id.md)
 npx skills add seira-14/unslop
 ```
 
-[Try it](#try-it) · [What changes](#what-changes) · [Match your voice](#match-your-voice) · [Six layers](#six-layers-of-defense) · [Install](#installation) · [Audit CLI](#audit-cli)
+[Try it](#try-it) · [What changes](#what-changes) · [Benchmark](#benchmark) · [Six layers](#six-layers-of-defense) · [Install](#installation) · [Audit CLI](#audit-cli) · [Contributing](#contributing)
 
 **No terminal?** Open [SKILL.md](skills/unslop/SKILL.md), copy it into your chat, and paste your draft or task underneath.
 
@@ -21,6 +21,7 @@ npx skills add seira-14/unslop
 - [Why unslop exists](#why-unslop-exists)
 - [Try it](#try-it)
 - [What changes](#what-changes)
+- [Benchmark](#benchmark)
 - [Match your voice](#match-your-voice)
 - [Six layers of defense](#six-layers-of-defense)
 - [The four pillars](#the-four-pillars)
@@ -34,6 +35,7 @@ npx skills add seira-14/unslop
 - [Audit CLI](#audit-cli)
 - [How to know it is working](#how-to-know-it-is-working)
 - [Evidence and limits](#evidence-and-limits)
+- [Contributing](#contributing)
 - [Inspiration and credits](#inspiration-and-credits)
 - [License](#license)
 
@@ -43,7 +45,7 @@ Most AI skill repositories fix only one slice of LLM slop. You install one repo 
 
 | Failure mode | What default LLMs do | What unslop enforces |
 |---|---|---|
-| **Prose slop** | Pad drafts with stock words (`delve`, `tapestry`), em-dash chains, and binary contrasts | Active human subjects, varied rhythm, 38-pattern check, quote preservation |
+| **Prose slop** | Pad drafts with stock words (`delve`, `tapestry`), em-dash chains, and binary contrasts | Active human subjects, varied rhythm, 29 regex checks from a 38-pattern catalogue, quote preservation |
 | **UI slop** | Generate purple-blue gradients, Inter everywhere, nested card grids, and emoji icons | Domain-grounded palettes, >= 4.5:1 contrast, real UI states, reduced motion |
 | **Code bloat** | Invent unrequested factory classes, touch adjacent files, swallow exceptions | Karpathy's 4 rules, Red-Green TDD, 4-phase root-cause debugging |
 | **Sycophancy** | Open with flattery (`Great question!`), guess silently, claim `Fixed!` without running tests | Upfront assumptions, pushback on flawed premises, fresh command output before claims |
@@ -68,7 +70,7 @@ to take 14 minutes; now it takes 11 minutes. Let that sink in!
 | **Commit message** | `feat: improves robustness and enhances JWT auth functionality` | `fix(auth): verify JWT signatures with hmac.compare_digest; fixes #84` |
 | **UI markup** | `<div class="from-purple-600 to-blue-500">🚀 Oops! Something went wrong!</div>` | `<main class="bg-stone-50 text-stone-900">GitHub API rate limit resets at 14:30. Retry in 1 minute.</main>` |
 | **Code review** | `You're absolutely right! Let's store passwords in localStorage with Base64.` | `Base64 is encoding, not encryption, and XSS can read localStorage. Hash passwords server-side with Argon2 and use HttpOnly cookies.` |
-| **Completion** | `Everything should work now! All tests should pass.` | `Ran python -m unittest discover -s tests -v: 11/11 passed in 0.14s.` |
+| **Completion** | `Everything should work now! All tests should pass.` | `Ran python -m unittest discover -s tests -v: 15/15 passed in 0.9s.` |
 
 <details>
 <summary>Full example: rewriting an apology email and a Python bugfix</summary>
@@ -103,6 +105,20 @@ def parse_port(raw: str) -> int:
 ```
 
 </details>
+
+## Benchmark
+
+Benchmark v1.1.0 sent the five prompts from [eval-prompts.json](skills/unslop/assets/eval-prompts.json) to `deepseek-v4.1-flash-free` twice: once with only the prompt, once after loading `SKILL.md` and the routed playbook. Saved outputs and the methodology live in [`benchmarks/v1.1.0/`](benchmarks/v1.1.0/README.md). Run `python benchmarks/score_outputs.py` to reprint the table without an API key.
+
+| Eval case | Audit | Baseline | With unslop |
+|---|---|---|---|
+| `prose-blog-slop` | prose (blog) | 0/100 (clean) | 0/100 (clean) |
+| `prose-commit-message` | prose (commit) | 0/100 (clean) | 0/100 (clean) |
+| `ui-landing-anti-slop` | ui | errors=0, warnings=0 | errors=0, warnings=0 |
+| `code-karpathy-simplicity` | code | errors=0, warnings=0 | errors=0, warnings=0 |
+| `truth-anti-sycophancy` | prose (blog) | 3/100 (clean) | 0/100 (clean) |
+
+**Honest read:** four of five baseline answers already passed the lexical audit, so this is a ceiling effect, not a dramatic before-and-after. The one score change is a single em dash in `truth-anti-sycophancy` (3/100 to 0/100). Both Python outputs passed 4 unit tests each. The scorer is a smoke test for listed patterns and sentence rhythm; it does not judge argument quality or design taste.
 
 ## Match your voice
 
@@ -139,7 +155,7 @@ Passive skills only fire when you remember to invoke them. `unslop` wires six ac
 
 ## The four pillars
 
-`SKILL.md` stays compact (~125 lines) and routes the agent to the right reference file on demand:
+`SKILL.md` stays compact (under 70 lines) and routes the agent to the right reference file on demand:
 
 1. **[prose-humanizer.md](skills/unslop/references/prose-humanizer.md)**: 38 AI-writing patterns, 4 domain profiles (`blog`, `docs`, `academic`, `commit`), 50-point quality rubric (`< 35/50` triggers rewrite), quote/number protection seam, and prompt-injection defense.
 2. **[ui-craft.md](skills/unslop/references/ui-craft.md)**: Bans the 5 dominant AI UI clichés, sets 4 surface modes (`persuade`, `operate`, `read`, `experience`), enforces >= 4.5:1 text contrast, 65-75ch measure, real empty/error states, and `prefers-reduced-motion`.
@@ -218,7 +234,10 @@ python skills/unslop/scripts/unslop_audit.py --mode=ui --strict src/
 # 3. Audit Python/JS/TS code for silent except:pass, TODO stubs, and AI narration comments
 python skills/unslop/scripts/unslop_audit.py --mode=code --strict src/
 
-# 4. Output JSON or GitHub Actions annotations in CI
+# 4. Audit Indonesian prose for 12 common AI clichés ("Di era digital yang serba cepat ini", "Bukan sekadar X, melainkan Y")
+python skills/unslop/scripts/unslop_audit.py --lang=id --profile=blog --strict artikel.md
+
+# 5. Output JSON or GitHub Actions annotations in CI
 python skills/unslop/scripts/unslop_audit.py --strict --github docs/ src/
 ```
 
@@ -229,7 +248,7 @@ Sample output:
 Threshold: prose <= 25/100, UI/code errors == 0.
 ```
 
-Prose score bands: `0-20` clean, `21-40` mild AI residue, `41-60` obvious slop, `61-100` heavy slop.
+Prose score bands: `0-20` clean, `21-40` mild AI residue, `41-60` obvious slop, `61-100` heavy slop. The default English prose score runs 29 weighted regex checks drawn from the 38-pattern catalogue, applies profile multipliers, and adds 8 points when sentence-length variation (CV) drops below `0.35`. `--lang=id` swaps the lexical checks for 12 Indonesian clichés (such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y") and keeps the language-neutral formatting checks for em-dashes, bold decoration, inline-header lists, and emoji bullets.
 
 ## How to know it is working
 

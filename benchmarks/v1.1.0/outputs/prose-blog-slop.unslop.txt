@@ -1,0 +1,1 @@
+Our new export engine is live. Exporting a 2 GB dataset now takes 11 minutes instead of 14. If you export datasets that size regularly, that's 3 minutes back each time.

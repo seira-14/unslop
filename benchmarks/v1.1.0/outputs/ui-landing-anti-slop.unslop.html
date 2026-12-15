@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roti Pagi | Sourdough Sekolea, Bandung</title>
+<meta name="description" content="Sourdough kampung dari Sekolea, Bandung. Difermentasi 18 jam, dipanggang sebelum matahari terbit, siap diambil Rabu dan Sabtu pagi.">
+<meta name="theme-color" content="#0d2a25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--dawn:#0d2a25;--mist:#e7ede2;--paper:#f7f1e2;--ink:#15211c;--ink-soft:#4d5c53;--crust:#e7a33c;--crust-hi:#f1b251;--crust-shadow:#965610;--crust-text:#854a0e;--butter:#f3cf7c;--line-d:rgba(247,241,226,.16);--line-l:rgba(21,33,28,.16);--disp:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Plus Jakarta Sans","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dawn);color:var(--paper);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit}
+::selection{background:var(--crust);color:var(--ink)}
+:focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+.hero-shell :focus-visible,.order__aside :focus-visible{outline-color:var(--butter)}
+.pricing :focus-visible,.details :focus-visible,.order__main :focus-visible{outline-color:var(--dawn)}
+.skip{position:fixed;top:12px;left:12px;z-index:60;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;transform:translateY(-180%);transition:transform .2s}
+.skip:focus{transform:none}
+.wrap{width:min(100% - 48px,1240px);margin-inline:auto}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--paper);text-decoration:none;border-radius:8px}
+.brand__mark{width:38px;height:38px;flex:none}
+.brand__text{font-family:var(--disp);font-weight:800;font-size:1.58rem;letter-spacing:-.03em;line-height:1}
+.mark-sun{fill:var(--crust)}
+.mark-score{stroke:var(--dawn)}
+.mark-ray,.mark-horizon{stroke:var(--butter);fill:none;stroke-linecap:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:16px 24px;border:1.5px solid transparent;border-radius:999px;font-weight:700;font-size:.95rem;line-height:1;text-decoration:none;cursor:pointer;transition:transform .18s,background-color .18s,color .18s,border-color .18s,box-shadow .18s,opacity .18s}
+.btn svg{flex:none}
+.btn:disabled,.btn.is-loading{opacity:.6;cursor:not-allowed}
+.btn--small{padding:12px 19px;font-size:.88rem}
+.btn--wide{width:100%}
+.btn--sun{background:var(--crust);color:var(--ink);box-shadow:0 4px 0 var(--crust-shadow)}
+.btn--sun:hover{background:var(--crust-hi);transform:translateY(-2px);box-shadow:0 6px 0 var(--crust-shadow)}
+.btn--sun:active{transform:translateY(2px);box-shadow:0 2px 0 var(--crust-shadow)}
+.btn--outline{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn--outline:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.btn.is-loading,.btn.is-loading:hover{transform:none}
+.spinner{display:none;width:15px;height:15px;border:2px solid rgba(21,33,28,.25);border-top-color:var(--ink);border-radius:50%;animation:spin .7s linear infinite}
+.btn.is-loading .spinner{display:inline-block}
+
+/* Hero */
+.hero-shell{position:relative;overflow:hidden;padding-bottom:104px;background:radial-gradient(680px 520px at 82% 22%,rgba(231,163,60,.15),transparent 68%),radial-gradient(760px 540px at 4% 92%,rgba(47,105,86,.42),transparent 72%),var(--dawn)}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 10px;position:relative;z-index:5}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{color:#c9d6cc;text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 0;border-bottom:1.5px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover{color:var(--paper);border-bottom-color:var(--butter)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.menu-toggle{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line-d);background:transparent;color:var(--paper);cursor:pointer;padding:0;place-items:center;transition:background-color .18s,border-color .18s}
+.menu-toggle:hover{background:rgba(247,241,226,.08);border-color:rgba(247,241,226,.4)}
+.menu-toggle__lines{display:grid;gap:5px;width:18px}
+.menu-toggle__lines span{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .2s}
+.menu-toggle[aria-expanded="true"] .menu-toggle__lines span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .menu-toggle__lines span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mobile-nav{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5.5vw,84px);align-items:center;padding-top:clamp(28px,3.6vw,52px);padding-bottom:66px}
+.hero__copy{position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:9px;margin:0 0 24px;color:var(--butter);font-size:.88rem;font-weight:600}
+.kicker svg{flex:none}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(3rem,6.15vw,5.6rem);line-height:.9;letter-spacing:-.035em;margin:0;color:var(--paper)}
+.hero h1 .line{display:block;animation:rise .72s cubic-bezier(.2,.72,.2,1) both}
+.hero h1 .line:nth-child(2){animation-delay:.08s}
+.hero h1 .line:nth-child(3){animation-delay:.16s;color:var(--crust)}
+.hero__lead{margin:28px 0 0;max-width:48ch;color:#c6d5ca;font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.72}
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px}
+.hero__link{display:inline-flex;align-items:center;gap:8px;padding:12px 2px;color:var(--paper);font-size:.95rem;font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(247,241,226,.35);transition:color .18s,border-color .18s}
+.hero__link:hover{color:var(--butter);border-bottom-color:var(--butter)}
+.hero__link svg{transition:transform .18s}
+.hero__link:hover svg{transform:translateY(2px)}
+.hero__status{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:26px 0 0;color:#a9bdb1;font-size:.85rem}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--crust);box-shadow:0 0 0 4px rgba(231,163,60,.18);flex:none}
+.hero__status strong{color:var(--paper);font-weight:600}
+.stage{position:relative;z-index:1;justify-self:end;width:min(100%,470px);padding-top:24px;animation:stageIn .9s .12s cubic-bezier(.2,.72,.2,1) both}
+.stage__sun{position:absolute;top:-8px;right:-34px;width:236px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#f7c770,var(--crust) 68%);z-index:0}
+.stage__frame{position:relative;z-index:1;margin-left:26px;aspect-ratio:4/4.78;border-radius:250px 250px 26px 26px;overflow:hidden;background:#1d2b25;outline:1px solid rgba(247,241,226,.14);outline-offset:-1px}
+.stage__frame img{width:100%;height:100%;object-fit:cover;object-position:52% 58%;filter:saturate(.92) contrast(1.06) brightness(.94)}
+.stage__frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,42,37,.08),rgba(13,42,37,0) 38%,rgba(8,26,22,.62));pointer-events:none}
+.stage__note{position:absolute;z-index:2;right:22px;bottom:22px;margin:0;color:var(--paper);font-size:.74rem;line-height:1.4;text-align:right;text-shadow:0 1px 10px rgba(5,18,15,.7)}
+.stage__note span{display:block;font-family:var(--disp);font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.seal{position:absolute;z-index:3;top:10px;left:-4px;width:112px;height:112px;transform:rotate(-10deg);filter:drop-shadow(4px 5px 0 rgba(5,18,15,.45))}
+.seal svg{display:block;width:100%;height:100%}
+.batch-tag{position:absolute;z-index:4;left:-8px;bottom:-24px;width:232px;padding:15px 18px 16px;background:var(--paper);color:var(--ink);border-radius:4px 16px 16px 16px;transform:rotate(-3.5deg);box-shadow:6px 7px 0 rgba(5,18,15,.5)}
+.batch-tag__top{display:flex;justify-content:space-between;gap:10px;padding-bottom:9px;margin-bottom:10px;border-bottom:1.5px dashed rgba(21,33,28,.24);font-size:.72rem;font-weight:700;color:var(--ink-soft)}
+.batch-tag__name{font-family:var(--disp);font-size:1.38rem;font-weight:700;letter-spacing:-.025em;line-height:1;margin:0 0 10px}
+.batch-tag__bottom{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.bake-log{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,3fr);gap:clamp(24px,4vw,56px);align-items:start;padding-top:24px;border-top:1px solid var(--line-d);position:relative;z-index:2}
+.bake-log__label{margin:0;color:#a9bdb1;font-size:.82rem;line-height:1.55}
+.bake-log__label strong{display:block;color:var(--paper);font-family:var(--disp);font-size:1.05rem;font-weight:600;line-height:1.25;margin-bottom:3px}
+.bake-log__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.bake-log__list li{display:flex;flex-direction:column;gap:3px;padding-left:16px;border-left:1px solid var(--line-d)}
+.bake-log__list li:first-child{padding-left:0;border-left:0}
+.bake-log__time{font-family:var(--disp);font-weight:700;font-size:1.05rem;line-height:1.2;color:var(--butter);font-variant-numeric:tabular-nums}
+.bake-log__what{font-size:.82rem;line-height:1.45;color:#b3c5ba}
+
+/* Pricing */
+.pricing{position:relative;z-index:3;margin-top:-46px;padding:clamp(64px,6.4vw,94px) 0 clamp(56px,6vw,80px);background:var(--mist);color:var(--ink);border-radius:42px 42px 0 0}
+.pricing__head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(44px,5vw,66px)}
+.kicker-dark{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;color:var(--crust-text);font-size:.86rem;font-weight:700}
+.pricing h2{font-family:var(--disp);font-weight:700;font-size:clamp(2.3rem,4.45vw,4.05rem);line-height:.98;letter-spacing:-.035em;margin:0;color:var(--ink)}
+.pricing h2 span{display:block}
+.pricing__intro p{margin:0;color:var(--ink-soft);font-size:1rem;line-height:1.7;max-width:44ch}
+.pricing__intro .micro{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-l);font-size:.84rem;line-height:1.6;color:#5c6a61}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.plan{display:flex;flex-direction:column;min-width:0;padding:36px 34px 38px}
+.plan--quiet:first-child{padding-left:0;padding-right:38px;border-right:1.5px dashed rgba(21,33,28,.24)}
+.plan--quiet:last-child{padding-left:38px;padding-right:0;border-left:1.5px dashed rgba(21,33,28,.24)}
+.plan--featured{position:relative;z-index:1;margin:-22px 0;padding:40px 36px;background:var(--dawn);color:var(--paper);border-radius:26px;box-shadow:8px 9px 0 #b7c4b5}
+.plan__badge{position:absolute;top:-15px;left:34px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;background:var(--crust);color:var(--ink);border-radius:999px;font-size:.74rem;font-weight:700;line-height:1;box-shadow:3px 3px 0 rgba(5,18,15,.28);white-space:nowrap}
+.plan__name{font-family:var(--disp);font-weight:700;font-size:clamp(1.45rem,1.9vw,1.72rem);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px}
+.plan__for{margin:0;font-size:.9rem;line-height:1.55;color:var(--ink-soft);max-width:30ch}
+.plan--featured .plan__for{color:#b9c9be}
+.plan__price{display:flex;align-items:baseline;gap:6px;margin:26px 0 8px;font-family:var(--disp);font-weight:800;font-size:clamp(2.5rem,3.7vw,3.55rem);line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.plan__cur{font-size:.4em;font-weight:700;letter-spacing:0;transform:translateY(-.12em)}
+.plan--featured .plan__price{color:var(--butter)}
+.plan__unit{margin:0 0 24px;font-size:.84rem;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.plan--featured .plan__unit{color:#b9c9be}
+.plan__save{margin:-14px 0 22px;font-size:.82rem;font-weight:700;color:var(--butter)}
+.plan__features{list-style:none;margin:0 0 30px;padding:22px 0 0;border-top:1px solid var(--line-l);display:grid;gap:12px;flex:1;align-content:start}
+.plan__features li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start;font-size:.9rem;line-height:1.55;color:#34433a}
+.plan__features svg{width:16px;height:16px;margin-top:4px;color:var(--crust-text)}
+.plan--featured .plan__features{border-top-color:var(--line-d)}
+.plan--featured .plan__features li{color:#d6e0d8}
+.plan--featured .plan__features svg{color:var(--butter)}
+.plan__cta{margin-top:auto}
+.pricing__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;margin:34px 0 0;color:#536158;font-size:.86rem;line-height:1.6}
+.pricing__foot p{margin:0}
+.pricing__foot a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--crust-text);text-underline-offset:4px}
+.pricing__foot a:hover{color:var(--crust-text)}
+
+/* Pickup + FAQ */
+.details{padding:0 0 clamp(64px,6vw,88px);background:var(--mist);color:var(--ink)}
+.details__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,88px);padding-top:clamp(52px,5vw,72px);border-top:1.5px solid var(--line-l)}
+.details__title{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;max-width:15ch}
+.details__lead{margin:0 0 24px;max-width:46ch;color:var(--ink-soft);font-size:.97rem;line-height:1.72}
+.hours{margin:0 0 22px;border-top:1px solid var(--line-l)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line-l)}
+.hours dt{font-size:.86rem;font-weight:700;color:var(--ink)}
+.hours dd{margin:0;font-size:.86rem;color:var(--ink-soft);text-align:right;font-variant-numeric:tabular-nums}
+.pickup__note{margin:0;padding:14px 16px;background:rgba(21,33,28,.055);border-radius:12px;font-size:.85rem;line-height:1.6;color:#34433a;max-width:46ch}
+.faq__list{border-top:1.5px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line-l)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px 0;font-family:var(--disp);font-weight:600;font-size:clamp(1.08rem,1.5vw,1.22rem);line-height:1.3;letter-spacing:-.015em;color:var(--ink);transition:color .18s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--crust-text)}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;display:grid;place-items:center;border:1.5px solid rgba(21,33,28,.3);border-radius:50%;font-family:var(--body);font-size:1.05rem;font-weight:600;line-height:1;color:var(--ink);transition:background-color .18s,color .18s}
+.faq details[open] summary::after{content:"−";background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.faq details p{margin:0 0 22px;padding-right:44px;max-width:64ch;color:var(--ink-soft);font-size:.94rem;line-height:1.72}
+
+/* Footer */
+.site-footer{background:var(--dawn);color:var(--paper);padding:clamp(56px,6vw,76px) 0 28px}
+.footer__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,5vw,72px);padding-bottom:48px;border-bottom:1px solid var(--line-d)}
+.brand--footer .brand__text{font-size:2.4rem}
+.footer__tagline{margin:18px 0 0;color:#b3c5ba;max-width:26ch;font-size:.95rem;line-height:1.65}
+.footer__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.footer__cols h3{font-family:var(--body);font-size:.78rem;font-weight:700;color:var(--butter);margin:0 0 12px;letter-spacing:.01em}
+.footer__cols p{margin:0;color:#c6d5ca;font-size:.88rem;line-height:1.7}
+.footer__cols a{color:var(--paper);text-decoration:underline;text-decoration-color:rgba(247,241,226,.4);text-underline-offset:3px}
+.footer__cols a:hover{color:var(--butter);text-decoration-color:var(--butter)}
+.footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;color:#8fa69a;font-size:.78rem;line-height:1.6}
+.footer__bottom p{margin:0}
+
+/* Order dialog */
+.order{width:min(920px,calc(100% - 32px));max-width:none;border:0;padding:0;background:transparent;color:var(--ink);overflow:visible}
+.order::backdrop{background:rgba(8,24,20,.76)}
+.order[open]{animation:orderIn .22s ease-out}
+.order__panel{display:grid;grid-template-columns:.82fr 1fr;background:var(--paper);border-radius:26px;overflow:hidden;position:relative;max-height:calc(100dvh - 24px);box-shadow:12px 14px 0 rgba(8,24,20,.38)}
+.order__close{position:absolute;top:18px;right:18px;z-index:5;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(21,33,28,.25);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background-color .18s,color .18s}
+.order__close:hover{background:var(--ink);color:var(--paper)}
+.order__aside{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:36px 32px;background:var(--dawn);color:var(--paper)}
+.order__aside::before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-96px;bottom:-86px;background:var(--crust);opacity:.16}
+.order__aside>*{position:relative;z-index:1}
+.order__label{display:inline-block;font-size:.8rem;font-weight:700;color:var(--butter);border:1px solid rgba(243,207,124,.45);border-radius:999px;padding:5px 11px;margin-bottom:18px}
+.order__aside h2{font-family:var(--disp);font-size:clamp(2rem,3.2vw,2.7rem);font-weight:700;line-height:1;letter-spacing:-.035em;margin:0 0 14px}
+.order__desc{color:#bccbc0;font-size:.95rem;line-height:1.6;margin:0;max-width:28ch}
+.order__price{font-family:var(--disp);font-size:2.8rem;font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--butter);display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.order__price span{font-size:.42em;font-weight:700;letter-spacing:0}
+.order__unit{color:#bccbc0;font-size:.82rem;line-height:1.5;margin:0}
+.order__main{padding:62px 34px 34px;background:var(--paper)}
+.field-group{border:0;padding:0;margin:0 0 20px}
+.field-group legend{font-weight:700;font-size:.9rem;padding:0;margin-bottom:10px}
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{position:relative;display:block;cursor:pointer}
+.slot input{position:absolute;width:1px;height:1px;opacity:0}
+.slot input:focus-visible{outline:none}
+.slot__body{display:flex;flex-direction:column;gap:2px;min-height:86px;padding:13px 14px;border:1.5px solid var(--line-l);border-radius:14px;transition:border-color .18s,background-color .18s,color .18s}
+.slot:hover .slot__body{border-color:var(--ink)}
+.slot input:checked+.slot__body{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.slot input:focus-visible+.slot__body{outline:3px solid var(--dawn);outline-offset:2px}
+.slot__day{font-weight:700;font-size:.95rem}
+.slot__time{font-size:.82rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.slot input:checked+.slot__body .slot__time{color:#c6d5ca}
+.slot__meta{font-size:.75rem;font-weight:700;color:var(--crust-text)}
+.slot input:checked+.slot__body .slot__meta{color:var(--butter)}
+.slot--disabled{cursor:not-allowed}
+.slot--disabled .slot__body,.slot--disabled:hover .slot__body{opacity:.58;background:rgba(21,33,28,.04);border-style:dashed;border-color:var(--line-l)}
+.slot--disabled .slot__meta{color:var(--ink-soft)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:7px}
+.field input{width:100%;padding:13px 14px;border:1.5px solid rgba(21,33,28,.3);border-radius:12px;background:#fffdf7;color:var(--ink);transition:border-color .18s,box-shadow .18s}
+.field input::placeholder{color:#5e6b62;opacity:1}
+.field input:hover{border-color:var(--ink-soft)}
+.field input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.field--error input{border-color:#9e2f20;background:#fff8f4}
+.field__error{margin:6px 0 0;color:#8e2a1b;font-size:.8rem;font-weight:600;line-height:1.45}
+.order__fine{margin:4px 0 18px;font-size:.78rem;line-height:1.55;color:#536158}
+.order-success{padding-top:8px}
+.order-success__mark{width:56px;height:56px;border-radius:50%;background:var(--dawn);color:var(--butter);display:grid;place-items:center;margin-bottom:18px}
+.order-success h3{font-family:var(--disp);font-size:clamp(1.7rem,2.6vw,2.1rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin:0 0 10px}
+.order-success p{margin:0;color:var(--ink-soft);font-size:.93rem;line-height:1.65}
+.recap{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;padding:16px;margin:18px 0 22px;background:#efe8d7;border-radius:14px;font-size:.86rem}
+.recap dt{color:var(--ink-soft)}
+.recap dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.recap dd:last-child{overflow-wrap:anywhere}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stageIn{from{opacity:0;transform:translateY(24px) rotate(1.2deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes orderIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+@media (max-width:1040px){
+.hero{grid-template-columns:1fr;gap:44px;padding-top:36px}
+.hero__copy{max-width:680px}
+.stage{justify-self:center;width:min(100%,440px);margin-top:6px}
+.bake-log{grid-template-columns:1fr;gap:18px}
+.pricing__head{grid-template-columns:1fr;gap:24px;align-items:start}
+.pricing__intro p{max-width:54ch}
+}
+@media (max-width:1000px){
+.plans{grid-template-columns:1fr;gap:26px;border-top:0;border-bottom:0}
+.plan,.plan--quiet:first-child,.plan--quiet:last-child{padding:30px 28px 32px;border:1.5px solid var(--ink);border-radius:22px;background:rgba(247,241,226,.36)}
+.plan--featured{margin:2px 0 0;padding:36px 28px 32px;border:0;box-shadow:6px 7px 0 #b7c4b5}
+.plan__badge{left:24px}
+.plan__price{font-size:clamp(2.5rem,6vw,3.4rem)}
+}
+@media (max-width:900px){
+.nav{display:none}
+.menu-toggle{display:grid}
+.mobile-nav:not([hidden]){display:grid;gap:4px;position:absolute;left:24px;right:24px;top:82px;z-index:20;background:var(--paper);color:var(--ink);border-radius:20px;padding:14px;box-shadow:8px 9px 0 rgba(5,18,15,.45)}
+.mobile-nav a{display:block;padding:13px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1rem}
+.mobile-nav a:hover{background:rgba(21,33,28,.07)}
+.mobile-nav p{margin:4px 0 0;padding:12px 12px 4px;font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line-l)}
+}
+@media (max-width:720px){
+.wrap{width:calc(100% - 32px)}
+.site-header{padding:18px 0 8px}
+.brand__mark{width:34px;height:34px}
+.brand__text{font-size:1.4rem}
+.header-actions .btn--small{padding:11px 16px;font-size:.84rem}
+.hero{padding-bottom:60px}
+.hero h1{font-size:clamp(2.65rem,13vw,4.2rem)}
+.hero__lead{margin-top:22px;font-size:1rem}
+.hero__actions{margin-top:28px}
+.hero__status{font-size:.82rem}
+.stage{width:min(100%,390px);padding-top:22px}
+.stage__sun{width:190px;right:-22px;top:-4px}
+.stage__frame{margin-left:18px;aspect-ratio:4/4.5;border-radius:190px 190px 22px 22px}
+.seal{width:92px;height:92px;top:8px;left:-4px}
+.batch-tag{left:-2px;bottom:-20px;width:208px;padding:13px 15px 14px}
+.batch-tag__name{font-size:1.25rem}
+.hero-shell{padding-bottom:92px}
+.pricing{margin-top:-38px;border-radius:30px 30px 0 0;padding-top:54px}
+.pricing h2{font-size:clamp(2.15rem,9vw,2.9rem)}
+.bake-log__list{grid-template-columns:1fr 1fr;gap:16px 18px}
+.bake-log__list li{padding-left:12px}
+.bake-log__list li:nth-child(odd){padding-left:0;border-left:0}
+.bake-log__list li:nth-child(3),.bake-log__list li:nth-child(4){padding-top:14px;border-top:1px solid var(--line-d)}
+.details__grid{grid-template-columns:1fr;gap:44px;padding-top:48px}
+.faq details p{padding-right:0}
+.footer__top{grid-template-columns:1fr;gap:34px}
+.footer__cols{grid-template-columns:1fr 1fr;gap:26px 20px}
+.footer__cols>div:last-child{grid-column:1/-1}
+.footer__bottom{flex-direction:column;gap:6px}
+.mobile-nav:not([hidden]){left:16px;right:16px;top:74px}
+.order__panel{grid-template-columns:1fr;max-height:calc(100dvh - 20px);overflow-y:auto}
+.order__aside{padding:26px 22px 22px;gap:22px}
+.order__aside h2{font-size:2rem}
+.order__desc{max-width:44ch}
+.order__price{font-size:2.35rem;margin-bottom:5px}
+.order__main{padding:26px 22px 24px}
+.order__close{top:12px;right:12px;width:38px;height:38px;color:var(--paper);border-color:var(--line-d);background:rgba(247,241,226,.08)}
+.order__close:hover{background:var(--paper);color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.btn--sun:hover,.btn--outline:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#konten">Langsung ke konten</a>
+<div class="hero-shell" id="top">
+<header class="site-header wrap">
+<a class="brand" href="#top" aria-label="Roti Pagi, kembali ke atas">
+<svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="mark-sun" cx="22" cy="20" r="10.5"/><path class="mark-score" d="M15.5 19.5c4.2-4.8 8.8-4.8 13 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="mark-ray" d="M22 3.5v3.8M9 8.6l2.4 2.9M35 8.6l-2.4 2.9" stroke-width="2.2"/><path class="mark-horizon" d="M7 34.5h30" stroke-width="2.8"/></svg>
+<span class="brand__text">roti pagi</span>
+</a>
+<nav class="nav" aria-label="Navigasi utama">
+<a href="#paket">Papan harga</a>
+<a href="#ambil">Cara ambil</a>
+<a href="#tanya">Tanya jawab</a>
+</nav>
+<div class="header-actions">
+<button class="btn btn--sun btn--small" type="button" data-order="single">Pesan roti</button>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu"><span class="menu-toggle__lines" aria-hidden="true"><span></span><span></span></span></button>
+</div>
+</header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler" hidden>
+<a href="#paket">Papan harga</a>
+<a href="#ambil">Cara ambil</a>
+<a href="#tanya">Tanya jawab</a>
+<p>Oven buka Rabu dan Sabtu, 06.30–11.00 di Sekolea.</p>
+</nav>
+<main id="konten">
+<section class="hero wrap" aria-labelledby="hero-title">
+<div class="hero__copy">
+<p class="kicker"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="currentColor"/><path d="M10 1.6v2.6M10 15.8v2.6M1.6 10h2.6M15.8 10h2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Dari Sekolea untuk pagi kamu</p>
+<h1 id="hero-title"><span class="line">Roti yang</span><span class="line">sudah bangun</span><span class="line">sebelum kamu.</span></h1>
+<p class="hero__lead">Kami menguleni adonan kemarin siang, membiarkannya bangun semalaman, lalu memanggangnya sebelum matahari terbit. Datang pukul 06.30, selagi kulitnya masih retak berdesir.</p>
+<div class="hero__actions">
+<button class="btn btn--sun" type="button" data-order="single">
+<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h12l-1 9H5l-1-9Z"/><path d="M7 7.5V6a3 3 0 0 1 6 0v1.5"/></svg>
+Pesan roti
+</button>
+<a class="hero__link" href="#paket">Lihat paket langganan <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+</div>
+<p class="hero__status"><span class="status-dot" aria-hidden="true"></span><strong>Pesanan Rabu masih dibuka.</strong> Tersisa 14 slot.</p>
+</div>
+<div class="stage">
+<div class="stage__sun" aria-hidden="true"></div>
+<figure class="stage__frame" style="margin-bottom:0">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000&amp;q=80&amp;fit=crop" alt="Tiga roti sourdough dengan kulit bertepung di atas meja kayu gelap, ditemani sebatang gandum" width="1000" height="665" fetchpriority="high" decoding="async">
+<p class="stage__note"><span>05.42</span>keluar oven</p>
+</figure>
+<div class="seal" role="img" aria-label="Difermentasi 18 jam dengan ragi liar sejak 2021">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<defs><path id="seal-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+<circle cx="60" cy="60" r="58" fill="#f3cf7c"/>
+<circle cx="60" cy="60" r="35" fill="none" stroke="#15211c" stroke-width="1.2" stroke-dasharray="2 4"/>
+<text font-size="10.3" font-weight="700" letter-spacing="2.1" fill="#15211c"><textPath href="#seal-circle" startOffset="1%">RAGI LIAR • SEJAK 2021 •</textPath></text>
+<text x="60" y="60" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="25" font-weight="800" fill="#15211c">18j</text>
+<text x="60" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.8" font-weight="700" letter-spacing="1.2" fill="#15211c">FERMENTASI</text>
+</svg>
+</div>
+<div class="batch-tag" aria-label="Contoh pesanan: country loaf 700 gram, diambil Rabu pukul 06.30 sampai 09.00">
+<div class="batch-tag__top"><span>Pesanan Rabu</span><span>No. 016</span></div>
+<p class="batch-tag__name">Country loaf</p>
+<div class="batch-tag__bottom"><span>06.30–09.00</span><span>700 g</span></div>
+</div>
+</div>
+</section>
+<div class="bake-log wrap" aria-label="Jadwal harian Roti Pagi">
+<p class="bake-log__label"><strong>Sehari sebelum pagi</strong>Sampai etalase dibuka.</p>
+<ol class="bake-log__list">
+<li><span class="bake-log__time">14.00</span><span class="bake-log__what">Adonan diuleni</span></li>
+<li><span class="bake-log__time">20.00</span><span class="bake-log__what">Dilipat, lalu istirahat</span></li>
+<li><span class="bake-log__time">03.00</span><span class="bake-log__what">Oven mulai panas</span></li>
+<li><span class="bake-log__time">06.30</span><span class="bake-log__what">Pintu toko dibuka</span></li>
+</ol>
+</div>
+</div>
+
+<section class="pricing" id="paket" aria-labelledby="paket-title">
+<div class="wrap">
+<div class="pricing__head">
+<div>
+<p class="kicker-dark"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="currentColor"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Paket Roti Pagi</p>
+<h2 id="paket-title"><span>Satu roti dulu.</span><span>Kalau cocok, jadikan</span><span>kebiasaan pagi.</span></h2>
+</div>
+<div class="pricing__intro">
+<p>Semua paket berisi roti yang sama, dipanggang di hari yang sama. Bedanya cuma seberapa sering kamu datang dan seberapa banyak yang kamu bawa pulang.</p>
+<p class="micro">Harga sudah termasuk PPN. Bayar lewat QRIS, transfer, atau tunai saat ambil.</p>
+</div>
+</div>
+<div class="plans">
+<article class="plan plan--quiet" aria-labelledby="plan-single">
+<h3 class="plan__name" id="plan-single">Coba dulu</h3>
+<p class="plan__for">Buat yang baru pertama kali mampir.</p>
+<p class="plan__price"><span class="plan__cur">Rp</span>48.000</p>
+<p class="plan__unit">untuk satu roti</p>
+<ul class="plan__features">
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>1 country loaf 700 g, 20% gandum lokal</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>Dipanggang di hari pengambilan</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>Bisa dipotong gratis di toko</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>Pilih Rabu atau Sabtu, 06.30–11.00</span></li>
+</ul>
+<button class="btn btn--outline btn--wide plan__cta" type="button" data-order="single">Pesan satu roti</button>
+</article>
+
+<article class="plan plan--featured" aria-labelledby="plan-weekly">
+<span class="plan__badge"><svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/><path d="M10 1.8v2.6M10 15.6v2.6M1.8 10h2.6M15.6 10h2.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Paling sering diambil</span>
+<h3 class="plan__name" id="plan-weekly">Titipan mingguan</h3>
+<p class="plan__for">Satu slot roti setiap minggu, selama sebulan.</p>
+<p class="plan__price"><span class="plan__cur">Rp</span>168.000</p>
+<p class="plan__unit">untuk 4 roti · setara Rp 42.000 per roti</p>
+<p class="plan__save">Hemat Rp 24.000 dari harga satuan.</p>
+<ul class="plan__features">
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>4 country loaf, satu tiap minggu</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>Tukar 2 di antaranya jadi seeded atau gandum</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>Ambil lebih awal, 06.30–09.00, sebelum ramai</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>Lewati satu minggu asal kabari H-1</span></li>
+</ul>
+<button class="btn btn--sun btn--wide plan__cta" type="button" data-order="weekly">Mulai titipan mingguan</button>
+</article>
+
+<article class="plan plan--quiet" aria-labelledby="plan-box">
+<h3 class="plan__name" id="plan-box">Paket tetangga</h3>
+<p class="plan__for">Untuk arisan, kantor kecil, atau dibagi bareng tetangga.</p>
+<p class="plan__price"><span class="plan__cur">Rp</span>310.000</p>
+<p class="plan__unit">sekali kirim</p>
+<ul class="plan__features">
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>6 roti ukuran 700 g, campur sesuai selera</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>2 selai rumahan musiman</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>Diantar gratis ke Coblong, Cibeunying, dan Dipatiukur</span></li>
+<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.3 11.5 13 4.5"/></svg><span>Pesan H-2, diantar Rabu atau Sabtu, 06.00–09.00</span></li>
+</ul>
+<button class="btn btn--outline btn--wide plan__cta" type="button" data-order="neighbor">Pesan untuk rame-rame</button>
+</article>
+</div>
+<div class="pricing__foot">
+<p>Untuk pesanan acara di atas 10 roti, <a href="#tanya">tanya dulu ke kami</a>.</p>
+<p>Semua paket diambil di Sekolea, kecuali Paket tetangga.</p>
+</div>
+</div>
+</section>
+
+<section class="details" id="ambil" aria-label="Cara ambil dan tanya jawab">
+<div class="wrap details__grid">
+<div class="pickup">
+<p class="kicker-dark"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 18s6-5.1 6-9.5a6 6 0 1 0-12 0C4 12.9 10 18 10 18Z"/><circle cx="10" cy="8.4" r="2.1"/></svg>Ambil di Sekolea</p>
+<h2 class="details__title">Datang pagi, bawa pulang yang masih hangat.</h2>
+<p class="details__lead">Toko kecil kami ada di Jl. Sekolea Selatan No. 12, Coblong. Cari papan kayu bergambar matahari terbit di sebelah warung kopi. Parkir motor bisa di depan, mobil di bahu jalan.</p>
+<dl class="hours">
+<div><dt>Rabu</dt><dd>06.30–11.00</dd></div>
+<div><dt>Sabtu</dt><dd>06.30–11.00</dd></div>
+<div><dt>Pesanan</dt><dd>Tutup H-1 pukul 18.00</dd></div>
+</dl>
+<p class="pickup__note">Etalase biasanya habis sebelum pukul 10.00. Kalau mau roti tertentu, titip pesanan saja.</p>
+</div>
+<div class="faq" id="tanya">
+<p class="kicker-dark"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h12v8H9l-3.5 2.8v-2.8H4v-8Z"/></svg>Tanya jawab</p>
+<div class="faq__list">
+<details>
+<summary>Apakah rotinya benar-benar sourdough?</summary>
+<p>Ya. Kami hanya memakai ragi liar dari starter gandum lokal yang dirawat sejak 2021, tanpa ragi instan. Fermentasinya 18 jam di suhu ruang Bandung.</p>
+</details>
+<details>
+<summary>Bisa pesan untuk pagi ini?</summary>
+<p>Pesanan Rabu ditutup Selasa pukul 18.00, pesanan Sabtu ditutup Jumat pukul 18.00. Kalau masih ada slot, kami terima sampai etalase penuh.</p>
+</details>
+<details>
+<summary>Ada pilihan bebas gluten atau vegan?</summary>
+<p>Roti kami mengandung gluten dan belum dibuat di dapur bebas gluten. Semua varian country loaf kami vegan; roti sobek memakai mentega.</p>
+</details>
+<details>
+<summary>Bisa diantar ke luar Coblong?</summary>
+<p>Paket tetangga diantar gratis ke Coblong, Cibeunying, dan sekitar Dipatiukur. Untuk alamat lain, kami cek ongkos kirim lewat WhatsApp sebelum kamu bayar.</p>
+</details>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer__top">
+<div>
+<a class="brand brand--footer" href="#top" aria-label="Roti Pagi, kembali ke atas">
+<svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="mark-sun" cx="22" cy="20" r="10.5"/><path class="mark-score" d="M15.5 19.5c4.2-4.8 8.8-4.8 13 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="mark-ray" d="M22 3.5v3.8M9 8.6l2.4 2.9M35 8.6l-2.4 2.9" stroke-width="2.2"/><path class="mark-horizon" d="M7 34.5h30" stroke-width="2.8"/></svg>
+<span class="brand__text">roti pagi</span>
+</a>
+<p class="footer__tagline">Sourdough yang bangun sebelum kota.</p>
+</div>
+<div class="footer__cols">
+<div><h3>Toko</h3><p>Jl. Sekolea Selatan No. 12<br>Coblong, Bandung 40132</p></div>
+<div><h3>Jam buka</h3><p>Rabu dan Sabtu<br>06.30–11.00</p></div>
+<div><h3>Kabar pagi</h3><p>Menu mingguan lewat WhatsApp.<br><a href="#paket">Titip pesanan</a></p></div>
+</div>
+</div>
+<div class="footer__bottom">
+<p>© 2026 Roti Pagi. Dipanggang di Sekolea.</p>
+<p>Foto oleh Unsplash. Dibuat dengan tepung, air, garam, dan waktu.</p>
+</div>
+</div>
+</footer>
+
+<dialog class="order" id="order-dialog" aria-labelledby="order-title">
+<div class="order__panel">
+<button class="order__close" type="button" data-close aria-label="Tutup formulir pesanan"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button>
+<aside class="order__aside">
+<div>
+<span class="order__label" id="order-label">Coba dulu</span>
+<h2 id="order-title">Pesan satu roti</h2>
+<p class="order__desc" id="order-desc">Buat yang baru pertama kali mampir.</p>
+</div>
+<div>
+<p class="order__price" id="order-price"><span>Rp</span>48.000</p>
+<p class="order__unit" id="order-unit">untuk satu roti · bayar saat ambil</p>
+</div>
+</aside>
+<div class="order__main">
+<form id="order-form" novalidate>
+<fieldset class="field-group">
+<legend>Pilih jadwal mulai</legend>
+<div class="slot-grid">
+<label class="slot">
+<input class="visually-hidden" type="radio" name="slot" value="Rabu pagi, 06.30–11.00" checked>
+<span class="slot__body"><span class="slot__day">Rabu pagi</span><span class="slot__time">06.30–11.00</span><span class="slot__meta">Tersisa 9 slot</span></span>
+</label>
+<label class="slot slot--disabled">
+<input class="visually-hidden" type="radio" name="slot" value="Sabtu pagi, 06.30–11.00" disabled>
+<span class="slot__body"><span class="slot__day">Sabtu pagi</span><span class="slot__time">06.30–11.00</span><span class="slot__meta">Penuh</span></span>
+</label>
+</div>
+</fieldset>
+<div class="field">
+<label for="order-name">Nama kamu</label>
+<input id="order-name" name="name" type="text" autocomplete="name" placeholder="Misalnya, Rania" required minlength="2" aria-describedby="name-error">
+<p class="field__error" id="name-error" hidden></p>
+</div>
+<div class="field">
+<label for="order-phone">Nomor WhatsApp</label>
+<input id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" required aria-describedby="phone-error">
+<p class="field__error" id="phone-error" hidden></p>
+</div>
+<p class="order__fine">Kami pakai nomor ini cuma untuk konfirmasi pesanan. Slot ditahan 30 menit setelah kamu menekan tombol.</p>
+<button class="btn btn--sun btn--wide" id="order-submit" type="submit"><span id="submit-label">Konfirmasi slot Rabu</span><span class="spinner" aria-hidden="true"></span></button>
+</form>
+<div class="order-success" id="order-success" role="status" aria-live="polite" hidden>
+<div class="order-success__mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg></div>
+<h3 id="success-title">Slotmu sudah ditahan.</h3>
+<p id="success-text"></p>
+<dl class="recap" id="success-recap"></dl>
+<button class="btn btn--outline btn--wide" type="button" data-close>Selesai</button>
+</div>
+</div>
+</div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement;
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+var toggle=document.querySelector('.menu-toggle');
+var mnav=document.getElementById('mobile-nav');
+function setMenu(open){
+  if(!toggle||!mnav)return;
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Tutup menu':'Buka menu');
+  mnav.hidden=!open;
+}
+if(toggle&&mnav){
+  toggle.addEventListener('click',function(){setMenu(toggle.getAttribute('aria-expanded')!=='true');});
+  mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('click',function(e){if(!mnav.hidden&&!mnav.contains(e.target)&&!toggle.contains(e.target))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mnav.hidden){setMenu(false);toggle.focus();}});
+}
+
+var dialog=document.getElementById('order-dialog');
+var form=document.getElementById('order-form');
+if(!dialog||!form)return;
+var success=document.getElementById('order-success');
+var submit=document.getElementById('order-submit');
+var submitLabel=document.getElementById('submit-label');
+var labelEl=document.getElementById('order-label');
+var titleEl=document.getElementById('order-title');
+var descEl=document.getElementById('order-desc');
+var priceEl=document.getElementById('order-price');
+var unitEl=document.getElementById('order-unit');
+var nameInput=document.getElementById('order-name');
+var phoneInput=document.getElementById('order-phone');
+var successTitle=document.getElementById('success-title');
+var successText=document.getElementById('success-text');
+var recap=document.getElementById('success-recap');
+var plans={
+  single:{label:'Coba dulu',title:'Pesan satu roti',desc:'Buat yang baru pertama kali mampir.',price:'48.000',unit:'untuk satu roti · bayar saat ambil'},
+  weekly:{label:'Titipan mingguan',title:'Mulai titipan mingguan',desc:'Satu roti setiap minggu, selama empat minggu.',price:'168.000',unit:'untuk 4 roti · setara Rp 42.000 per roti'},
+  neighbor:{label:'Paket tetangga',title:'Pesan untuk rame-rame',desc:'Enam roti dan dua selai, diantar ke alamatmu.',price:'310.000',unit:'sekali kirim · ongkir area Coblong gratis'}
+};
+var activePlan=plans.single;
+var submitting=false;
+var timer=null;
+var fields=[
+  {input:nameInput,error:document.getElementById('name-error'),validate:function(v){return v.trim().length>=2?'':'Tulis nama kamu, minimal 2 huruf.';}},
+  {input:phoneInput,error:document.getElementById('phone-error'),validate:function(v){var d=v.replace(/[\s\-().]/g,'');return /^(?:\+62|62|0)8[1-9][0-9]{6,11}$/.test(d)?'':'Tulis nomor WhatsApp yang aktif, misalnya 0812 3456 7890.';}}
+];
+function showError(f,msg){f.error.textContent=msg;f.error.hidden=false;f.input.setAttribute('aria-invalid','true');f.input.closest('.field').classList.add('field--error');}
+function clearError(f){f.error.textContent='';f.error.hidden=true;f.input.removeAttribute('aria-invalid');f.input.closest('.field').classList.remove('field--error');}
+fields.forEach(function(f){
+  f.input.addEventListener('input',function(){if(!f.error.hidden&&!f.validate(f.input.value))clearError(f);});
+  f.input.addEventListener('blur',function(){if(f.input.value.trim()!==''){var m=f.validate(f.input.value);if(m)showError(f,m);else clearError(f);}});
+});
+function resetDialog(){
+  if(timer){window.clearTimeout(timer);timer=null;}
+  submitting=false;
+  form.reset();
+  fields.forEach(clearError);
+  form.hidden=false;
+  success.hidden=true;
+  submit.disabled=false;
+  submit.classList.remove('is-loading');
+  submitLabel.textContent='Konfirmasi slot Rabu';
+  form.querySelectorAll('input[name="slot"]').forEach(function(r,i){r.checked=i===0;});
+}
+function openOrder(key){
+  activePlan=plans[key]||plans.single;
+  labelEl.textContent=activePlan.label;
+  titleEl.textContent=activePlan.title;
+  descEl.textContent=activePlan.desc;
+  priceEl.innerHTML='<span>Rp</span>'+activePlan.price;
+  unitEl.textContent=activePlan.unit;
+  resetDialog();
+  if(typeof dialog.showModal==='function'){dialog.showModal();}else{dialog.setAttribute('open','');}
+  root.classList.add('has-dialog');
+  window.setTimeout(function(){nameInput.focus();},60);
+}
+function closeOrder(){if(dialog.open){dialog.close();}else{dialog.removeAttribute('open');root.classList.remove('has-dialog');}}
+document.querySelectorAll('[data-order]').forEach(function(btn){btn.addEventListener('click',function(){openOrder(btn.dataset.order);});});
+dialog.querySelectorAll('[data-close]').forEach(function(btn){btn.addEventListener('click',closeOrder);});
+dialog.addEventListener('close',function(){root.classList.remove('has-dialog');setMenu(false);});
+var downBackdrop=false;
+dialog.addEventListener('pointerdown',function(e){downBackdrop=e.target===dialog;});
+dialog.addEventListener('click',function(e){if(downBackdrop&&e.target===dialog)closeOrder();downBackdrop=false;});
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(submitting)return;
+  var firstInvalid=null;
+  fields.forEach(function(f){
+    var m=f.validate(f.input.value);
+    if(m){showError(f,m);if(!firstInvalid)firstInvalid=f.input;}else{clearError(f);}
+  });
+  if(firstInvalid){firstInvalid.focus();return;}
+  submitting=true;
+  submit.disabled=true;
+  submit.classList.add('is-loading');
+  submitLabel.textContent='Menyimpan slot…';
+  var checked=form.querySelector('input[name="slot"]:checked');
+  var slot=checked?checked.value:'Rabu pagi, 06.30–11.00';
+  var name=nameInput.value.trim().replace(/\s+/g,' ');
+  var phone=phoneInput.value.trim();
+  var wait=reduce.matches?120:850;
+  timer=window.setTimeout(function(){
+    submitting=false;timer=null;
+    var first=name.split(' ')[0];
+    successTitle.textContent='Slotmu sudah ditahan, '+first+'.';
+    successText.textContent='Kami kirim konfirmasi dan link QRIS ke '+phone+' lewat WhatsApp dalam 15 menit. Slot berlaku sampai pukul 09.00 hari pengambilan.';
+    recap.innerHTML='';
+    [['Paket',activePlan.label+' · Rp '+activePlan.price],['Jadwal',slot],['Nama',name]].forEach(function(row){
+      var dt=document.createElement('dt');dt.textContent=row[0];
+      var dd=document.createElement('dd');dd.textContent=row[1];
+      recap.appendChild(dt);recap.appendChild(dd);
+    });
+    form.hidden=true;
+    success.hidden=false;
+    success.querySelector('button').focus();
+  },wait);
+});
+})();
+</script>
+</body>
+</html>

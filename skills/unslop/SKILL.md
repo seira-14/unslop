@@ -35,7 +35,7 @@ Load only the reference file(s) needed for the current task to keep context lean
 
 | Task Type | Load Reference | What You Get |
 |---|---|---|
-| Drafting, editing, or reviewing text, docs, papers, or commits | [prose-humanizer.md](references/prose-humanizer.md) | 38 AI-writing patterns, 4 domain profiles (`blog`, `docs`, `academic`, `commit`), 50-point quality rubric, injection defense |
+| Drafting, editing, or reviewing text, docs, papers, or commits | [prose-humanizer.md](references/prose-humanizer.md) | 38 AI-writing patterns, Indonesian pattern set (`--lang=id`), 4 domain profiles (`blog`, `docs`, `academic`, `commit`), 50-point quality rubric, injection defense |
 | Designing, building, restyling, or auditing web/UI interfaces | [ui-craft.md](references/ui-craft.md) | 5 banned AI UI clichés, 4 surface modes, typography/contrast/depth craft floor, browser verification checklist |
 | Planning, coding, debugging, refactoring, or reviewing PRs | [code-discipline.md](references/code-discipline.md) | Karpathy 4 rules, Red-Green TDD, 4-phase root-cause debugging, verification gate, surgical diff rules |
 | Answering technical questions, reviewing specs, or checking claims | [truth-and-anti-sycophancy.md](references/truth-and-anti-sycophancy.md) | Anti-sycophancy protocol, hallucination guards, rationalization-prevention table |
@@ -71,6 +71,7 @@ python scripts/unslop_audit.py <file-or-dir>
 
 Useful options:
 - `python scripts/unslop_audit.py --profile=docs README.md`: check prose against 38 AI patterns and sentence burstiness (0-100 score; target < 20).
+- `python scripts/unslop_audit.py --lang=id --profile=blog artikel.md`: audit Indonesian prose for 12 common AI clichés such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y".
 - `python scripts/unslop_audit.py --mode=ui src/`: scan HTML/CSS/JSX/TSX/Vue/Svelte for UI slop tells (overused defaults, purple gradients, placeholder text, unguarded animations).
 - `python scripts/unslop_audit.py --mode=code src/`: scan Python/JS/TS/Go/Rust for silent exception swallowing, stubs, AI narration comments, and debug logs.
 - `python scripts/unslop_audit.py --json --strict --github <target>`: machine-readable or GitHub Actions output; exits non-zero if thresholds fail.

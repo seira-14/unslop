@@ -67,6 +67,20 @@ def parse_port(raw: str) -> int:
     return port
 """
 
+SLOP_PROSE_ID = """
+Tentu! Berikut adalah pembahasan lengkapnya. Di era digital yang serba cepat ini, kecepatan adalah segalanya.
+Platform kami bukan sekadar alat, melainkan solusi menyeluruh untuk transformasi digital Anda.
+Tidak dapat dipungkiri bahwa tim kami telah berhasil menggali lebih dalam dan merajut inovasi yang memainkan peran penting di industri.
+Mari kita selami fitur-fitur revolusioner yang wajib dimiliki ini. Semoga membantu!
+"""
+
+CLEAN_PROSE_ID = """
+Ekspor 2 GB data sekarang selesai dalam 11 menit, turun dari 14 menit.
+Tim menulis ulang serializer CSV supaya setiap baris langsung dialirkan ke disk, bukan ditampung dulu di memori seperti versi sebelumnya.
+RAM puncak turun ke 180 MB.
+Jalankan `ekspor --stream` untuk tabel di atas 500 MB.
+"""
+
 
 class UnslopAuditTests(unittest.TestCase):
     def test_prose_slop_scores_high(self) -> None:
@@ -81,6 +95,29 @@ class UnslopAuditTests(unittest.TestCase):
         res = unslop_audit.audit_prose(Path("README.md"), CLEAN_PROSE, "docs")
         self.assertLessEqual(res["score"], 20)
         self.assertEqual(res["verdict"], "clean")
+
+    def test_indonesian_slop_scores_high(self) -> None:
+        res = unslop_audit.audit_prose(Path("artikel.md"), SLOP_PROSE_ID, "blog", lang="id")
+        self.assertEqual(res["lang"], "id")
+        self.assertGreater(res["score"], 40)
+        names = {f["pattern"] for f in res["findings"]}
+        self.assertIn("id_significance_inflation", names)
+        self.assertIn("id_negative_parallelism", names)
+        self.assertIn("id_chatbot_artifacts", names)
+        self.assertIn("id_borrowed_authority", names)
+        self.assertIn("id_ai_vocabulary", names)
+        self.assertIn("id_tutorial_scaffolding", names)
+
+    def test_clean_indonesian_scores_low(self) -> None:
+        res = unslop_audit.audit_prose(Path("artikel.md"), CLEAN_PROSE_ID, "blog", lang="id")
+        self.assertLessEqual(res["score"], 20)
+        self.assertEqual(res["verdict"], "clean")
+
+    def test_indonesian_patterns_do_not_run_in_default_english_mode(self) -> None:
+        res = unslop_audit.audit_prose(Path("artikel.md"), SLOP_PROSE_ID, "blog")
+        names = {f["pattern"] for f in res["findings"]}
+        self.assertNotIn("id_significance_inflation", names)
+        self.assertNotIn("id_tutorial_scaffolding", names)
 
     def test_strip_non_prose_ignores_code_frontmatter_and_blockquotes(self) -> None:
         doc = (
@@ -157,6 +194,22 @@ class UnslopAuditTests(unittest.TestCase):
             )
             self.assertEqual(proc_gh.returncode, 2)
             self.assertIn("::error file=", proc_gh.stdout)
+
+    def test_cli_lang_id_sets_lang_and_fails_strict(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            slop_file = Path(tmp) / "artikel.md"
+            slop_file.write_text(SLOP_PROSE_ID, encoding="utf-8")
+
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "unslop_audit.py"), "--lang=id", "--strict", "--json", str(slop_file)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 2)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["results"][0]["lang"], "id")
+            self.assertGreater(payload["results"][0]["score"], 40)
 
     def test_post_write_hook_warns_on_slop_without_failing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

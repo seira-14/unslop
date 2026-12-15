@@ -2,8 +2,9 @@
 """unslop_audit — zero-dependency deterministic auditor for prose, UI, and code slop.
 
 Supports three audit modes:
-  - prose (.md, .txt, .tex, .rst, COMMIT_EDITMSG): checks 38 AI-writing patterns,
-    domain profile carve-outs (blog, docs, academic, commit), and sentence burstiness.
+  - prose (.md, .txt, .tex, .rst, COMMIT_EDITMSG): runs 29 regex checks drawn from
+    the 38-pattern AI-writing catalogue, with domain profile carve-outs
+    (blog, docs, academic, commit) and a sentence burstiness penalty.
   - ui (.html, .css, .scss, .jsx, .tsx, .vue, .svelte): checks frontend UI slop
     (purple-blue gradients, Lorem Ipsum, decorative emoji icons, generic card shadows,
     unconstrained animations missing prefers-reduced-motion, apologetic error copy).
@@ -13,6 +14,7 @@ Supports three audit modes:
 Usage:
   python unslop_audit.py README.md
   python unslop_audit.py --profile=docs --strict README.md docs/
+  python unslop_audit.py --lang=id --strict artikel.md
   python unslop_audit.py --mode=ui --strict src/
   python unslop_audit.py --mode=code --github src/
 """
@@ -92,6 +94,164 @@ PROSE_PATTERNS: tuple[ProsePattern, ...] = (
     ProsePattern(34, "temporal_hedge_ladder", _ic(r"\b(at the time of writing|as of the present moment)\b"), 1.4),
     ProsePattern(36, "ai_commit_verbs", _ic(r"\b(improves? robustness|enhances? functionality|streamlines? workflow|leverages? \w+ to enhance)\b"), 1.8, {"blog": 0.5, "docs": 0.5, "academic": 0.4}),
     ProsePattern(37, "methodology_pseudo_precision", _ic(r"\b(rigorous analysis|comprehensive study|exhaustive review|meticulous examination|careful evaluation)\b"), 1.2),
+)
+
+# Language-neutral formatting checks reused by the Indonesian pattern set.
+SHARED_FORMAT_PATTERN_IDS = frozenset({17, 18, 19, 21})
+
+INDONESIAN_PROSE_PATTERNS: tuple[ProsePattern, ...] = (
+    ProsePattern(
+        101,
+        "id_significance_inflation",
+        _ic(
+            r"\b(di era (?:digital|teknologi|modern) yang serba cepat(?: ini)?"
+            r"|di tengah pesatnya (?:perkembangan|kemajuan) (?:teknologi|zaman)"
+            r"|seiring (?:dengan )?(?:pesatnya )?perkembangan (?:teknologi|zaman)"
+            r"|di zaman yang serba (?:cepat|digital)(?: ini)?"
+            r"|membuka (?:babak|era) baru"
+            r"|menjadi (?:tonggak|titik balik) (?:sejarah|penting)"
+            r"|menghadirkan (?:angin segar|era baru))\b"
+        ),
+        1.8,
+    ),
+    ProsePattern(
+        102,
+        "id_negative_parallelism",
+        _ic(
+            r"\b(?:bukan|bukanlah|tidak|tak)\s+(?:sekadar|hanya|sebatas)\s+"
+            r"[^.!?\n]{1,60}?[,;]?\s+(?:melainkan|tetapi|tapi|namun|bahkan)\b"
+            r"|\blebih dari sekadar\b"
+        ),
+        1.6,
+    ),
+    ProsePattern(
+        103,
+        "id_chatbot_artifacts",
+        _ic(
+            r"\b(tentu(?: saja)?[!,]?\s+berikut(?: ini| adalah)?"
+            r"|semoga (?:membantu|bermanfaat)"
+            r"|jangan ragu untuk (?:bertanya|menghubungi)"
+            r"|apakah (?:anda|kamu) ingin (?:saya|aku)"
+            r"|senang bisa membantu"
+            r"|dengan senang hati(?: saya)? (?:bantu|membantu))\b"
+        ),
+        2.0,
+    ),
+    ProsePattern(
+        104,
+        "id_borrowed_authority",
+        _ic(
+            r"\b(tidak dapat dipungkiri(?: bahwa)?"
+            r"|tak dapat dipungkiri(?: bahwa)?"
+            r"|tak bisa dipungkiri(?: bahwa)?"
+            r"|sudah menjadi rahasia umum(?: bahwa)?)\b"
+        ),
+        1.6,
+    ),
+    ProsePattern(
+        105,
+        "id_promotional_language",
+        _ic(
+            r"\b(solusi (?:menyeluruh|terpadu|inovatif|terdepan)"
+            r"|pendekatan (?:holistik|menyeluruh)"
+            r"|transformasi digital"
+            r"|revolusioner"
+            r"|terdepan di (?:industri|bidangnya)"
+            r"|kelas dunia"
+            r"|tanpa cela"
+            r"|wajib dimiliki"
+            r"|pengalaman yang tak terlupakan"
+            r"|mengubah (?:cara|wajah) (?:kerja|industri|dunia))\b"
+        ),
+        1.5,
+    ),
+    ProsePattern(
+        106,
+        "id_ai_vocabulary",
+        _ic(
+            r"\b(menyelami|menggali lebih dalam|menelusuri lebih dalam"
+            r"|menjelajahi (?:dunia|kemungkinan)"
+            r"|lanskap (?:digital|teknologi)"
+            r"|merajut|menenun"
+            r"|menjadi saksi(?: bisu)?"
+            r"|berperan (?:penting|vital|krusial)"
+            r"|memainkan peran (?:penting|vital|krusial)"
+            r"|memegang peranan (?:penting|kunci))\b"
+        ),
+        1.2,
+    ),
+    ProsePattern(
+        107,
+        "id_throat_clearing",
+        _ic(
+            r"\b(penting untuk dicatat(?: bahwa)?"
+            r"|perlu diketahui(?: bahwa)?"
+            r"|patut dicatat(?: bahwa)?"
+            r"|perlu diingat(?: bahwa)?"
+            r"|tak hanya itu|tidak hanya itu|lebih jauh lagi"
+            r"|tak berhenti sampai di situ)\b"
+        ),
+        1.1,
+        {"docs": 0.5, "commit": 0.0},
+    ),
+    ProsePattern(
+        108,
+        "id_tutorial_scaffolding",
+        _ic(
+            r"\b(mari (?:kita )?(?:telusuri|bahas|selami|eksplorasi|lihat|simak)"
+            r"|sebelum kita (?:masuk|bahas|mulai)"
+            r"|tanpa berlama-lama lagi"
+            r"|yuk,? (?:kita )?(?:simak|bahas))\b"
+        ),
+        1.5,
+    ),
+    ProsePattern(
+        109,
+        "id_fake_profundity",
+        _ic(
+            r"\b(pada akhirnya,? (?:semua|ini|hal ini) (?:tentang|adalah tentang)"
+            r"|inti dari (?:segalanya|semua ini)"
+            r"|inilah (?:inti|hakikat) dari"
+            r"|yang (?:sebenarnya|paling) (?:penting|menentukan) adalah)\b"
+        ),
+        1.2,
+    ),
+    ProsePattern(
+        110,
+        "id_dramatic_closer",
+        _ic(
+            r"\b(biarkan(?: itu) (?:meresap|beresonansi)"
+            r"|renungkan(?:lah)? (?:hal )?ini"
+            r"|saatnya (?:kita )?(?:berubah|bangkit|melangkah)"
+            r"|jadilah (?:bagian dari|yang pertama)"
+            r"|bergabunglah (?:sekarang|bersama)"
+            r"|wujudkan (?:impian|potensi)(?: anda|mu)?)\b"
+        ),
+        1.4,
+    ),
+    ProsePattern(
+        111,
+        "id_citation_laundering",
+        _ic(
+            r"\b(penelitian (?:menunjukkan|membuktikan|menyebutkan)"
+            r"|studi (?:menunjukkan|membuktikan|menemukan)"
+            r"|para ahli (?:menyebutkan|mengatakan|berpendapat)"
+            r"|menurut (?:para )?ahli)\b"
+        ),
+        1.5,
+        {"commit": 0.0, "docs": 0.6},
+    ),
+    ProsePattern(
+        112,
+        "id_methodology_puffery",
+        _ic(
+            r"\b(analisis yang (?:mendalam|komprehensif|rigor)"
+            r"|kajian (?:menyeluruh|komprehensif|mendalam)"
+            r"|pemahaman yang (?:mendalam|komprehensif)"
+            r"|secara (?:komprehensif|holistik|mendalam))\b"
+        ),
+        1.3,
+    ),
 )
 
 UI_RULES: tuple[StaticRule, ...] = (
@@ -221,14 +381,22 @@ def line_number_for_offset(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
-def audit_prose(path: Path, text: str, profile: str) -> dict:
+def prose_patterns_for(lang: str) -> tuple[ProsePattern, ...]:
+    """Return the pattern set for a prose language code."""
+    if lang == "id":
+        shared = tuple(p for p in PROSE_PATTERNS if p.pid in SHARED_FORMAT_PATTERN_IDS)
+        return shared + INDONESIAN_PROSE_PATTERNS
+    return PROSE_PATTERNS
+
+
+def audit_prose(path: Path, text: str, profile: str, lang: str = "en") -> dict:
     """Audit a prose file and return a 0-100 slop score plus pattern findings."""
     prose = strip_non_prose(text)
     word_count = max(len(prose.split()), 1)
     findings: list[dict] = []
     weighted_hits = 0.0
 
-    for pat in PROSE_PATTERNS:
+    for pat in prose_patterns_for(lang):
         w = pat.weight_for(profile)
         if w <= 0:
             continue
@@ -277,6 +445,7 @@ def audit_prose(path: Path, text: str, profile: str) -> dict:
         "file": str(path),
         "mode": "prose",
         "profile": profile,
+        "lang": lang,
         "words": word_count,
         "score": score,
         "verdict": verdict,
@@ -362,6 +531,7 @@ def run_audit(
     mode: str = "auto",
     profile: str | None = None,
     max_score: int = 25,
+    lang: str = "en",
 ) -> tuple[list[dict], bool]:
     """Run audit across targets and return (results, passed)."""
     files = iter_target_files(targets, mode)
@@ -381,7 +551,7 @@ def run_audit(
                 passed = False
         else:
             prof = profile or detect_profile(f)
-            res = audit_prose(f, text, prof)
+            res = audit_prose(f, text, prof, lang=lang)
             if res["score"] > max_score:
                 passed = False
         results.append(res)
@@ -410,9 +580,10 @@ def print_human_report(results: list[dict], max_score: int) -> None:
     """Render concise terminal report."""
     for res in results:
         if res["mode"] == "prose":
+            lang_note = "" if res.get("lang", "en") == "en" else f", lang={res['lang']}"
             print(
                 f"[PROSE:{res['profile']}] {res['file']} -> "
-                f"score={res['score']}/100 ({res['verdict']}, cv={res['burstiness_cv']}, words={res['words']})"
+                f"score={res['score']}/100 ({res['verdict']}, cv={res['burstiness_cv']}, words={res['words']}{lang_note})"
             )
             for f in res["findings"][:8]:
                 print(f"  L{f['line']} [{f['pattern']}] {f['excerpt']}")
@@ -432,6 +603,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("targets", nargs="+", help="Files or directories to audit")
     parser.add_argument("--mode", choices=["auto", "prose", "ui", "code"], default="auto")
     parser.add_argument("--profile", choices=["blog", "docs", "academic", "commit"], default=None)
+    parser.add_argument(
+        "--lang",
+        choices=["en", "id"],
+        default="en",
+        help="Prose pattern language: en (default) or id (Indonesian)",
+    )
     parser.add_argument("--max-score", type=int, default=25, help="Max allowed prose slop score (default: 25)")
     parser.add_argument("--json", action="store_true", help="Output JSON report")
     parser.add_argument("--github", action="store_true", help="Output GitHub Actions annotations")
@@ -444,6 +621,7 @@ def main(argv: list[str] | None = None) -> int:
             mode=args.mode,
             profile=args.profile,
             max_score=args.max_score,
+            lang=args.lang,
         )
     except FileNotFoundError as exc:
         print(str(exc), file=sys.stderr)

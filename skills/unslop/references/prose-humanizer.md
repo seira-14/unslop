@@ -86,6 +86,25 @@ Apply these structural fixes before word-level cleanup:
 37. **Methodology pseudo-precision**: *"careful evaluation"*, *"rigorous analysis"*, *"comprehensive study"* without stating sample size, method, or metric.
 38. **Dissertation hedging**: excessive defensive throat-clearing before stating a plain limitation.
 
+## 4b. Indonesian Pattern Set (`--lang=id`)
+
+Pass `--lang=id` to `unslop_audit.py` to swap the English lexical checks for 12 Indonesian AI clichés. The language-neutral formatting checks (em-dash overuse, boldface decoration, inline-header lists, emoji bullets) still run.
+
+| Pattern | Examples to cut | Fix |
+|---|---|---|
+| Significance inflation | "Di era digital yang serba cepat ini", "membuka babak baru", "menjadi tonggak sejarah" | State the concrete change and date |
+| Negative parallelism | "Bukan sekadar alat, melainkan solusi", "lebih dari sekadar" | State what the thing is |
+| Chatbot residue | "Tentu! Berikut adalah...", "Semoga membantu!", "Jangan ragu untuk bertanya" | Start with the answer and stop after the last fact |
+| Borrowed authority | "Tidak dapat dipungkiri bahwa", "sudah menjadi rahasia umum" | Name the evidence or cut the claim |
+| Promotional language | "solusi menyeluruh", "transformasi digital", "revolusioner", "wajib dimiliki" | Describe what it does |
+| AI vocabulary | "menyelami", "menggali lebih dalam", "merajut inovasi", "memainkan peran penting" | Use the plain verb |
+| Throat clearing | "Penting untuk dicatat bahwa", "Tak hanya itu,", "Perlu diketahui bahwa" | Delete the opener and start with the point |
+| Tutorial scaffolding | "Mari kita selami", "Tanpa berlama-lama lagi", "Yuk, kita simak" | Explain the thing |
+| Fake profundity | "Inti dari semuanya adalah", "yang paling penting adalah" | State the mechanism |
+| Dramatic closers | "Biarkan itu meresap", "Wujudkan impian Anda", "Saatnya kita bangkit" | Stop after the evidence |
+| Citation laundering | "Penelitian menunjukkan", "Menurut para ahli" | Add the source or remove the claim |
+| Methodology puffery | "Analisis yang mendalam", "secara komprehensif" | Name the method, sample, and metric |
+
 ## 5. Two-Pass Workflow & 50-Point Rubric
 
 1. **Read full text first.** Identify the audience, point, and voice.

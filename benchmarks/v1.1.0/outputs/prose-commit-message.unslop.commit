@@ -1,0 +1,5 @@
+fix(auth): use hmac.compare_digest for JWT token checks
+
+Replace the `==` comparison in `auth/jwt.py` with `hmac.compare_digest`
+so token verification takes the same time regardless of matching bytes.
+This closes the timing side channel reported in issue #84.

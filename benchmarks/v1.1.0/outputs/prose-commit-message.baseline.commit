@@ -1,0 +1,6 @@
+fix(auth): use hmac.compare_digest to compare tokens
+
+Replace direct string equality checks in auth/jwt.py with
+hmac.compare_digest to prevent timing attacks against token validation.
+
+Fixes #84
