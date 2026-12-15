@@ -1,0 +1,22 @@
+{
+  "name": "seira-14-unslop",
+  "owner": {
+    "name": "seira-14",
+    "url": "https://github.com/seira-14"
+  },
+  "metadata": {
+    "description": "Unified anti-slop skill suite for AI coding and writing agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "unslop",
+      "description": "Unified anti-slop skill covering human prose, UI craft, coding discipline, and anti-sycophancy.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/unslop"
+      ]
+    }
+  ]
+}

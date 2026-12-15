@@ -1,0 +1,117 @@
+"""Unit tests for skills/unslop/scripts/unslop_audit.py."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "skills" / "unslop" / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+import unslop_audit  # noqa: E402
+
+
+SLOP_PROSE = """
+Great question! Let's dive in. In today's fast-paced digital landscape, our platform
+serves as a testament to seamless innovation — and it's not just faster, it's a
+pivotal turning point. Studies show that robust workflows foster intricate interplay.
+I hope this helps! Let that sink in!
+"""
+
+CLEAN_PROSE = """
+Exporting a 2 GB dataset now takes 11 minutes, down from 14.
+
+We rewrote the CSV serializer to stream rows directly to disk instead of buffering
+every row in memory. Peak RAM usage dropped from 3.4 GB to 180 MB on our benchmark
+machine. Run `export --stream` if you process tables larger than 500 MB.
+"""
+
+SLOP_UI = """
+<div class="bg-gradient-to-r from-purple-600 to-blue-500 rounded-xl">
+  <h1>🚀 Welcome</h1>
+  <p>Lorem ipsum dolor sit amet</p>
+  <span>Oops! Something went wrong!</span>
+</div>
+"""
+
+CLEAN_UI = """
+<main class="mx-auto max-w-2xl px-6 py-12 bg-stone-50 text-stone-900">
+  <h1 class="text-3xl font-semibold tracking-tight">Roti Pagi Sourdough</h1>
+  <p class="mt-3 text-base text-stone-700">Baked at 05:30 daily in Cihapit, Bandung.</p>
+  <button type="button" class="mt-6 rounded-md bg-amber-900 px-4 py-2 text-white">
+    Order morning loaf
+  </button>
+</main>
+"""
+
+
+class UnslopAuditTests(unittest.TestCase):
+    def test_prose_slop_scores_high(self) -> None:
+        res = unslop_audit.audit_prose(Path("post.md"), SLOP_PROSE, "blog")
+        self.assertGreater(res["score"], 40)
+        names = {f["pattern"] for f in res["findings"]}
+        self.assertIn("chatbot_artifacts", names)
+        self.assertIn("ai_vocabulary", names)
+        self.assertIn("significance_inflation", names)
+
+    def test_clean_prose_scores_low(self) -> None:
+        res = unslop_audit.audit_prose(Path("README.md"), CLEAN_PROSE, "docs")
+        self.assertLessEqual(res["score"], 20)
+        self.assertEqual(res["verdict"], "clean")
+
+    def test_strip_non_prose_ignores_code_and_frontmatter(self) -> None:
+        doc = "---\nname: test\ndescription: seamless delve tapestry\n---\n\n```python\n# Great question! delve\n```\n\nWe fixed the parser timeout.\n"
+        res = unslop_audit.audit_prose(Path("guide.md"), doc, "docs")
+        self.assertEqual(res["score"], 0)
+        self.assertEqual(res["findings"], [])
+
+    def test_commit_profile_flags_vague_commit_verbs(self) -> None:
+        msg = "feat: improves robustness and enhances functionality"
+        res = unslop_audit.audit_prose(Path("COMMIT_EDITMSG"), msg, "commit")
+        names = {f["pattern"] for f in res["findings"]}
+        self.assertIn("ai_commit_verbs", names)
+        self.assertGreater(res["score"], 25)
+
+    def test_ui_slop_flags_errors_and_warnings(self) -> None:
+        res = unslop_audit.audit_ui(Path("Hero.tsx"), SLOP_UI)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("purple-gradient-slop", rules)
+        self.assertIn("lorem-ipsum", rules)
+        self.assertIn("emoji-ui-icon", rules)
+        self.assertIn("apologetic-error-copy", rules)
+        self.assertGreaterEqual(res["errors"], 2)
+
+    def test_clean_ui_has_zero_findings(self) -> None:
+        res = unslop_audit.audit_ui(Path("Home.html"), CLEAN_UI)
+        self.assertEqual(res["errors"], 0)
+        self.assertEqual(res["warnings"], 0)
+
+    def test_css_missing_reduced_motion_flagged(self) -> None:
+        css = "@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }"
+        res = unslop_audit.audit_ui(Path("app.css"), css)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("missing-reduced-motion", rules)
+        self.assertEqual(res["errors"], 1)
+
+    def test_cli_strict_exit_codes_and_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            slop_file = Path(tmp) / "slop.md"
+            slop_file.write_text(SLOP_PROSE, encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "unslop_audit.py"), "--strict", "--json", str(slop_file)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 2)
+            payload = json.loads(proc.stdout)
+            self.assertFalse(payload["passed"])
+            self.assertEqual(len(payload["results"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,12 @@
+---
+description: Unified anti-slop rules for prose, UI design, software engineering, and anti-sycophancy.
+globs: "**/*"
+alwaysApply: true
+---
+
+Follow the unified `unslop` skill (`skills/unslop/SKILL.md`):
+
+1. **Think Before Coding**: Surface assumptions, ambiguities, and tradeoffs before editing. Do not invent speculative abstractions or touch unrelated code.
+2. **Write Like a Human**: Cut AI vocabulary (`delve`, `tapestry`, `testament`), binary contrasts (`not just X, but Y`), em-dash chains, adverbs, and chatbot openers (`Great question!`). Preserve quotes and numbers verbatim.
+3. **Reject UI Slop**: Avoid default purple-blue gradients, nested card grids, Inter-everywhere defaults, ALL-CAPS eyebrows, and emoji icons. Meet >= 4.5:1 text contrast and include `prefers-reduced-motion` for animations.
+4. **Verify Everything**: Run real tests, builds, or `python skills/unslop/scripts/unslop_audit.py` before claiming completion.

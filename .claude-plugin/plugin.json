@@ -1,0 +1,21 @@
+{
+  "name": "unslop",
+  "description": "One unified anti-slop skill combining prose humanization, anti-slop UI craft, Karpathy coding discipline, Superpowers verification, and anti-sycophancy.",
+  "version": "1.0.0",
+  "author": {
+    "name": "seira-14",
+    "url": "https://github.com/seira-14"
+  },
+  "repository": "https://github.com/seira-14/unslop",
+  "license": "MIT",
+  "keywords": [
+    "ai-skills",
+    "anti-slop",
+    "humanizer",
+    "frontend-design",
+    "karpathy",
+    "tdd",
+    "agent-skills"
+  ],
+  "skills": "./skills/"
+}
