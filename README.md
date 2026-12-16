@@ -4,7 +4,7 @@
 
 English | [Bahasa Indonesia](./README.id.md)
 
-[![CI](https://github.com/seira-14/unslop/actions/workflows/ci.yml/badge.svg)](https://github.com/seira-14/unslop/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![Latest release](https://img.shields.io/github/v/release/seira-14/unslop?color=156649)](https://github.com/seira-14/unslop/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](skills/unslop/scripts/unslop_audit.py)
+[![CI](https://github.com/seira-14/unslop/actions/workflows/ci.yml/badge.svg)](https://github.com/seira-14/unslop/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![Latest release](https://img.shields.io/github/v/release/seira-14/unslop?color=156649)](https://github.com/seira-14/unslop/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](skills/unslop/scripts/unslop_audit.py) [![skills.sh](https://skills.sh/b/seira-14/unslop)](https://skills.sh/seira-14/unslop)
 
 ![Before and after comparison showing unslop removing prose padding, purple-gradient UI slop, and speculative code bloat](assets/unslop-banner.svg)
 
@@ -35,6 +35,9 @@ npx skills add seira-14/unslop
 - [Audit CLI](#audit-cli)
 - [How to know it is working](#how-to-know-it-is-working)
 - [Evidence and limits](#evidence-and-limits)
+- [What it won't do](#what-it-wont-do)
+- [How it compares](#how-it-compares)
+- [FAQ](#faq)
 - [Contributing](#contributing)
 - [Inspiration and credits](#inspiration-and-credits)
 - [License](#license)
@@ -263,6 +266,46 @@ You will notice four concrete shifts after loading `unslop`:
 - **Benchmark suite**: Use [eval-prompts.json](skills/unslop/assets/eval-prompts.json) to test any model before and after loading `unslop`.
 - **Unit tests**: Run `python -m unittest discover -s tests -v` to verify the auditor and hook behavior locally.
 - **What this does not do**: `unslop` improves writing clarity, UI craft, and engineering discipline for human readers and reviewers; it is not designed to evade third-party AI detector classifiers.
+
+## What it won't do
+
+- Fix factual errors. The auditor matches surface patterns, so check every number and claim yourself.
+- Defeat AI detectors. It is a clarity and review tool, not an evasion tool.
+- Rewrite code for you. `--mode=code` flags patterns such as `except: pass`; the agent still has to make the fix.
+- Change clean text. A file with no findings scores 0 and needs no edit.
+- Replace human taste. It catches known tells, not every weak design or argument.
+
+## How it compares
+
+Several strong projects cover one slice of this problem. This map is a scope comparison, not a quality ranking; the dated snapshot lives in [`launch/competitive-landscape.md`](launch/competitive-landscape.md).
+
+| Project type | Examples | Best fit | Scope gap unslop targets |
+|---|---|---|---|
+| Prose humanizer skills | [blader/humanizer](https://github.com/blader/humanizer), [theclaymethod/unslop](https://github.com/theclaymethod/unslop), [MohamedAbdallah-14/unslop](https://github.com/MohamedAbdallah-14/unslop) | Deep writing edits, voice matching, prose evaluations | Little or no UI, code, or agent-reply rules |
+| UI unslop skills | [heydamir/unslop](https://github.com/heydamir/unslop), [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything), [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) | Cleaning generated interfaces and interface copy | Limited prose, code, or truthfulness coverage |
+| Unified skill | unslop (this repo) | One install covering prose, UI, code, and agent replies, with a deterministic CLI | Less depth per domain than a dedicated specialist |
+
+Use a specialist repo when you only need one domain at expert depth. Use `unslop` when you want one router, one hook, and one auditor across all four domains.
+
+## FAQ
+
+| Question | Short answer |
+|---|---|
+| Do I need an API key or network access? | No. The skill runs inside the agent you already use, and `unslop_audit.py` is zero-dependency Python that runs offline. |
+| Is this an AI detector or an evasion tool? | No. It edits prose for clarity and reviewer signal, and it is not designed to defeat classifiers. |
+| Which languages are supported? | English prose patterns are the default. `--lang=id` adds 12 Indonesian cliché checks plus the shared formatting checks. Other languages still get the formatting checks. |
+| Why do four benchmark cases score 0/100 in both columns? | The baseline already avoided every listed tell in those prompts. That is a ceiling effect for this small lexical audit, not proof of quality; the saved outputs show the full answers. |
+| Can the auditor be wrong? | Yes. It uses regex and sentence rhythm, so it flags candidates for review and misses context. Treat every finding as a prompt to look, not a verdict. |
+| Is it free? | Yes. MIT license; use it, fork it, and ship it. |
+
+## Contributing
+
+Bug reports, new patterns, language profiles, and benchmark runs are welcome in English or Indonesian. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the local checks and open tasks, then browse the [good first issues](https://github.com/seira-14/unslop/labels/good%20first%20issue). Run the checks locally before opening a PR:
+
+```bash
+python -m unittest discover -s tests -v
+python skills/unslop/scripts/unslop_audit.py --profile=docs --strict README.md README.id.md skills/unslop/SKILL.md
+```
 
 ## Inspiration and credits
 

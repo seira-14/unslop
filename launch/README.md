@@ -7,6 +7,7 @@ Everything needed to announce unslop v1.1.0 and work toward 100 GitHub stars in 
 | [social-posts.md](social-posts.md) | Ready-to-post copy for X, LinkedIn, Reddit, Hacker News, Dev.to, and awesome list PRs |
 | [30-day-plan.md](30-day-plan.md) | Week-by-week distribution schedule, targets, and metrics to watch |
 | [release-notes-v1.1.0.md](release-notes-v1.1.0.md) | Body text for the GitHub release (already published as `v1.1.0`) |
+| [competitive-landscape.md](competitive-landscape.md) | Dated snapshot of related repositories, feature gaps, and directory eligibility |
 
 ## Assets
 
@@ -20,10 +21,13 @@ Opened on 2026-12-16. The state column records what the linked page showed at th
 
 | Target | Link | State |
 |---|---|---|
-| Awesome AI Plugins, Agent Skills | https://github.com/hashgraph-online/awesome-ai-plugins/pull/1937 | Open, catalog scan passed at 82 of 75 points |
+| skills.sh | https://skills.sh/seira-14/unslop | Auto-listed; badge reports 1 skill, badge added to both READMEs |
+| Awesome AI Plugins, Agent Skills | https://github.com/hashgraph-online/awesome-ai-plugins/pull/1937 | Open, catalog scan passed at 82 of 75 points; hardening commit linked in a comment |
 | Awesome Agent Capabilities, wave 3 | https://github.com/HarnessMD/awesome-agent-capabilities/pull/52 | Open, repo checks waiting on maintainer |
 | Awesome Antigravity Plugins, Skill Suites | https://github.com/biTQ-m/awesome-antigravity-plugins/pull/123 | Open, `scripts/validate.py` passes on the branch |
 | AgentSkillsHub | https://agentskillshub.top | Free queue submitted, inclusion needs a README, a license, and 10 stars or active commits |
+
+The dated scan of related repositories and the eligibility rules for other directories are in [competitive-landscape.md](competitive-landscape.md). VoltAgent, travisvn, and hesreallyhim have star or age gates the repo does not meet yet, so no PR was opened there.
 
 ## Posted
 

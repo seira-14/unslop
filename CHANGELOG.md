@@ -2,6 +2,20 @@
 
 Notable changes to `unslop` are recorded here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- skills.sh listing badge in both READMEs.
+- README sections on scope limits, comparison with related prose and UI skills, and FAQ.
+- CI test matrix for Python 3.9, 3.11, and 3.13, plus a weekly schedule and manual dispatch trigger.
+- Dated competitive landscape snapshot in `launch/competitive-landscape.md`.
+
+### Changed
+
+- Expanded contributing guidance with a working local self-audit command and a link to the good first issue label.
+- Recorded the skills.sh listing and directory eligibility notes in the launch kit.
+
 ## [1.1.0] - 2026-12-15
 
 First tagged release.

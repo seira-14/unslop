@@ -4,7 +4,7 @@
 
 [English](./README.md) | Bahasa Indonesia
 
-[![CI](https://github.com/seira-14/unslop/actions/workflows/ci.yml/badge.svg)](https://github.com/seira-14/unslop/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![Latest release](https://img.shields.io/github/v/release/seira-14/unslop?color=156649)](https://github.com/seira-14/unslop/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io)
+[![CI](https://github.com/seira-14/unslop/actions/workflows/ci.yml/badge.svg)](https://github.com/seira-14/unslop/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![Latest release](https://img.shields.io/github/v/release/seira-14/unslop?color=156649)](https://github.com/seira-14/unslop/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![skills.sh](https://skills.sh/b/seira-14/unslop)](https://skills.sh/seira-14/unslop)
 
 ![Perbandingan sebelum dan sesudah menggunakan unslop pada prose, UI, dan kode](assets/unslop-banner.svg)
 
@@ -85,9 +85,40 @@ python benchmarks/score_outputs.py
 
 Empat dari lima jawaban baseline sudah lolos audit leksikal, jadi hasil ini menunjukkan *ceiling effect*. Satu-satunya selisih skor berasal dari satu em dash di `truth-anti-sycophancy` (3/100 menjadi 0/100). Kedua file Python lulus 4 unit test masing-masing. Skornya adalah satu kali jalan per prompt (n=1) dengan auditor berbasis regex dan ritme kalimat. Ini uji asap yang bisa diulang, bukan bukti statistik.
 
+## Yang tidak dilakukan
+
+- Memperbaiki fakta yang salah. Auditor hanya mencocokkan pola permukaan, jadi periksa ulang angka dan klaim sendiri.
+- Menembus detektor AI. Ini alat kejelasan dan review, bukan alat penghindaran detektor.
+- Menulis ulang kode. `--mode=code` menandai pola seperti `except: pass`, tetapi perbaikannya tetap dikerjakan agen.
+- Mengubah teks yang sudah bersih. File tanpa temuan mendapat skor 0 dan tidak perlu diedit.
+- Menggantikan selera manusia. Alat ini menangkap kebiasaan umum, bukan semua keputusan desain atau argumen yang lemah.
+
+## Perbandingan
+
+Repo lain di ruang ini kuat pada satu bidang. Peta di bawah membandingkan cakupan, bukan kualitas; snapshot bertanggal ada di [`launch/competitive-landscape.md`](launch/competitive-landscape.md).
+
+| Jenis proyek | Contoh | Paling cocok untuk | Celah yang diisi unslop |
+|---|---|---|---|
+| Skill humanizer prose | [blader/humanizer](https://github.com/blader/humanizer), [theclaymethod/unslop](https://github.com/theclaymethod/unslop), [MohamedAbdallah-14/unslop](https://github.com/MohamedAbdallah-14/unslop) | Edit tulisan mendalam, pencocokan suara, evaluasi prose | Minim aturan UI, kode, dan jawaban agen |
+| Skill UI unslop | [heydamir/unslop](https://github.com/heydamir/unslop), [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything), [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) | Membersihkan tampilan dan copy antarmuka hasil AI | Cakupan prose, kode, dan kejujuran terbatas |
+| Skill terpadu | unslop (repo ini) | Satu instalasi untuk prose, UI, kode, dan jawaban agen, plus CLI deterministik | Lebih dangkal per bidang dibanding spesialis |
+
+Pakai repo spesialis jika Anda hanya butuh satu bidang di kedalaman tinggi. Pakai `unslop` jika Anda ingin satu router, satu hook, dan satu auditor untuk empat bidang sekaligus.
+
+## FAQ
+
+| Pertanyaan | Jawaban singkat |
+|---|---|
+| Perlu API key atau koneksi internet? | Tidak. Skill berjalan di agen yang sudah Anda pakai, dan `unslop_audit.py` tidak butuh dependensi eksternal. |
+| Apakah ini detektor AI atau alat untuk menghindari detektor? | Bukan. Ini alat untuk kejelasan tulisan dan bahan review. |
+| Bahasa apa saja yang didukung? | Pola Inggris aktif secara default. `--lang=id` menambah 12 pemeriksaan klise Bahasa Indonesia dan pemeriksaan format bersama. Bahasa lain tetap mendapat pemeriksaan format. |
+| Kenapa empat kasus benchmark bernilai 0/100 di kedua kolom? | Jawaban baseline sudah bebas dari pola yang diperiksa. Itu ceiling effect untuk audit leksikal kecil ini, bukan bukti kualitas menyeluruh; output lengkap tersimpan di `benchmarks/v1.1.0/`. |
+| Apakah auditor bisa salah? | Bisa. Auditor memakai regex dan ritme kalimat, jadi perlakukan temuan sebagai ajakan memeriksa, bukan vonis. |
+| Apakah gratis? | Ya, lisensi MIT. |
+
 ## Kontribusi
 
-Kontribusi terbuka untuk siapa saja, dalam bahasa Inggris atau Indonesia. Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk daftar issue pemula, cara menambah pola baru, dan perintah verifikasi yang dijalankan CI. Perubahan terbaru dicatat di [CHANGELOG.md](CHANGELOG.md).
+Kontribusi terbuka untuk siapa saja, dalam bahasa Inggris atau Indonesia. Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk daftar issue pemula, cara menambah pola baru, dan perintah verifikasi yang dijalankan CI, lalu lihat [good first issues](https://github.com/seira-14/unslop/labels/good%20first%20issue). Perubahan terbaru dicatat di [CHANGELOG.md](CHANGELOG.md).
 
 ## Lisensi
 
