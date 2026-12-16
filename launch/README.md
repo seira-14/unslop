@@ -14,6 +14,19 @@ Everything needed to announce unslop v1.1.0 and work toward 100 GitHub stars in 
 - `assets/unslop-banner.svg`: README banner.
 - `benchmarks/v1.1.0/`: saved baseline and unslop outputs behind every number quoted in the posts.
 
+## Live submissions
+
+Opened on 2026-12-16. The state column records what the linked page showed at the end of that session.
+
+| Target | Link | State |
+|---|---|---|
+| Awesome AI Plugins, Agent Skills | https://github.com/hashgraph-online/awesome-ai-plugins/pull/1937 | Open, catalog scan passed at 82 of 75 points |
+| Awesome Agent Capabilities, wave 3 | https://github.com/HarnessMD/awesome-agent-capabilities/pull/52 | Open, repo checks waiting on maintainer |
+| Awesome Antigravity Plugins, Skill Suites | https://github.com/biTQ-m/awesome-antigravity-plugins/pull/123 | Open, `scripts/validate.py` passes on the branch |
+| AgentSkillsHub | https://agentskillshub.top | Free queue submitted, inclusion needs a README, a license, and 10 stars or active commits |
+
+X, LinkedIn, Reddit, Hacker News, and Dev.to still need a manual login before the copy in [social-posts.md](social-posts.md) can be posted.
+
 ## Before posting
 
 1. Run `python benchmarks/score_outputs.py` and confirm the scores match the posts.
