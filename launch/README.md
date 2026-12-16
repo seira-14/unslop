@@ -25,7 +25,13 @@ Opened on 2026-12-16. The state column records what the linked page showed at th
 | Awesome Antigravity Plugins, Skill Suites | https://github.com/biTQ-m/awesome-antigravity-plugins/pull/123 | Open, `scripts/validate.py` passes on the branch |
 | AgentSkillsHub | https://agentskillshub.top | Free queue submitted, inclusion needs a README, a license, and 10 stars or active commits |
 
-X, LinkedIn, Reddit, Hacker News, and Dev.to still need a manual login before the copy in [social-posts.md](social-posts.md) can be posted.
+## Posted
+
+| Where | When | Link |
+|---|---|---|
+| X thread, 7 posts, social preview on the first post | 2026-12-16 | https://x.com/alifahgs/status/2133124127670321287 |
+
+LinkedIn, Reddit, Hacker News, and Dev.to still need a login before the copy in [social-posts.md](social-posts.md) can be posted.
 
 ## Before posting
 
