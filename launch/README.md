@@ -35,7 +35,13 @@ The dated scan of related repositories and the eligibility rules for other direc
 |---|---|---|
 | X thread, 7 posts, social preview on the first post | 2026-12-16 | https://x.com/alifahgs/status/2133124127670321287 |
 
-LinkedIn, Reddit, Hacker News, and Dev.to still need a login before the copy in [social-posts.md](social-posts.md) can be posted.
+## Blocked or waiting on login
+
+| Where | What happened on 2026-12-16 | Next step |
+|---|---|---|
+| Hacker News | Login as `seira-14` worked, but the submit form redirected to `/showlim`: HN is temporarily restricting Show HN posts from new accounts. No submission was created. | Participate genuinely first, build account history, then retry Show HN |
+| Reddit | In-app browser is logged out; tab is open at the login page | Log in, read r/SideProject rules, then post |
+| LinkedIn, Dev.to | In-app browser is logged out | Log in before using the copy in [social-posts.md](social-posts.md) |
 
 ## Before posting
 
