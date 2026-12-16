@@ -6,13 +6,13 @@
 
 [![CI](https://github.com/seira-14/unslop/actions/workflows/ci.yml/badge.svg)](https://github.com/seira-14/unslop/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![Latest release](https://img.shields.io/github/v/release/seira-14/unslop?color=156649)](https://github.com/seira-14/unslop/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![skills.sh](https://skills.sh/b/seira-14/unslop)](https://skills.sh/seira-14/unslop)
 
-![Perbandingan sebelum dan sesudah menggunakan unslop pada prose, UI, dan kode](assets/unslop-banner.svg)
+![Banner unslop: menghilangkan AI slop dari tulisan, UI, kode, dan jawaban agen](assets/hero-banner.png)
 
 ```bash
 npx skills add seira-14/unslop
 ```
 
-**Tidak pakai terminal?** Buka [SKILL.md](skills/unslop/SKILL.md), salin isinya ke chat AI Anda, lalu tempel draf atau tugas di bawahnya.
+**Tidak pakai terminal?** Buka [unslop-prompt.md](unslop-prompt.md), salin seluruh file ke chat AI apa pun, lalu tempel draf atau tugas di bawahnya. Keempat playbook sudah lengkap di dalam satu file itu.
 
 ## Kenapa unslop dibuat
 

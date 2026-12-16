@@ -6,7 +6,7 @@ English | [Bahasa Indonesia](./README.id.md)
 
 [![CI](https://github.com/seira-14/unslop/actions/workflows/ci.yml/badge.svg)](https://github.com/seira-14/unslop/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![Latest release](https://img.shields.io/github/v/release/seira-14/unslop?color=156649)](https://github.com/seira-14/unslop/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](skills/unslop/scripts/unslop_audit.py) [![skills.sh](https://skills.sh/b/seira-14/unslop)](https://skills.sh/seira-14/unslop)
 
-![Before and after comparison showing unslop removing prose padding, purple-gradient UI slop, and speculative code bloat](assets/unslop-banner.svg)
+![unslop banner: strips AI slop from writing, UI, code, and agent replies](assets/hero-banner.png)
 
 ```bash
 npx skills add seira-14/unslop
@@ -14,7 +14,7 @@ npx skills add seira-14/unslop
 
 [Try it](#try-it) · [What changes](#what-changes) · [Benchmark](#benchmark) · [Six layers](#six-layers-of-defense) · [Install](#installation) · [Audit CLI](#audit-cli) · [Contributing](#contributing)
 
-**No terminal?** Open [SKILL.md](skills/unslop/SKILL.md), copy it into your chat, and paste your draft or task underneath.
+**No terminal?** Open [unslop-prompt.md](unslop-prompt.md), copy the whole file into any chat, and paste your draft or task underneath. It bundles the skill and all four playbooks in one paste-ready prompt.
 
 ## Table of contents
 
@@ -66,6 +66,8 @@ to take 14 minutes; now it takes 11 minutes. Let that sink in!
 ```
 
 ## What changes
+
+![Before and after comparison showing unslop removing prose padding, purple-gradient UI slop, and speculative code bloat](assets/unslop-banner.svg)
 
 | Domain | Before (slop) | After (unslop) |
 |---|---|---|

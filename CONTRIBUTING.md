@@ -16,6 +16,7 @@ This repo audits itself. Before you open a PR, run the checks below and keep you
 | Path | Purpose |
 |---|---|
 | `skills/unslop/SKILL.md` | Entry point loaded by agents; routes to one reference playbook |
+| `unslop-prompt.md` | Single paste-ready prompt that bundles the skill and all four playbooks for chat use without install |
 | `skills/unslop/references/` | Prose, UI, code, truth, and platform playbooks |
 | `skills/unslop/scripts/unslop_audit.py` | Zero-dependency auditor for prose, UI, and code |
 | `skills/unslop/scripts/install.py` | Cross-harness installer |
@@ -36,6 +37,8 @@ python skills/unslop/scripts/install.py --target all --dry-run
 ```
 
 CI runs these four commands on every push and pull request.
+
+`unslop-prompt.md` is the hand-maintained paste mirror of `SKILL.md` and the four reference playbooks. When you change a rule, pattern, or playbook section, update the matching section there as well.
 
 ## Adding a prose pattern
 

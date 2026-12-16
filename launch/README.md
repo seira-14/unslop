@@ -11,8 +11,9 @@ Everything needed to announce unslop v1.1.0 and work toward 100 GitHub stars in 
 
 ## Assets
 
-- `assets/social-preview.png` (1280x640): use as the first image on X and LinkedIn, and as the GitHub social preview.
-- `assets/unslop-banner.svg`: README banner.
+- `assets/hero-banner.png` (1280x640): dark hero banner at the top of both READMEs.
+- `assets/social-preview.png` (1280x640): current social preview image, identical to the hero banner. Upload it in GitHub repository Settings > Social preview.
+- `assets/unslop-banner.svg`: animated before-and-after comparison used in the `What changes` section of `README.md`.
 - `benchmarks/v1.1.0/`: saved baseline and unslop outputs behind every number quoted in the posts.
 
 ## Live submissions

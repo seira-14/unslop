@@ -6,6 +6,8 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 
 ### Added
 
+- `unslop-prompt.md`, a single paste-ready prompt that bundles `SKILL.md` and all four playbooks for use in any chat without installing anything. Both READMEs now link it from the no-terminal callout.
+- Dark hero banner `assets/hero-banner.png` at the top of both READMEs, also used as `assets/social-preview.png`. The animated before-and-after SVG now sits in the `What changes` section.
 - skills.sh listing badge in both READMEs.
 - README sections on scope limits, comparison with related prose and UI skills, and FAQ.
 - CI test matrix for Python 3.9, 3.11, and 3.13, plus a weekly schedule and manual dispatch trigger.
