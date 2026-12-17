@@ -117,3 +117,4 @@ Add one row per day. Keep it short.
 - [competitive-landscape.md](competitive-landscape.md): similar repos and directory eligibility
 - [README.md](README.md): live submissions and blocked channels
 - [daily-log.md](daily-log.md): one row per day from 2026-12-18 to 2027-01-13
+- [competitive-watch.md](competitive-watch.md): daily rival scan log and feature scoreboard

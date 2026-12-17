@@ -14,6 +14,7 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 - Dated competitive landscape snapshot in `launch/competitive-landscape.md`.
 - Live 100-star tracker in `launch/100-stars-in-30-days.md` with measured baseline, conversion math, dated checkpoints, channel board, and log tables.
 - Daily log template in `launch/daily-log.md` covering 2026-12-18 to 2027-01-13 for the scheduled daily repo check.
+- Daily competitive watch in `launch/competitive-watch.md`: rival scan queries, feature scoreboard, and rules for closing gaps.
 
 ### Changed
 

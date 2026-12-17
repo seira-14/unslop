@@ -1,0 +1,51 @@
+# Competitive watch: daily scan
+
+Updated by the 09:00 WIB daily repo check from 2026-12-18 to 2027-01-13. The dated baseline is [competitive-landscape.md](competitive-landscape.md). This file tracks rivals that are popular or newly created, and the concrete gaps we close so `seira-14/unslop` stays ahead on features, not on claims.
+
+## How the scan works
+
+GitHub REST search API, authenticated with the repo owner's token (30 requests per minute limit, so keep it to 5 to 8 queries per run):
+
+1. `unslop in:name,description,readme sort:stars` for popular repos in the same name space.
+2. `"anti slop" OR "anti-slop" in:name,description,readme sort:stars` for popular anti-slop repos.
+3. `"ai slop" skill in:name,description,readme sort:stars` for skill-format rivals.
+4. `humanizer skill in:name,description sort:stars` for prose rivals.
+5. `"ai slop" OR humanizer OR "claude skill" in:name,description created:>2026-12-01 sort:updated` for the newest entrants.
+6. Tracked peers from [competitive-landscape.md](competitive-landscape.md) and the previous rows below, fetched by `owner/repo` for star count and `pushed_at`.
+
+Record only facts returned by the API or stated in the peer's README. Stars are reach, not quality. "Ahead" means measurable: more documented capabilities covered in one skill, working deterministic checks, CI, tests, changelog, and released versions.
+
+## Feature scoreboard
+
+Filled from observed README and API data. Update a row when a peer ships something new or when we close a gap.
+
+| Capability | seira-14/unslop (2026-12-17) | Strongest peer observed | Gap or action |
+|---|---|---|---|
+| Unified prose, UI, code, and truth rules in one skill | Yes | Specialists cover one domain each | Keep, and keep the routing table current |
+| Zero-dependency audit CLI for prose, UI, and code | Yes | Dotnet/UI linters exist as separate tools | Add checks when a documented rival rule is missing |
+| Indonesian prose pattern set (`--lang=id`) | Yes, 12 checks | None seen in tracked peers | Promote as the differentiator in Indonesian posts |
+| Paste-ready prompt without install (`unslop-prompt.md`) | Yes | None seen in tracked peers | Keep synced with SKILL.md and references |
+| Terminal demo GIF | No (issue #5) | Many popular rivals show one | High priority: record once the audit output is stable |
+| Benchmark on a second model family | No (issue #7) | Usually one model or none | High priority for credibility |
+| UI rule coverage for Tailwind v4 and Next.js | No (issue #6) | UI specialists go deeper | Good first issue, ship in v1.2.0 if still open |
+| SARIF export for code scanning | No (issue #4) | Rare among peers | Differentiator if shipped |
+| Spanish prose profile | No (issue #3) | Some prose tools ship multiple languages | Good first issue |
+| Voice-training command | Prompt-only | theclaymethod/unslop markets voice matching | Keep the lighter prompt, revisit only if asked |
+| npm or PyPI package | No | Some rivals ship via npm | Lower priority than GIF and benchmark |
+
+## Daily scan log
+
+One row per scan day. Keep notes short and factual.
+
+| Date | New or notable peers found | Top peer by stars | Tracked star changes | Feature gap found | Action taken |
+|---|---|---|---|---|---|
+| 2026-12-17 (baseline) | blader/humanizer 81,290; heydamir/unslop 30,671; erkamyaman/unslop-anything 3,971 | blader/humanizer | none measured yet | Demo GIF, second benchmark model, Tailwind v4 rules | Backlog already listed as issues #3 to #7 |
+| 2026-12-18 | | | | | |
+
+## Rules
+
+- Ideas from peers are fine. Copying their code or prose verbatim is not; respect each license and attribute any adapted pattern.
+- Never claim "better" in public copy without a specific, checkable comparison (capability present, test passing, command working).
+- Small, verifiable improvements (a missing check, a docs correction, a test, a comparison row with a source) can be implemented in the same daily run, with tests and audits run before commit.
+- Larger features become issues in this repo with the right label, then wait for a contributor or a release window.
+- Do not chase every rival feature. Only close gaps that make the unified skill and audit CLI measurably more useful.
