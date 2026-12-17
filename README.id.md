@@ -14,6 +14,8 @@ npx skills add seira-14/unslop
 
 **Tidak pakai terminal?** Buka [unslop-prompt.md](unslop-prompt.md), salin seluruh file ke chat AI apa pun, lalu tempel draf atau tugas di bawahnya. Keempat playbook sudah lengkap di dalam satu file itu.
 
+**Sudah terdaftar di:** [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) dan [awesome-antigravity-plugins](https://github.com/biTQ-m/awesome-antigravity-plugins).
+
 ## Kenapa unslop dibuat
 
 Biasanya developer harus memasang 4–5 repo terpisah untuk memperbaiki kebiasaan buruk LLM: satu untuk menulis, satu untuk UI, satu untuk disiplin coding, dan satu lagi untuk verifikasi. `unslop` menggabungkan pola terbaik dari repo populer (`humanizer`, `stop-slop`, `humanize`, `impeccable`, `taste-skill`, `karpathy-guidelines`, `superpowers`, `anthropics/skills`) ke dalam **satu skill** dengan 6 lapisan pertahanan aktif.

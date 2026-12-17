@@ -16,6 +16,8 @@ npx skills add seira-14/unslop
 
 **No terminal?** Open [unslop-prompt.md](unslop-prompt.md), copy the whole file into any chat, and paste your draft or task underneath. It bundles the skill and all four playbooks in one paste-ready prompt.
 
+**Listed in:** [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) and [awesome-antigravity-plugins](https://github.com/biTQ-m/awesome-antigravity-plugins).
+
 ## Table of contents
 
 - [Why unslop exists](#why-unslop-exists)

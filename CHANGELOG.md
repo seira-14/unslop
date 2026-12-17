@@ -18,6 +18,7 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 
 - Expanded contributing guidance with a working local self-audit command and a link to the good first issue label.
 - Recorded the skills.sh listing and directory eligibility notes in the launch kit.
+- Recorded the merged awesome-ai-plugins and awesome-antigravity-plugins listings, and added a "Listed in" line to both READMEs.
 
 ## [1.1.0] - 2026-12-15
 

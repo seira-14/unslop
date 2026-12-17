@@ -21,7 +21,7 @@ What is already live:
 - `v1.1.0` release, CI on Python 3.9, 3.11, and 3.13 (green on `348dc83`), and the skills.sh listing.
 - Dark hero banner at the top of both READMEs, `unslop-prompt.md` paste-ready prompt, comparison and FAQ sections.
 - X thread posted 2026-12-16 and one reply under the viral @BenjaminUIX "10 skills that kill AI slop" post (974.1K views; 1 view on our reply at last check).
-- Directory PRs open: awesome-ai-plugins #1937, awesome-agent-capabilities #52, awesome-antigravity-plugins #123. AgentSkillsHub queued.
+- Directory listings: merged into awesome-ai-plugins (#1937, HOL AI Plugin Registry) on 2026-12-16 and awesome-antigravity-plugins (#123) on 2026-12-17. awesome-agent-capabilities #52 is still open. AgentSkillsHub is queued.
 - Weekly repo check automation every Monday 09:00 WIB (next: 2026-12-21).
 
 What is blocked or unstarted:
@@ -62,7 +62,7 @@ Directory gates to revisit as stars grow: AgentSkillsHub and `travisvn` at 10 st
 - [ ] Log in to Dev.to and publish the full article. Outline is in [social-posts.md](social-posts.md). Add one real before/after scored with `unslop_audit.py`.
 - [ ] Post one Indonesian LinkedIn update and one Indonesian community post (Telegram or Discord). Lead with `--lang=id` and the paste-ready `unslop-prompt.md`.
 - [ ] Reply to the two open X threads where a relevant answer adds value. Do not drop the link unless asked.
-- [ ] Check the three open directory PRs and reply to any maintainer comments the same day.
+- [ ] Check awesome-agent-capabilities #52 and reply to any maintainer comments the same day. The other two directory PRs are merged.
 - [ ] Run the weekly review on Dec 21: stars, views, uniques, clones, referrers, conversion rate. Update the weekly log below.
 - [ ] Pick the v1.2.0 issue to ship in week 2 and comment on it with a plan.
 
@@ -78,7 +78,7 @@ Posting cadence cap: two self-referential posts per day across all channels, one
 | Dev.to + Hashnode | Blocked on login, outline only | Publish full article, cross-post with canonical URL | One account, honest benchmark n=1 note |
 | LinkedIn | Blocked on login | Indonesian post from the draft | Do not reuse Reddit title and body verbatim |
 | skills.sh | Listed | Keep badge and install command working | None |
-| Directories | 3 PRs open, 1 queued | Reply to maintainers, revisit gated lists at each star threshold | Respect each list's contribution guide and gates |
+| Directories | 2 listings merged, 1 PR open, 1 queued | Reply to the #52 maintainer, revisit gated lists at each star threshold | Respect each list's contribution guide and gates |
 | Indonesian communities | Not started | Two posts in week 1, then one per week | Share as a builder asking for feedback, not as an ad |
 
 ## Weekly log
