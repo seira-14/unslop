@@ -1,0 +1,35 @@
+# Daily log, 2026-12-18 to 2027-01-13
+
+One row per day, filled by the 09:00 WIB daily repo check. Sources: GitHub API for stars, issues, and PRs; Insights > Traffic for views, unique visitors, and referrers. Leave a cell blank when the value was not measured. Do not estimate.
+
+Baseline on 2026-12-17: 1 star, 3 unique visitors, 14 views, 85 unique clones (14-day window), top referrer github.com.
+
+| Date | Stars | Delta | Unique visitors (14d) | Views (14d) | Top referrer | New issues/PRs | Action taken | Notes |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-18 | | | | | | | | |
+| 2026-12-19 | | | | | | | | |
+| 2026-12-20 | | | | | | | | |
+| 2026-12-21 | | | | | | | | |
+| 2026-12-22 | | | | | | | | |
+| 2026-12-23 | | | | | | | | |
+| 2026-12-24 | | | | | | | | |
+| 2026-12-25 | | | | | | | | |
+| 2026-12-26 | | | | | | | | |
+| 2026-12-27 | | | | | | | | |
+| 2026-12-28 | | | | | | | | |
+| 2026-12-29 | | | | | | | | |
+| 2026-12-30 | | | | | | | | |
+| 2026-12-31 | | | | | | | | |
+| 2027-01-01 | | | | | | | | |
+| 2027-01-02 | | | | | | | | |
+| 2027-01-03 | | | | | | | | |
+| 2027-01-04 | | | | | | | | |
+| 2027-01-05 | | | | | | | | |
+| 2027-01-06 | | | | | | | | |
+| 2027-01-07 | | | | | | | | |
+| 2027-01-08 | | | | | | | | |
+| 2027-01-09 | | | | | | | | |
+| 2027-01-10 | | | | | | | | |
+| 2027-01-11 | | | | | | | | |
+| 2027-01-12 | | | | | | | | |
+| 2027-01-13 | | | | | | | | |

@@ -13,6 +13,7 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 - CI test matrix for Python 3.9, 3.11, and 3.13, plus a weekly schedule and manual dispatch trigger.
 - Dated competitive landscape snapshot in `launch/competitive-landscape.md`.
 - Live 100-star tracker in `launch/100-stars-in-30-days.md` with measured baseline, conversion math, dated checkpoints, channel board, and log tables.
+- Daily log template in `launch/daily-log.md` covering 2026-12-18 to 2027-01-13 for the scheduled daily repo check.
 
 ### Changed
 

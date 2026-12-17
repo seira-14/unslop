@@ -6,6 +6,7 @@ Everything needed to announce unslop v1.1.0 and work toward 100 GitHub stars in 
 |---|---|
 | [social-posts.md](social-posts.md) | Ready-to-post copy for X, LinkedIn, Reddit, Hacker News, Dev.to, and awesome list PRs |
 | [100-stars-in-30-days.md](100-stars-in-30-days.md) | Live target tracker: measured baseline, conversion math, weekly checkpoints, channel board, and logs |
+| [daily-log.md](daily-log.md) | One dated row per day from 2026-12-18 to 2027-01-13, filled by the daily repo check |
 | [30-day-plan.md](30-day-plan.md) | Original week-by-week distribution schedule, targets, and metrics to watch |
 | [release-notes-v1.1.0.md](release-notes-v1.1.0.md) | Body text for the GitHub release (already published as `v1.1.0`) |
 | [competitive-landscape.md](competitive-landscape.md) | Dated snapshot of related repositories, feature gaps, and directory eligibility |
