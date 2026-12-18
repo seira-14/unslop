@@ -11,10 +11,10 @@ Goal: reach 5 GitHub profile achievements, keep the account tidy and attractive,
 | Followers / following | 6 / 7 | GitHub API `/users/seira-14` |
 | Public repos | 16 (3 are forks of awesome lists) | GitHub API |
 | Stars on own repos | 1 (all on `unslop`) | GitHub API |
-| Achievements on profile | 1: Pull Shark | Profile page badge list |
+| Achievements on profile | 2 after 2026-12-18 work: Pull Shark, YOLO | Profile page badge list; YOLO appeared after PR #8 merged |
 | Display name | not set | GitHub API |
 | Bio, blog, location, X link | empty | GitHub API |
-| Profile README | exists, 162 lines; contains two unedited "Tech: Add the technologies you used here." placeholders; does not feature `unslop`; no X link | `seira-14/seira-14` |
+| Profile README | rewritten on 2026-12-18: placeholders removed, `unslop` featured first, X link added, badge wall trimmed | `seira-14/seira-14` commit `c7eb53f` |
 
 Token scopes are `gist, repo, workflow`. Profile settings (name, bio, location, website, social links, pinned repos) need the user's browser session; repository files can be updated with the token.
 
@@ -25,8 +25,8 @@ Criteria as observed on GitHub. Progress is checked from the profile page badges
 | Achievement | Criteria | Status 2026-12-18 | Legitimate path | Depends on others? |
 |---|---|---|---|---|
 | Pull Shark | 2 or more merged pull requests | Earned | Already earned via merged directory PRs #1937 and #123 | No |
-| Quickdraw | Close or merge an issue or PR within 5 minutes of opening it | Not yet | Route a real small change through a PR and merge it promptly, normal solo-maintainer flow | No |
-| YOLO | Merge a pull request without review | Not yet | Same real solo PR, merged without review on own repo | No |
+| Quickdraw | Close an issue or PR within 5 minutes of opening it | Not yet observed after PR #8 (merged, not plain closed) | If needed: open a real small issue, fix it in a linked PR, and let the merge close it within 5 minutes | No |
+| YOLO | Merge a pull request without review | Earned 2026-12-18 via PR #8, merged 3 seconds after opening | Already earned | No |
 | Starstruck | Repository owned by the account reaches 16 stars | Not yet (1 star) | Keep executing the 100-star plan; check at each weekly checkpoint | Yes, audience |
 | Pair Extraordinaire | Co-authored commits in a merged pull request | Not yet | Invite a real friend or contributor to co-author a genuine change; credit them | Yes, one collaborator |
 | Galaxy Brain | Accepted answers in GitHub Discussions | Not yet | Answer questions only where the answer is genuinely known; get accepted in active Q&A repos | Yes, asker accepts |
@@ -36,7 +36,7 @@ Most realistic path to 5: Pull Shark + Quickdraw + YOLO + Starstruck + one of Pa
 
 ## Profile polish checklist
 
-- [x] Rewrite the profile README: remove both placeholders, add `unslop` as the first featured project with install command, add the X link, and tighten the badge wall.
+- [x] Rewrite the profile README: remove both placeholders, add `unslop` as the first featured project with install command, add the X link, and tighten the badge wall (done 2026-12-18, commit `c7eb53f`).
 - [ ] Set display name, bio, location, website, and X username in GitHub profile settings (needs browser login).
 - [ ] Pin repositories in this order: `unslop`, `CapyMood2.0`, `Spendly`, best portfolio repo (needs browser login).
 - [ ] Add short descriptions and topics to repos that have none. Read each repo before writing one; never invent what it does.
@@ -51,7 +51,7 @@ Follower target: from 6 to 20 by 2027-01-13, tracked weekly. This is an aim, not
 
 | Date | Followers | Achievements | Stars | Profile items done | Action |
 |---|---|---|---|---|---|
-| 2026-12-18 (baseline) | 6 | 1 of 5: Pull Shark | 1 | Profile README rewritten | Earn Quickdraw and YOLO with the next real PR; ask user to fill profile settings |
+| 2026-12-18 (baseline) | 6 | 2 of 5: Pull Shark, YOLO | 1 | Profile README rewritten | Quickdraw not yet observed; profile settings and pinned repos need the user |
 | 2026-12-21 | | | | | |
 | 2026-12-28 | | | | | |
 | 2027-01-04 | | | | | |
