@@ -8,6 +8,8 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 
 - `unslop-prompt.md`, a single paste-ready prompt that bundles `SKILL.md` and all four playbooks for use in any chat without installing anything. Both READMEs now link it from the no-terminal callout.
 - Dark hero banner `assets/hero-banner.png` at the top of both READMEs, also used as `assets/social-preview.png`. The animated before-and-after SVG now sits in the `What changes` section.
+- Code audit rule `type-suppression-shortcut` flags TypeScript suppression comments and any-casts; UI playbook adds a no-placebo-controls rule. Both mirrored in `unslop-prompt.md`.
+- Account growth plan in `launch/account-growth.md`: 5-achievement path, profile polish checklist, and follower checkpoints from 2026-12-19 to 2027-01-13.
 - skills.sh listing badge in both READMEs.
 - README sections on scope limits, comparison with related prose and UI skills, and FAQ.
 - CI test matrix for Python 3.9, 3.11, and 3.13, plus a weekly schedule and manual dispatch trigger.

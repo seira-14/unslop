@@ -171,6 +171,14 @@ class UnslopAuditTests(unittest.TestCase):
         self.assertEqual(res["errors"], 0)
         self.assertEqual(res["warnings"], 0)
 
+    def test_code_audit_flags_typescript_suppression_shortcuts(self) -> None:
+        ts_source = "// @ts-ignore\nexport const raw = payload as any;\n"
+        res = unslop_audit.audit_code(Path("client.ts"), ts_source)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("type-suppression-shortcut", rules)
+        self.assertEqual(res["errors"], 0)
+        self.assertEqual(res["warnings"], 2)
+
     def test_cli_strict_exit_codes_json_and_github(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             slop_file = Path(tmp) / "slop.md"
