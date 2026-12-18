@@ -9,7 +9,8 @@ Supports three audit modes:
     (purple-blue gradients, Lorem Ipsum, decorative emoji icons, generic card shadows,
     unconstrained animations missing prefers-reduced-motion, apologetic error copy).
   - code (.py, .js, .ts, .mjs, .cjs, .go, .rs): checks LLM coding slop (silent
-    exception swallowing, unimplemented stubs, AI narration comments, debug leftovers).
+    exception swallowing, unimplemented stubs, AI narration comments, debug leftovers,
+    TypeScript suppression shortcuts).
 
 Usage:
   python unslop_audit.py README.md
@@ -323,6 +324,12 @@ CODE_RULES: tuple[StaticRule, ...] = (
         "warn",
         "Remove leftover console.log debug statements before shipping.",
         re.compile(r"\bconsole\.log\s*\("),
+    ),
+    StaticRule(
+        "type-suppression-shortcut",
+        "warn",
+        "Replace TypeScript suppression comments or any-casts with a typed fix or a comment stating the invariant.",
+        re.compile(r"@ts-(?:ignore|nocheck)\b|\bas\s+any\b"),
     ),
 )
 

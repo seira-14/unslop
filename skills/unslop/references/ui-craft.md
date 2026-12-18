@@ -44,6 +44,7 @@ Every shipped interface must meet these engineering and visual minimums:
 - **Spacing & Hierarchy**: Tight grouping inside related items; generous separation between sections; **more space above a heading than below it**. Equal left/right page margins.
 - **Elevation**: Pick either a crisp 1px border OR a subtle offset shadow—never stack a 1px border under a wide soft shadow. Ban one-sided accent bars down the left edge of rounded cards.
 - **Interactive States**: Every clickable or data-bound component handles **default, hover, focus-visible, active/pressed, disabled, loading, empty, and error** states.
+- **No placebo controls**: Every button, toggle, search field, and filter must perform its real action or be visibly disabled with a reason. Never ship decorative controls that look interactive and do nothing.
 - **Motion Restraint**: Prefer one authored page-load or interaction moment over identical fade-and-slide-up animations on every section. Always respect `@media (prefers-reduced-motion: reduce)`.
 - **Browser Chrome**: Style `::selection`, focus rings (`:focus-visible`), and underline offsets coherently with the palette.
 - **Real Assets & Visuals**:

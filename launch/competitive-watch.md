@@ -32,6 +32,9 @@ Filled from observed README and API data. Update a row when a peer ships somethi
 | Spanish prose profile | No (issue #3) | Some prose tools ship multiple languages | Good first issue |
 | Voice-training command | Prompt-only | theclaymethod/unslop markets voice matching | Keep the lighter prompt, revisit only if asked |
 | npm or PyPI package | No | Some rivals ship via npm | Lower priority than GIF and benchmark |
+| TypeScript suppression check (`@ts-ignore`, `@ts-nocheck`, any-casts) | Yes (2026-12-18) | dmmulroy/anti-slop ships a full Oxlint rule set | Lightweight regex check; no custom lint plugin yet |
+| No-placebo-controls UI rule | Yes (2026-12-18) | miqdadbadjuber/anti-slop (11,602 stars) | Rule added to the playbook; no static detector |
+| Academic or PDF slop auditor | No | MoyLab/scislop-scan (new, 6 stars); AIScientists-Dev/academic-humanizer (7,742 stars) | Out of current scope; watch only |
 
 ## Daily scan log
 
@@ -40,7 +43,7 @@ One row per scan day. Keep notes short and factual.
 | Date | New or notable peers found | Top peer by stars | Tracked star changes | Feature gap found | Action taken |
 |---|---|---|---|---|---|
 | 2026-12-17 (baseline) | blader/humanizer 81,290; heydamir/unslop 30,671; erkamyaman/unslop-anything 3,971 | blader/humanizer | none measured yet | Demo GIF, second benchmark model, Tailwind v4 rules | Backlog already listed as issues #3 to #7 |
-| 2026-12-18 | | | | | |
+| 2026-12-18 | miqdadbadjuber/anti-slop 11,602★ (UI, copy, accessibility rules); dmmulroy/anti-slop 6,782★ (low-evidence TS/JS lint rules); new entrant MoyLab/scislop-scan 6★ (PDF slop auditor); search also surfaced pbakaus/impeccable 127,893★ and Nutlope/hallmark 71,173★ | pbakaus/impeccable 127,893★; tracked top blader/humanizer 81,952★ | heydamir/unslop +730 (31,401); blader/humanizer +662 (81,952); erkamyaman/unslop-anything +553 (4,524); felipebasurto/unslop-ui +14 (1,231); jalaalrd/anti-ai-slop-writing +7 (673); theclaymethod +3 (1,364); MohamedAbdallah +1 (214); Logiaweb +1 (144); misbahsy +1 (111); asavvin-pixel and mshumer unchanged | No explicit no-placebo-controls rule; no TS/JS suppression check; academic PDF audit exists in newer peers (out of scope) | Added `type-suppression-shortcut` code rule with test; added no-placebo-controls rule to ui-craft and unslop-prompt |
 
 ## Rules
 
