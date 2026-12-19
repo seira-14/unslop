@@ -7,7 +7,7 @@ Baseline on 2026-12-17: 1 star, 3 unique visitors, 14 views, 85 unique clones (1
 | Date | Stars | Delta | Unique visitors (14d) | Views (14d) | Top referrer | New issues/PRs | Action taken | Notes |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-18 | 1 | 0 | 4 | 16 | github.com | none | Competitor scan; added TS type-suppression code rule and no-placebo-controls UI rule; added account growth plan | CI green on `dc88467`; PR #52 open, no comments; 107 unique clones (CI and bots); profile has 1 achievement (Pull Shark) |
-| 2026-12-19 | 1 | 0 | 6 | 21 | github.com | none | Competitor scan; added chained-type-assertion code rule (`as unknown as`) with test; completed GitHub profile settings, 6 pinned repos, repo descriptions/topics, profile README fix, and deleted 3 empty repos | CI green on `ddd30b9`; PR #52 open, no comments; clones 348 total / 144 unique (79 clones on Dec 18, mostly CI and bots); 2 achievements (Pull Shark, YOLO), 6 followers; public repos 16 -> 13 |
+| 2026-12-19 | 1 | 0 | 6 | 21 | github.com | none | Competitor scan; added chained-type-assertion code rule (`as unknown as`) with test; completed GitHub profile settings, 6 pinned repos, repo descriptions/topics, profile README fix, and deleted 3 empty repos; fixed directory audit skipping all files under a parent folder named `build` or `dist` (commit `86973e7`, regression test, CHANGELOG) | CI green on `86973e7`; issue #9 opened and auto-closed in 5 seconds -> Quickdraw earned (3 achievements: Pull Shark, YOLO, Quickdraw); PR #52 open, no comments; clones 348 total / 144 unique (79 clones on Dec 18, mostly CI and bots); 6 followers; public repos 16 -> 13 |
 | 2026-12-20 | | | | | | | | |
 | 2026-12-21 | | | | | | | | |
 | 2026-12-22 | | | | | | | | |

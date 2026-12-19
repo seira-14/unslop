@@ -36,7 +36,7 @@ GitHub marks achievements as a public preview and does not publish a complete of
 |---|---|---|---|---|
 | Pull Shark | Merged pull requests | 2, 16, 128, 1024 | Earned (base, 2026-12-18) | No |
 | YOLO | Merge own pull request without review | One tier | Earned (2026-12-18) | No |
-| Quickdraw | Close an issue or pull request within 5 minutes of opening it | One tier | Not yet | No |
+| Quickdraw | Close an issue or pull request within 5 minutes of opening it | One tier | Earned (2026-12-19, issue #9 closed 5 seconds after opening) | No |
 | Pair Extraordinaire | Co-authored commits in a merged pull request | 1, 10, 24, 48 | Not yet | Yes, real co-author |
 | Galaxy Brain | Accepted answers in repository Discussions Q&A (not GitHub Community Discussions since Feb 2024) | 2, 8, 16, 32 | Not yet | Yes, asker accepts |
 | Starstruck | A repository owned by the account reaches stars | 16, 128, 512, 4096 | Not yet (1 star on unslop) | Yes, audience |
@@ -49,14 +49,14 @@ Not earnable: Heart On Your Sleeve and Open Sourcerer (tested then switched off,
 
 | Step | Badge | Action | Owner | When |
 |---|---|---|---|---|
-| 3rd | Quickdraw | Open a genuine small issue for a verified gap in unslop (or another own repo), make the real fix, and close the issue referencing the fix within 5 minutes of opening. No placeholder issues. | Agent, on user approval | Next session |
+| 3rd | Quickdraw | Done 2026-12-19: opened issue #9 for the directory audit bug (a parent folder named `build` or `dist` skipped every file), fixed it in commit `86973e7` with a regression test, and GitHub auto-closed the issue 5 seconds after opening. | Agent, approved by user | Done |
 | 4th and 5th, options | Starstruck | Continue the 100-star plan; one repository must reach 16 stars (currently 1 on unslop). | Distribution work | Track weekly |
 | | Galaxy Brain | Give real answers in Q&A Discussions of active repositories; needs 2 accepted answers. No spam. | Agent drafts, user posts from main account or approves | Ongoing |
 | | Pair Extraordinaire | A real collaborator co-authors a commit on a genuine merged PR in unslop. Needs a willing person, not a fake identity. | User invites a friend | When available |
 | | Public Sponsor | Sponsor a maintainer through GitHub Sponsors with public visibility. Costs real money; user decides amount and recipient. | User decision | Any time |
 | Not targeted | Finishing Touch | Needs PRs to GitHub's own UI classified by GitHub; no verified external route. | None | Skip |
 
-Realistic ceiling without spending money or finding a co-author: 5 badges if Quickdraw lands and either Starstruck (16 stars) or Galaxy Brain (2 accepted answers) lands. With Public Sponsor, 5 is reachable regardless of audience; 6 or 7 also needs Galaxy Brain, Starstruck, and Pair Extraordinaire. Tier upgrades such as Pull Shark x2 at 16 merged pull requests improve the badge look but do not add a new achievement count.
+Quickdraw is done, so 3 of 5 badges are earned. The 4th and 5th must come from Starstruck, Galaxy Brain, Pair Extraordinaire, or Public Sponsor. Without spending money or finding a co-author, reaching 5 needs either Starstruck (16 stars on one repository) or Galaxy Brain (2 accepted answers). Public Sponsor guarantees the 4th; the 5th still needs Starstruck or Galaxy Brain unless a co-author joins. Finishing Touch stays out of scope. Tier upgrades such as Pull Shark x2 at 16 merged pull requests improve the badge look but do not add a new achievement count.
 
 ## Profile polish checklist
 
@@ -77,6 +77,7 @@ Follower target: from 6 to 20 by 2027-01-13, tracked weekly. This is an aim, not
 | Date | Followers | Achievements | Stars | Profile items done | Action |
 |---|---|---|---|---|---|
 | 2026-12-18 (baseline) | 6 | 2 of 5: Pull Shark, YOLO | 1 | Profile README rewritten | Quickdraw not yet observed; profile settings and pinned repos need the user |
+| 2026-12-19 (update) | 6 | 3 of 5: Pull Shark, YOLO, Quickdraw | 1 | Profile complete, 6 pinned repos, 9 repos given descriptions/topics, 3 empty repos deleted | Quickdraw earned via issue #9 and commit `86973e7`; CI green; 4th and 5th badges still open |
 | 2026-12-21 | | | | | |
 | 2026-12-28 | | | | | |
 | 2027-01-04 | | | | | |
