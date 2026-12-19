@@ -10,7 +10,7 @@ Supports three audit modes:
     unconstrained animations missing prefers-reduced-motion, apologetic error copy).
   - code (.py, .js, .ts, .mjs, .cjs, .go, .rs): checks LLM coding slop (silent
     exception swallowing, unimplemented stubs, AI narration comments, debug leftovers,
-    TypeScript suppression shortcuts).
+    TypeScript suppression shortcuts, chained type assertions).
 
 Usage:
   python unslop_audit.py README.md
@@ -330,6 +330,12 @@ CODE_RULES: tuple[StaticRule, ...] = (
         "warn",
         "Replace TypeScript suppression comments or any-casts with a typed fix or a comment stating the invariant.",
         re.compile(r"@ts-(?:ignore|nocheck)\b|\bas\s+any\b"),
+    ),
+    StaticRule(
+        "chained-type-assertion",
+        "warn",
+        "Replace chained double type assertions through unknown with boundary parsing or a typed function.",
+        re.compile(r"\bas\s+unknown\s+as\b"),
     ),
 )
 

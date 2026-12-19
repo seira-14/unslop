@@ -61,7 +61,7 @@ Useful options when the CLI is available:
 - `python skills/unslop/scripts/unslop_audit.py --profile=docs README.md`: check prose against 38 AI patterns and sentence burstiness (0-100 score; target < 20).
 - `python skills/unslop/scripts/unslop_audit.py --lang=id --profile=blog artikel.md`: audit Indonesian prose for 12 common AI clichés such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y".
 - `python skills/unslop/scripts/unslop_audit.py --mode=ui src/`: scan HTML/CSS/JSX/TSX/Vue/Svelte for UI slop tells.
-- `python skills/unslop/scripts/unslop_audit.py --mode=code src/`: scan Python/JS/TS/Go/Rust for silent exception swallowing, stubs, AI narration comments, and debug logs.
+- `python skills/unslop/scripts/unslop_audit.py --mode=code src/`: scan Python/JS/TS/Go/Rust for silent exception swallowing, stubs, AI narration comments, debug logs, TypeScript suppression shortcuts, and double assertions.
 - `python skills/unslop/scripts/unslop_audit.py --json --strict --github <target>`: machine-readable or GitHub Actions output; exits non-zero if thresholds fail.
 
 If the CLI is not available (paste-only mode), apply the manual rubric in the relevant playbook instead. In both cases, do a 30-second manual self-audit:

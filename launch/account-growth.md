@@ -18,6 +18,8 @@ Goal: reach 5 GitHub profile achievements, keep the account tidy and attractive,
 
 Token scopes are `gist, repo, workflow`. Profile settings (name, bio, location, website, social links, pinned repos) need the user's browser session; repository files can be updated with the token.
 
+Recheck 2026-12-19: followers 6, achievements still Pull Shark and YOLO. The in-app browser is attached, but github.com shows the sign-in page, so the settings items still need the user.
+
 ## Achievements plan
 
 Criteria as observed on GitHub. Progress is checked from the profile page badges, not from guesses.

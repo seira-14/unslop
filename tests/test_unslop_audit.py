@@ -179,6 +179,14 @@ class UnslopAuditTests(unittest.TestCase):
         self.assertEqual(res["errors"], 0)
         self.assertEqual(res["warnings"], 2)
 
+    def test_code_audit_flags_chained_type_assertions(self) -> None:
+        ts_source = "export const user = raw as unknown as User;\nexport const modes = ['a', 'b'] as const;\n"
+        res = unslop_audit.audit_code(Path("parse.ts"), ts_source)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("chained-type-assertion", rules)
+        self.assertEqual(res["errors"], 0)
+        self.assertEqual(res["warnings"], 1)
+
     def test_cli_strict_exit_codes_json_and_github(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             slop_file = Path(tmp) / "slop.md"

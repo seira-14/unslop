@@ -73,7 +73,7 @@ Useful options:
 - `python scripts/unslop_audit.py --profile=docs README.md`: check prose against 38 AI patterns and sentence burstiness (0-100 score; target < 20).
 - `python scripts/unslop_audit.py --lang=id --profile=blog artikel.md`: audit Indonesian prose for 12 common AI clichés such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y".
 - `python scripts/unslop_audit.py --mode=ui src/`: scan HTML/CSS/JSX/TSX/Vue/Svelte for UI slop tells (overused defaults, purple gradients, placeholder text, unguarded animations).
-- `python scripts/unslop_audit.py --mode=code src/`: scan Python/JS/TS/Go/Rust for silent exception swallowing, stubs, AI narration comments, and debug logs.
+- `python scripts/unslop_audit.py --mode=code src/`: scan Python/JS/TS/Go/Rust for silent exception swallowing, stubs, AI narration comments, debug logs, TypeScript suppression shortcuts, and double assertions.
 - `python scripts/unslop_audit.py --json --strict --github <target>`: machine-readable or GitHub Actions output; exits non-zero if thresholds fail.
 
 Then do a 30-second manual self-audit:
