@@ -28,21 +28,35 @@ Recheck 2026-12-19: browser session signed in as `seira-14`, so profile settings
 - Updated profile README (commit `9485ff4`): CapyMood now links to `CapyMood1.0` with features read from that repo, plus links for Spendly and Calculator.
 - Deleted empty repositories with user approval on 2026-12-19: `CapyMood2.0`, `portfolio-next`, `seira-dev-agent` (all had no commits). Public repos 16 -> 13.
 
-## Achievements plan
+## What achievements exist (checked 2026-12-19)
 
-Criteria as observed on GitHub. Progress is checked from the profile page badges, not from guesses.
+GitHub marks achievements as a public preview and does not publish a complete official list or thresholds. Community catalogues (`Schweinepriester/github-profile-achievements`, `gh-achievements`, checked 2026-12-19) list 8 active badges, 2 switched off, 2 retired, and 3 staff-only internal badges. Tier upgrades change the same badge (shown as x2, x3, x4); they do not add a new achievement slot.
 
-| Achievement | Criteria | Status 2026-12-18 | Legitimate path | Depends on others? |
+| Badge | How it is earned | Tiers | Status | Depends on others? |
 |---|---|---|---|---|
-| Pull Shark | 2 or more merged pull requests | Earned | Already earned via merged directory PRs #1937 and #123 | No |
-| Quickdraw | Close an issue or PR within 5 minutes of opening it | Not yet observed after PR #8 (merged, not plain closed) | If needed: open a real small issue, fix it in a linked PR, and let the merge close it within 5 minutes | No |
-| YOLO | Merge a pull request without review | Earned 2026-12-18 via PR #8, merged 3 seconds after opening | Already earned | No |
-| Starstruck | Repository owned by the account reaches 16 stars | Not yet (1 star) | Keep executing the 100-star plan; check at each weekly checkpoint | Yes, audience |
-| Pair Extraordinaire | Co-authored commits in a merged pull request | Not yet | Invite a real friend or contributor to co-author a genuine change; credit them | Yes, one collaborator |
-| Galaxy Brain | Accepted answers in GitHub Discussions | Not yet | Answer questions only where the answer is genuinely known; get accepted in active Q&A repos | Yes, asker accepts |
-| Public Sponsor | Sponsoring an open-source maintainer through GitHub Sponsors | Not yet | Monthly sponsorship, costs real money; user decision | No, but paid |
+| Pull Shark | Merged pull requests | 2, 16, 128, 1024 | Earned (base, 2026-12-18) | No |
+| YOLO | Merge own pull request without review | One tier | Earned (2026-12-18) | No |
+| Quickdraw | Close an issue or pull request within 5 minutes of opening it | One tier | Not yet | No |
+| Pair Extraordinaire | Co-authored commits in a merged pull request | 1, 10, 24, 48 | Not yet | Yes, real co-author |
+| Galaxy Brain | Accepted answers in repository Discussions Q&A (not GitHub Community Discussions since Feb 2024) | 2, 8, 16, 32 | Not yet | Yes, asker accepts |
+| Starstruck | A repository owned by the account reaches stars | 16, 128, 512, 4096 | Not yet (1 star on unslop) | Yes, audience |
+| Public Sponsor | Public sponsorship through GitHub Sponsors | One tier | Not yet | No, but costs money |
+| Finishing Touch | Merged pull requests that GitHub classifies as improving its own UI quality | 1, 4, 16, 32 | Not targeted; known earners are GitHub staff and external eligibility is undocumented | GitHub classification |
 
-Most realistic path to 5: Pull Shark + Quickdraw + YOLO + Starstruck + one of Pair Extraordinaire, Galaxy Brain, or Public Sponsor. If stars stay under 16 by 2027-01-06, the fifth has to come from the collaborator, discussions, or sponsorship route. Report the status honestly each week.
+Not earnable: Heart On Your Sleeve and Open Sourcerer (tested then switched off, not awarded), Arctic Code Vault Contributor and Mars 2020 Contributor (retired), Proxima badges (GitHub staff only). Highlights such as Pro, Developer Program Member, Campus Expert, GitHub Star, and Security Bug Bounty Hunter are separate profile highlights, not achievements.
+
+## Path from 2 to 5 (and beyond)
+
+| Step | Badge | Action | Owner | When |
+|---|---|---|---|---|
+| 3rd | Quickdraw | Open a genuine small issue for a verified gap in unslop (or another own repo), make the real fix, and close the issue referencing the fix within 5 minutes of opening. No placeholder issues. | Agent, on user approval | Next session |
+| 4th and 5th, options | Starstruck | Continue the 100-star plan; one repository must reach 16 stars (currently 1 on unslop). | Distribution work | Track weekly |
+| | Galaxy Brain | Give real answers in Q&A Discussions of active repositories; needs 2 accepted answers. No spam. | Agent drafts, user posts from main account or approves | Ongoing |
+| | Pair Extraordinaire | A real collaborator co-authors a commit on a genuine merged PR in unslop. Needs a willing person, not a fake identity. | User invites a friend | When available |
+| | Public Sponsor | Sponsor a maintainer through GitHub Sponsors with public visibility. Costs real money; user decides amount and recipient. | User decision | Any time |
+| Not targeted | Finishing Touch | Needs PRs to GitHub's own UI classified by GitHub; no verified external route. | None | Skip |
+
+Realistic ceiling without spending money or finding a co-author: 5 badges if Quickdraw lands and either Starstruck (16 stars) or Galaxy Brain (2 accepted answers) lands. With Public Sponsor, 5 is reachable regardless of audience; 6 or 7 also needs Galaxy Brain, Starstruck, and Pair Extraordinaire. Tier upgrades such as Pull Shark x2 at 16 merged pull requests improve the badge look but do not add a new achievement count.
 
 ## Profile polish checklist
 
