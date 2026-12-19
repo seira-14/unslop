@@ -532,7 +532,8 @@ def iter_target_files(paths: Iterable[str], mode: str) -> list[Path]:
             collected.append(p)
             continue
         for child in sorted(p.rglob("*")):
-            if any(part in SKIP_DIRS for part in child.parts):
+            rel_parts = child.relative_to(p).parts
+            if any(part in SKIP_DIRS for part in rel_parts):
                 continue
             if child.is_file() and child.suffix.lower() in allowed_exts:
                 collected.append(child)

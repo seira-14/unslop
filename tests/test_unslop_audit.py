@@ -187,6 +187,19 @@ class UnslopAuditTests(unittest.TestCase):
         self.assertEqual(res["errors"], 0)
         self.assertEqual(res["warnings"], 1)
 
+    def test_iter_target_files_skips_nested_build_dirs_not_parent_path(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp) / "build" / "docs"
+            docs.mkdir(parents=True)
+            guide = docs / "guide.md"
+            guide.write_text(CLEAN_PROSE, encoding="utf-8")
+            nested = docs / "node_modules"
+            nested.mkdir()
+            (nested / "ignored.md").write_text(SLOP_PROSE, encoding="utf-8")
+
+            found = unslop_audit.iter_target_files([str(docs)], "auto")
+            self.assertEqual(found, [guide])
+
     def test_cli_strict_exit_codes_json_and_github(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             slop_file = Path(tmp) / "slop.md"

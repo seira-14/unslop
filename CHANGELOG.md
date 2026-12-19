@@ -25,6 +25,10 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 - Recorded the skills.sh listing and directory eligibility notes in the launch kit.
 - Recorded the merged awesome-ai-plugins and awesome-antigravity-plugins listings, and added a "Listed in" line to both READMEs.
 
+### Fixed
+
+- Directory audits no longer skip every file when a parent path contains a skipped folder name such as `build` or `dist`; skipped folders are now matched only inside the audited directory.
+
 ## [1.1.0] - 2026-12-15
 
 First tagged release.
