@@ -18,7 +18,15 @@ Goal: reach 5 GitHub profile achievements, keep the account tidy and attractive,
 
 Token scopes are `gist, repo, workflow`. Profile settings (name, bio, location, website, social links, pinned repos) need the user's browser session; repository files can be updated with the token.
 
-Recheck 2026-12-19: followers 6, achievements still Pull Shark and YOLO. The in-app browser is attached, but github.com shows the sign-in page, so the settings items still need the user.
+Recheck 2026-12-19: browser session signed in as `seira-14`, so profile settings were completed.
+
+## 2026-12-19 profile pass
+
+- Set display name `Alifah Ghina Salsabila`, bio, website `https://github.com/seira-14/unslop`, location `Indonesia`, X `@alifahgs`, and LinkedIn link.
+- Pinned repositories in order: `unslop`, `CapyMood1.0`, `spendly`, `indofood-dashboard`, `Portofolio_Sementara`, `Calculator-2.0` (order rechecked after reload).
+- Added descriptions or topics after reading each repo: `CapyMood1.0`, `spendly`, `indofood-dashboard`, `Portofolio_Sementara`, `Calculator-2.0`, `website_admin_salon`, `website_UMKM`, `website_fashion`, `seira-14`.
+- Updated profile README (commit `9485ff4`): CapyMood now links to `CapyMood1.0` with features read from that repo, plus links for Spendly and Calculator.
+- Empty repositories with no commits: `CapyMood2.0`, `portfolio-next`, `seira-dev-agent`. No descriptions were invented for them; decide whether to delete, archive, or fill.
 
 ## Achievements plan
 
@@ -38,12 +46,12 @@ Most realistic path to 5: Pull Shark + Quickdraw + YOLO + Starstruck + one of Pa
 
 ## Profile polish checklist
 
-- [x] Rewrite the profile README: remove both placeholders, add `unslop` as the first featured project with install command, add the X link, and tighten the badge wall (done 2026-12-18, commit `c7eb53f`).
-- [ ] Set display name, bio, location, website, and X username in GitHub profile settings (needs browser login).
-- [ ] Pin repositories in this order: `unslop`, `CapyMood2.0`, `Spendly`, best portfolio repo (needs browser login).
-- [ ] Add short descriptions and topics to repos that have none. Read each repo before writing one; never invent what it does.
-- [ ] Archive or rename stale duplicates such as `Portofolio_Sementara` after user confirmation.
-- [ ] Keep the first screen of the profile pointing at one active project (`unslop`) and one way to reach the owner (X or LinkedIn).
+- [x] Rewrite the profile README: remove both placeholders, add `unslop` as the first featured project with install command, add the X link, and tighten the badge wall (done 2026-12-18, commit `c7eb53f`; corrected project links 2026-12-19, commit `9485ff4`).
+- [x] Set display name, bio, location, website, X username, and LinkedIn in GitHub profile settings (done 2026-12-19 via browser session).
+- [x] Pin repositories: `unslop`, `CapyMood1.0` (`CapyMood2.0` is empty), `spendly`, `indofood-dashboard`, `Portofolio_Sementara`, `Calculator-2.0` (done 2026-12-19).
+- [x] Add short descriptions and topics to repos that have none. Read each repo before writing one; never invent what it does (done 2026-12-19 for 9 repos; empty repos listed above left untouched).
+- [ ] Archive or rename stale duplicates such as `Portofolio_Sementara` after user confirmation; also decide on empty `CapyMood2.0`, `portfolio-next`, `seira-dev-agent`.
+- [x] Keep the first screen of the profile pointing at one active project (`unslop`) and one way to reach the owner (X or LinkedIn).
 
 ## Followers and stars
 
