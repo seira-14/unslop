@@ -26,7 +26,7 @@ Recheck 2026-12-19: browser session signed in as `seira-14`, so profile settings
 - Pinned repositories in order: `unslop`, `CapyMood1.0`, `spendly`, `indofood-dashboard`, `Portofolio_Sementara`, `Calculator-2.0` (order rechecked after reload).
 - Added descriptions or topics after reading each repo: `CapyMood1.0`, `spendly`, `indofood-dashboard`, `Portofolio_Sementara`, `Calculator-2.0`, `website_admin_salon`, `website_UMKM`, `website_fashion`, `seira-14`.
 - Updated profile README (commit `9485ff4`): CapyMood now links to `CapyMood1.0` with features read from that repo, plus links for Spendly and Calculator.
-- Empty repositories with no commits: `CapyMood2.0`, `portfolio-next`, `seira-dev-agent`. No descriptions were invented for them; decide whether to delete, archive, or fill.
+- Deleted empty repositories with user approval on 2026-12-19: `CapyMood2.0`, `portfolio-next`, `seira-dev-agent` (all had no commits). Public repos 16 -> 13.
 
 ## Achievements plan
 
@@ -50,7 +50,8 @@ Most realistic path to 5: Pull Shark + Quickdraw + YOLO + Starstruck + one of Pa
 - [x] Set display name, bio, location, website, X username, and LinkedIn in GitHub profile settings (done 2026-12-19 via browser session).
 - [x] Pin repositories: `unslop`, `CapyMood1.0` (`CapyMood2.0` is empty), `spendly`, `indofood-dashboard`, `Portofolio_Sementara`, `Calculator-2.0` (done 2026-12-19).
 - [x] Add short descriptions and topics to repos that have none. Read each repo before writing one; never invent what it does (done 2026-12-19 for 9 repos; empty repos listed above left untouched).
-- [ ] Archive or rename stale duplicates such as `Portofolio_Sementara` after user confirmation; also decide on empty `CapyMood2.0`, `portfolio-next`, `seira-dev-agent`.
+- [x] Delete empty repositories with user approval: `CapyMood2.0`, `portfolio-next`, `seira-dev-agent` (done 2026-12-19).
+- [ ] Archive or rename stale duplicates such as `Portofolio_Sementara` after user confirmation.
 - [x] Keep the first screen of the profile pointing at one active project (`unslop`) and one way to reach the owner (X or LinkedIn).
 
 ## Followers and stars
