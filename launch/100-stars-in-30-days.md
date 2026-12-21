@@ -88,7 +88,7 @@ Fill this in every Monday during the weekly repo check and at close.
 | Date | Stars | Delta | Unique visitors (14d) | Views (14d) | Top referrer | Stars per 100 uniques | Top action that week | Decision |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-17 (baseline) | 1 | 0 | 3 | 14 | github.com | not meaningful yet | X thread, X reply, directory PRs | Blocked on Reddit and Dev.to login |
-| 2026-12-21 | | | | | | | | |
+| 2026-12-21 | 1 | 0 | 6 | 23 | github.com | 16.7 (n too small) | Quickdraw, profile completion, 2 directory listings merged, issue #10 opened | 1 < 5: pause new channels, rewrite the first README screen, ask 5 target users directly; promotion still blocked pending approval |
 | 2026-12-28 | | | | | | | | |
 | 2027-01-04 | | | | | | | | |
 | 2027-01-11 | | | | | | | | |
