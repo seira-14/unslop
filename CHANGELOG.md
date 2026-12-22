@@ -28,6 +28,7 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 ### Fixed
 
 - Directory audits no longer skip every file when a parent path contains a skipped folder name such as `build` or `dist`; skipped folders are now matched only inside the audited directory.
+- Corrected the stale test count in the README completion example (15/15 to 18/18) and in the launch checklist (15 to 18 tests).
 
 ## [1.1.0] - 2026-12-15
 

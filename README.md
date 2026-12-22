@@ -77,7 +77,7 @@ to take 14 minutes; now it takes 11 minutes. Let that sink in!
 | **Commit message** | `feat: improves robustness and enhances JWT auth functionality` | `fix(auth): verify JWT signatures with hmac.compare_digest; fixes #84` |
 | **UI markup** | `<div class="from-purple-600 to-blue-500">🚀 Oops! Something went wrong!</div>` | `<main class="bg-stone-50 text-stone-900">GitHub API rate limit resets at 14:30. Retry in 1 minute.</main>` |
 | **Code review** | `You're absolutely right! Let's store passwords in localStorage with Base64.` | `Base64 is encoding, not encryption, and XSS can read localStorage. Hash passwords server-side with Argon2 and use HttpOnly cookies.` |
-| **Completion** | `Everything should work now! All tests should pass.` | `Ran python -m unittest discover -s tests -v: 15/15 passed in 0.9s.` |
+| **Completion** | `Everything should work now! All tests should pass.` | `Ran python -m unittest discover -s tests -v: 18/18 passed in 0.4s.` |
 
 <details>
 <summary>Full example: rewriting an apology email and a Python bugfix</summary>

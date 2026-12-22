@@ -51,5 +51,5 @@ The dated scan of related repositories and the eligibility rules for other direc
 ## Before posting
 
 1. Run `python benchmarks/score_outputs.py` and confirm the scores match the posts.
-2. Run `python -m unittest discover -s tests -v` and confirm 15 tests pass.
+2. Run `python -m unittest discover -s tests -v` and confirm 18 tests pass.
 3. Open the repo in a logged-out browser and read the first screen. The install command, banner, and benchmark table should be visible without scrolling on a laptop.
