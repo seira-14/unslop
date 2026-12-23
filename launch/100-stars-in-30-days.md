@@ -49,7 +49,7 @@ Track this ratio weekly: stars gained divided by new unique visitors. Below 1% m
 | Window | Dates | Target cumulative stars | Expected range | Main outcome | Review decision |
 |---|---|---|---|---|---|
 | Week 1 | Dec 16 to 22 | 10 | 5 to 15 | Reddit post live on r/SideProject, Dev.to article published, two Indonesian community posts, first directory PR accepted | Below 5: stop new channels, rewrite the first README screen, ask 5 target users directly |
-| Week 2 | Dec 23 to 29 | 25 | 12 to 35 | v1.2.0 from the backlog (SARIF export, Tailwind v4 UI rules, or Spanish profile), 20-second terminal GIF in README, r/ClaudeAI and r/cursor posts | Below 12: double down only on the top referrer, drop the rest |
+| Week 2 | Dec 23 to 29 | 25 | 12 to 35 | Cut v1.2.0 from the Unreleased audit upgrades (SARIF export, Spanish and Chinese profiles, Tailwind v4 UI rules), 20-second terminal GIF in README, r/ClaudeAI and r/cursor posts | Below 12: double down only on the top referrer, drop the rest |
 | Week 3 | Dec 30 to Jan 5 | 50 | 25 to 60 | Technical article on Dev.to and Hashnode, r/LocalLLaMA breakdown, Indonesian post leading with `--lang=id`, first external PR answered | Below 25: revise the target for this cycle or extend the deadline, never the rules |
 | Week 4 | Jan 6 to 12 | 80 | 45 to 90 | v1.2.1 with contributor credit, Show HN retry if the account restriction lifted, progress update post on X with GIF, gated directories revisited (`hesreallyhim` needs 14 days of age and active commits, met by Dec 30) | Below 45: commit to a 60-day continuation with the best two channels only |
 | Close | Jan 13 to 15 | 100 | 60 or more | Final retro: log referrers, conversion rate, best post, and next 30-day target | Write the retro in this file |

@@ -18,6 +18,11 @@ npx skills add seira-14/unslop
 
 **Listed in:** [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) and [awesome-antigravity-plugins](https://github.com/biTQ-m/awesome-antigravity-plugins).
 
+- **One install, four domains**: prose, UI, code, and agent replies.
+- **Deterministic and offline**: zero-dependency Python 3.9+ auditor, with no API key or network call.
+- **CI-ready**: human, JSON, GitHub annotations, and SARIF 2.1.0 output with strict exit codes.
+- **Four prose languages**: English plus Indonesian, Spanish, and Chinese lexical sets.
+
 ## Table of contents
 
 - [Why unslop exists](#why-unslop-exists)
@@ -50,7 +55,7 @@ Most AI skill repositories fix only one slice of LLM slop. You install one repo 
 
 | Failure mode | What default LLMs do | What unslop enforces |
 |---|---|---|
-| **Prose slop** | Pad drafts with stock words (`delve`, `tapestry`), em-dash chains, and binary contrasts | Active human subjects, varied rhythm, 29 regex checks from a 38-pattern catalogue, quote preservation |
+| **Prose slop** | Pad drafts with stock words (`delve`, `tapestry`), em-dash chains, and binary contrasts | Active human subjects, varied rhythm, 29 English regex checks from a 38-pattern catalogue, 12-pattern lexical sets for Indonesian, Spanish, and Chinese, quote preservation |
 | **UI slop** | Generate purple-blue gradients, Inter everywhere, nested card grids, and emoji icons | Domain-grounded palettes, >= 4.5:1 contrast, real UI states, reduced motion |
 | **Code bloat** | Invent unrequested factory classes, touch adjacent files, swallow exceptions | Karpathy's 4 rules, Red-Green TDD, 4-phase root-cause debugging |
 | **Sycophancy** | Open with flattery (`Great question!`), guess silently, claim `Fixed!` without running tests | Upfront assumptions, pushback on flawed premises, fresh command output before claims |
@@ -77,7 +82,7 @@ to take 14 minutes; now it takes 11 minutes. Let that sink in!
 | **Commit message** | `feat: improves robustness and enhances JWT auth functionality` | `fix(auth): verify JWT signatures with hmac.compare_digest; fixes #84` |
 | **UI markup** | `<div class="from-purple-600 to-blue-500">🚀 Oops! Something went wrong!</div>` | `<main class="bg-stone-50 text-stone-900">GitHub API rate limit resets at 14:30. Retry in 1 minute.</main>` |
 | **Code review** | `You're absolutely right! Let's store passwords in localStorage with Base64.` | `Base64 is encoding, not encryption, and XSS can read localStorage. Hash passwords server-side with Argon2 and use HttpOnly cookies.` |
-| **Completion** | `Everything should work now! All tests should pass.` | `Ran python -m unittest discover -s tests -v: 18/18 passed in 0.4s.` |
+| **Completion** | `Everything should work now! All tests should pass.` | `Ran python -m unittest discover -s tests -v: 29/29 passed in 1.3s.` |
 
 <details>
 <summary>Full example: rewriting an apology email and a Python bugfix</summary>
@@ -158,11 +163,11 @@ Passive skills only fire when you remember to invoke them. `unslop` wires six ac
 | 3. **Unified skill** | [skills/unslop/SKILL.md](skills/unslop/SKILL.md) | Progressive disclosure; loads only active domain playbook |
 | 4. **Post-write hook** | [hooks/unslop_hook.py](hooks/unslop_hook.py) | Cross-platform `PostToolUse` check after `Write` or `Edit` |
 | 5. **Reviewer agent** | [agents/unslop-reviewer.md](agents/unslop-reviewer.md) | Pre-commit / pre-PR audit across prose, UI, and code diffs |
-| 6. **Audit CLI** | [unslop_audit.py](skills/unslop/scripts/unslop_audit.py) | Zero-dependency Python scorer (`prose`, `ui`, `code`) for terminal & CI |
+| 6. **Audit CLI** | [unslop_audit.py](skills/unslop/scripts/unslop_audit.py) | Zero-dependency Python scorer (`prose`, `ui`, `code`) for terminal, CI, and SARIF upload |
 
 ## The four pillars
 
-`SKILL.md` stays compact (under 70 lines) and routes the agent to the right reference file on demand:
+`SKILL.md` stays a compact router and points the agent to the right reference file on demand:
 
 1. **[prose-humanizer.md](skills/unslop/references/prose-humanizer.md)**: 38 AI-writing patterns, 4 domain profiles (`blog`, `docs`, `academic`, `commit`), 50-point quality rubric (`< 35/50` triggers rewrite), quote/number protection seam, and prompt-injection defense.
 2. **[ui-craft.md](skills/unslop/references/ui-craft.md)**: Bans the 5 dominant AI UI clichés, sets 4 surface modes (`persuade`, `operate`, `read`, `experience`), enforces >= 4.5:1 text contrast, 65-75ch measure, real empty/error states, and `prefers-reduced-motion`.
@@ -235,7 +240,7 @@ python skills/unslop/scripts/install.py --target opencode
 # 1. Audit prose (auto-detects blog, docs, academic, or commit profile)
 python skills/unslop/scripts/unslop_audit.py README.md
 
-# 2. Audit frontend UI files for template slop and missing reduced-motion
+# 2. Audit frontend UI files for template slop, Tailwind v4 theme gradients, unloaded Inter, pulse dots, and missing reduced-motion
 python skills/unslop/scripts/unslop_audit.py --mode=ui --strict src/
 
 # 3. Audit Python/JS/TS code for silent except:pass, TODO stubs, AI narration comments, suppression shortcuts, and double assertions
@@ -244,18 +249,41 @@ python skills/unslop/scripts/unslop_audit.py --mode=code --strict src/
 # 4. Audit Indonesian prose for 12 common AI clichés ("Di era digital yang serba cepat ini", "Bukan sekadar X, melainkan Y")
 python skills/unslop/scripts/unslop_audit.py --lang=id --profile=blog --strict artikel.md
 
-# 5. Output JSON or GitHub Actions annotations in CI
+# 5. Audit Spanish prose for 12 common AI clichés ("En la era digital", "solución integral")
+python skills/unslop/scripts/unslop_audit.py --lang=es --profile=blog --strict articulo.md
+
+# 6. Audit Chinese prose for 12 common AI clichés ("在当今快速发展的数字时代", "值得注意的是")
+python skills/unslop/scripts/unslop_audit.py --lang=zh --profile=blog --strict wenzhang.md
+
+# 7. Output JSON or GitHub Actions annotations in CI
 python skills/unslop/scripts/unslop_audit.py --strict --github docs/ src/
+
+# 8. Export SARIF 2.1.0 for GitHub code scanning
+python skills/unslop/scripts/unslop_audit.py --mode=ui --sarif src/ > unslop-ui.sarif
 ```
 
 Sample output:
 
 ```text
-[PROSE:docs] README.md -> score=7/100 (clean, cv=1.084, words=620)
+[PROSE:docs] README.md -> score=8/100 (clean, cv=1.078, words=1843)
 Threshold: prose <= 25/100, UI/code errors == 0.
 ```
 
-Prose score bands: `0-20` clean, `21-40` mild AI residue, `41-60` obvious slop, `61-100` heavy slop. The default English prose score runs 29 weighted regex checks drawn from the 38-pattern catalogue, applies profile multipliers, and adds 8 points when sentence-length variation (CV) drops below `0.35`. `--lang=id` swaps the lexical checks for 12 Indonesian clichés (such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y") and keeps the language-neutral formatting checks for em-dashes, bold decoration, inline-header lists, and emoji bullets.
+Prose score bands: `0-20` clean, `21-40` mild AI residue, `41-60` obvious slop, `61-100` heavy slop. The default English prose score runs 29 weighted regex checks drawn from the 38-pattern catalogue, applies profile multipliers, and adds 8 points when sentence-length variation (CV) drops below `0.35`. `--lang=id`, `--lang=es`, and `--lang=zh` swap the lexical checks for 12 language-specific clichés and keep the language-neutral formatting checks for em-dashes, bold decoration, inline-header lists, and emoji bullets.
+
+### SARIF for code scanning
+
+`--sarif` emits SARIF 2.1.0 for every mode. UI and code findings keep their `error` or `warning` level. Prose findings map to `unslop/prose/<pattern>`, and a file over the score threshold adds a `unslop/prose/score-threshold` error. `--strict` still exits `2` when a target fails.
+
+```yaml
+- name: Audit UI slop
+  run: python skills/unslop/scripts/unslop_audit.py --mode=ui --sarif src/ > unslop-ui.sarif
+- name: Upload SARIF
+  uses: github/codeql-action/upload-sarif@v4
+  with:
+    sarif_file: unslop-ui.sarif
+    category: unslop-ui
+```
 
 ## How to know it is working
 
@@ -287,7 +315,7 @@ Several strong projects cover one slice of this problem. This map is a scope com
 |---|---|---|---|
 | Prose humanizer skills | [blader/humanizer](https://github.com/blader/humanizer), [theclaymethod/unslop](https://github.com/theclaymethod/unslop), [MohamedAbdallah-14/unslop](https://github.com/MohamedAbdallah-14/unslop) | Deep writing edits, voice matching, prose evaluations | Little or no UI, code, or agent-reply rules |
 | UI unslop skills | [heydamir/unslop](https://github.com/heydamir/unslop), [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything), [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) | Cleaning generated interfaces and interface copy | Limited prose, code, or truthfulness coverage |
-| Unified skill | unslop (this repo) | One install covering prose, UI, code, and agent replies, with a deterministic CLI | Less depth per domain than a dedicated specialist |
+| Unified skill | unslop (this repo) | One install covering prose, UI, code, and agent replies, with a deterministic CLI, SARIF export, and lexical sets for four languages | Less depth per domain than a dedicated specialist |
 
 Use a specialist repo when you only need one domain at expert depth. Use `unslop` when you want one router, one hook, and one auditor across all four domains.
 
@@ -297,14 +325,14 @@ Use a specialist repo when you only need one domain at expert depth. Use `unslop
 |---|---|
 | Do I need an API key or network access? | No. The skill runs inside the agent you already use, and `unslop_audit.py` is zero-dependency Python that runs offline. |
 | Is this an AI detector or an evasion tool? | No. It edits prose for clarity and reviewer signal, and it is not designed to defeat classifiers. |
-| Which languages are supported? | English prose patterns are the default. `--lang=id` adds 12 Indonesian cliché checks plus the shared formatting checks. Other languages still get the formatting checks. |
+| Which languages are supported? | English prose patterns are the default. `--lang=id`, `--lang=es`, and `--lang=zh` add 12 Indonesian, Spanish, or Chinese cliché checks plus the shared formatting checks. Other languages still get the formatting checks. |
 | Why do four benchmark cases score 0/100 in both columns? | The baseline already avoided every listed tell in those prompts. That is a ceiling effect for this small lexical audit, not proof of quality; the saved outputs show the full answers. |
 | Can the auditor be wrong? | Yes. It uses regex and sentence rhythm, so it flags candidates for review and misses context. Treat every finding as a prompt to look, not a verdict. |
 | Is it free? | Yes. MIT license; use it, fork it, and ship it. |
 
 ## Contributing
 
-Bug reports, new patterns, language profiles, and benchmark runs are welcome in English or Indonesian. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the local checks and open tasks, then browse the [good first issues](https://github.com/seira-14/unslop/labels/good%20first%20issue). Run the checks locally before opening a PR:
+Bug reports, new patterns, language profiles, and benchmark runs are welcome in English, Indonesian, Spanish, or Chinese. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the local checks and open tasks, then browse the [good first issues](https://github.com/seira-14/unslop/labels/good%20first%20issue). Run the checks locally before opening a PR:
 
 ```bash
 python -m unittest discover -s tests -v

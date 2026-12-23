@@ -63,7 +63,7 @@ Words in UI are navigation, not filler:
 
 ## 5. Review, Audit & Polish Loop
 
-1. **Static slop scan**: Run `python scripts/unslop_audit.py --mode=ui src/` to catch banned defaults, hardcoded slop patterns, and missing reduced-motion guards.
+1. **Static slop scan**: Run `python scripts/unslop_audit.py --mode=ui src/` to catch banned defaults, hardcoded slop patterns, purple gradients inside Tailwind v4 `@theme` blocks, `font-sans` paired with an unloaded Inter font, decorative `animate-pulse` dots, and missing reduced-motion guards.
 2. **Critique pass** (UX & Visual):
    - Is the primary user job clear in 3 seconds?
    - Remove one unnecessary badge, border, divider, or card ("Chanel restraint").

@@ -10,6 +10,7 @@ This repo audits itself. Before you open a PR, run the checks below and keep you
 - Add a test for every new detector and one clean sample that must not trigger it.
 - Do not weaken existing rules or thresholds just to make a check pass.
 - Never invent benchmark numbers, test counts, or command output.
+- Keep the auditor dependency-free: standard library only, with SARIF built from plain dictionaries.
 
 ## Repository map
 
@@ -42,12 +43,12 @@ CI runs these four commands on every push and pull request.
 
 ## Adding a prose pattern
 
-1. Add a `ProsePattern` entry in `PROSE_PATTERNS` (English) or `INDONESIAN_PROSE_PATTERNS` (`--lang=id`) inside `skills/unslop/scripts/unslop_audit.py`. Use the next free pattern id from the 38-pattern catalogue for English or from the 101+ range for Indonesian, pick a descriptive name, and set a weight. If the pattern is legitimate in some profiles, add carve-outs instead of dropping the rule.
-2. Add a positive test to `tests/test_unslop_audit.py` and a clean sample that must score zero. Indonesian tests pass `lang="id"` to `audit_prose`.
-3. Update the catalogue in `skills/unslop/references/prose-humanizer.md` (section 4 or 4b) when you introduce a pattern that is not listed there yet.
-4. Run the self-audit commands above. A new pattern must not push `README.md`, `README.id.md`, or `SKILL.md` above the docs threshold.
+1. Add a `ProsePattern` entry in `PROSE_PATTERNS` (English), `INDONESIAN_PROSE_PATTERNS` (`--lang=id`), `SPANISH_PROSE_PATTERNS` (`--lang=es`), or `CHINESE_PROSE_PATTERNS` (`--lang=zh`) inside `skills/unslop/scripts/unslop_audit.py`. Use the next free pattern id from the 38-pattern catalogue for English, or from the 101+, 201+, and 301+ ranges for Indonesian, Spanish, and Chinese. Pick a descriptive name, set a weight, and add profile carve-outs instead of dropping a legitimate rule.
+2. Add a positive test to `tests/test_unslop_audit.py` and a clean sample that must score zero. Language tests pass `lang="id"`, `lang="es"`, or `lang="zh"` to `audit_prose`.
+3. Update the catalogue in `skills/unslop/references/prose-humanizer.md` (section 4, 4b, 4c, or 4d) when you introduce a pattern that is not listed there yet.
+4. Update the matching section in `unslop-prompt.md`, then run the self-audit commands above. A new pattern must not push `README.md`, `README.id.md`, or `SKILL.md` above the docs threshold.
 
-Regex checks live in `PROSE_PATTERNS` and `INDONESIAN_PROSE_PATTERNS`, selected by `prose_patterns_for(lang)`; the other catalogue entries stay prose guidance for the model.
+Regex checks live in `PROSE_PATTERNS`, `INDONESIAN_PROSE_PATTERNS`, `SPANISH_PROSE_PATTERNS`, and `CHINESE_PROSE_PATTERNS`, selected by `prose_patterns_for(lang)`; the other catalogue entries stay prose guidance for the model.
 
 ## Adding a UI or code rule
 
@@ -70,11 +71,10 @@ Record the model name, date, and prompt version in `benchmarks/<version>/README.
 
 Small, self-contained tasks suitable for a first PR:
 
-- Add a Spanish prose pattern set (`--lang=es`) with tests for common AI clichés in Spanish, following the Indonesian set as a template.
-- Add UI rules for Next.js and Tailwind v4 patterns, such as default `font-sans` with Inter or `@theme` blocks that hard-code purple gradients.
-- Add SARIF export (`--sarif`) so the auditor works with GitHub code scanning.
 - Record a 20-second terminal GIF for the README that shows `unslop_audit.py` catching slop and passing after a rewrite.
 - Add benchmark runs with other models and commit the outputs and scores.
+- Add a new UI or code rule with a positive test and a clean sample that must not fire.
+- Add a prose language profile for another language, using the Spanish or Chinese pattern set and tests as templates.
 
 ## Commit messages and PRs
 

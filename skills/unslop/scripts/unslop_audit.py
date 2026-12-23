@@ -2,11 +2,13 @@
 """unslop_audit — zero-dependency deterministic auditor for prose, UI, and code slop.
 
 Supports three audit modes:
-  - prose (.md, .txt, .tex, .rst, COMMIT_EDITMSG): runs 29 regex checks drawn from
-    the 38-pattern AI-writing catalogue, with domain profile carve-outs
-    (blog, docs, academic, commit) and a sentence burstiness penalty.
+  - prose (.md, .txt, .tex, .rst, COMMIT_EDITMSG): runs 29 English regex checks drawn
+    from the 38-pattern AI-writing catalogue, with domain profile carve-outs
+    (blog, docs, academic, commit) and a sentence burstiness penalty. Lexical sets
+    for Indonesian, Spanish, and Chinese are selected with --lang.
   - ui (.html, .css, .scss, .jsx, .tsx, .vue, .svelte): checks frontend UI slop
-    (purple-blue gradients, Lorem Ipsum, decorative emoji icons, generic card shadows,
+    (purple-blue gradients, Tailwind v4 theme gradients, Lorem Ipsum, decorative emoji
+    icons, generic card shadows, unloaded Inter with font-sans, decorative pulse dots,
     unconstrained animations missing prefers-reduced-motion, apologetic error copy).
   - code (.py, .js, .ts, .mjs, .cjs, .go, .rs): checks LLM coding slop (silent
     exception swallowing, unimplemented stubs, AI narration comments, debug leftovers,
@@ -16,8 +18,11 @@ Usage:
   python unslop_audit.py README.md
   python unslop_audit.py --profile=docs --strict README.md docs/
   python unslop_audit.py --lang=id --strict artikel.md
+  python unslop_audit.py --lang=es --strict articulo.md
+  python unslop_audit.py --lang=zh --strict article.md
   python unslop_audit.py --mode=ui --strict src/
   python unslop_audit.py --mode=code --github src/
+  python unslop_audit.py --mode=ui --sarif src/ > unslop-ui.sarif
 """
 
 from __future__ import annotations
@@ -255,6 +260,266 @@ INDONESIAN_PROSE_PATTERNS: tuple[ProsePattern, ...] = (
     ),
 )
 
+SPANISH_PROSE_PATTERNS: tuple[ProsePattern, ...] = (
+    ProsePattern(
+        201,
+        "es_significance_inflation",
+        _ic(
+            r"\b(?:en la era (?:digital|tecnológica|de la información|actual)"
+            r"|en el mundo (?:actual|digital|moderno)"
+            r"|en la sociedad (?:actual|digital|moderna)"
+            r"|marca(?:r)? un (?:antes y un después|hito)"
+            r"|(?:deja|dejando) (?:una )?huella imborrable"
+            r"|(?:el )?panorama (?:digital|cambiante|actual)"
+            r"|punto de inflexión)\b"
+        ),
+        1.8,
+    ),
+    ProsePattern(
+        202,
+        "es_negative_parallelism",
+        _ic(
+            r"\b(?:no es solo|no solo es|no se trata solo de|no se trata únicamente de)\b"
+            r"|\bmás que un(?:a)? (?:simple|mero|mera)\b"
+        ),
+        1.5,
+    ),
+    ProsePattern(
+        203,
+        "es_chatbot_artifacts",
+        _ic(
+            r"¡claro(?: que sí)?!?\s+aquí (?:tienes|está|te dejo)"
+            r"|¡por supuesto!?\s+aquí"
+            r"|espero que (?:esto|esta información|te sirva|ayude)"
+            r"|no dudes en (?:preguntar|escribirme|contactarme)"
+            r"|¿quieres que (?:profundice|amplíe|siga)"
+            r"|con gusto te (?:ayudo|explico)"
+        ),
+        2.0,
+    ),
+    ProsePattern(
+        204,
+        "es_borrowed_authority",
+        _ic(
+            r"\b(?:no hay duda de que|sin lugar a dudas|es bien sabido que"
+            r"|es un secreto a voces|todo el mundo sabe que)\b"
+        ),
+        1.6,
+    ),
+    ProsePattern(
+        205,
+        "es_promotional_language",
+        _ic(
+            r"\b(?:solución (?:integral|completa|definitiva|innovadora)"
+            r"|(?:herramienta|experiencia) (?:revolucionaria|inolvidable|única)"
+            r"|revolucionari[ao]s?"
+            r"|de última generación|de clase mundial"
+            r"|líder en (?:la industria|el mercado)"
+            r"|sin precedentes|calidad excepcional|imprescindible)\b"
+        ),
+        1.5,
+    ),
+    ProsePattern(
+        206,
+        "es_ai_vocabulary",
+        _ic(
+            r"\b(?:sumerg(?:erse|irnos|ámonos|irse)|adentr(?:arse|arnos|émonos)"
+            r"|zambull(?:irse|irnos)|explorar el mundo de"
+            r"|(?:el )?panorama digital|tejer (?:una|la)|entrelazar"
+            r"|juega(?:n)? un papel (?:crucial|fundamental|clave|importante)"
+            r"|desempeña(?:n)? un papel (?:crucial|clave|fundamental))\b"
+        ),
+        1.2,
+    ),
+    ProsePattern(
+        207,
+        "es_throat_clearing",
+        _ic(
+            r"\b(?:cabe destacar que|es importante (?:señalar|mencionar|destacar) que"
+            r"|vale la pena (?:mencionar|señalar|destacar) que"
+            r"|hay que tener en cuenta que|dicho esto)\b"
+        ),
+        1.0,
+        {"docs": 0.5, "commit": 0.0},
+    ),
+    ProsePattern(
+        208,
+        "es_tutorial_scaffolding",
+        _ic(
+            r"\b(?:vamos a (?:sumergirnos|explorar|adentrarnos|descubrir)"
+            r"|antes de (?:empezar|comenzar|adentrarnos)"
+            r"|sin más preámbulos"
+            r"|en este (?:artículo|post|tutorial) vamos a"
+            r"|te guiaré paso a paso)\b"
+        ),
+        1.5,
+    ),
+    ProsePattern(
+        209,
+        "es_fake_profundity",
+        _ic(
+            r"\b(?:en el fondo,? (?:todo )?se reduce a|al final del día"
+            r"|lo verdaderamente importante es|en esencia,? se trata de"
+            r"|la clave está en)\b"
+        ),
+        1.2,
+    ),
+    ProsePattern(
+        210,
+        "es_dramatic_closer",
+        _ic(
+            r"\b(?:déjalo asimilar|reflexiona sobre esto|el futuro es hoy"
+            r"|es hora de dar el (?:salto|siguiente paso)"
+            r"|únete a la revolución|haz realidad tus sueños"
+            r"|desbloquea todo tu potencial)\b"
+        ),
+        1.4,
+    ),
+    ProsePattern(
+        211,
+        "es_citation_laundering",
+        _ic(
+            r"\b(?:los estudios (?:demuestran|muestran|indican)"
+            r"|las investigaciones (?:demuestran|indican|sugieren)"
+            r"|los expertos (?:aseguran|afirman|señalan)"
+            r"|según (?:los )?expertos|está científicamente probado)\b"
+        ),
+        1.5,
+        {"commit": 0.0, "docs": 0.6},
+    ),
+    ProsePattern(
+        212,
+        "es_methodology_puffery",
+        _ic(
+            r"\b(?:análisis (?:exhaustivo|riguroso|integral|minucioso)"
+            r"|estudio (?:exhaustivo|riguroso|integral|minucioso)"
+            r"|investigación (?:exhaustiva|rigurosa|integral|minuciosa)"
+            r"|evaluación (?:integral|exhaustiva|minuciosa)"
+            r"|comprensión holística|de manera integral)\b"
+        ),
+        1.3,
+    ),
+)
+
+CHINESE_PROSE_PATTERNS: tuple[ProsePattern, ...] = (
+    ProsePattern(
+        301,
+        "zh_significance_inflation",
+        re.compile(
+            r"在当今(?:这个)?(?:快速发展的|飞速发展的)?(?:数字|信息|科技)?(?:时代|世界)"
+            r"|在数字化的浪潮中|具有里程碑意义|标志着(?:一个)?新的(?:时代|篇章)"
+            r"|留下(?:了)?不可磨灭的印记|开启(?:了)?新的(?:篇章|纪元)"
+        ),
+        1.8,
+    ),
+    ProsePattern(
+        302,
+        "zh_negative_parallelism",
+        re.compile(
+            r"(?:不仅仅是|不只是|不仅是|不止于)[^。！？\n]{1,30}(?:而是|更是)"
+            r"|与其说[^。！？\n]{1,30}不如说"
+        ),
+        1.6,
+    ),
+    ProsePattern(
+        303,
+        "zh_chatbot_artifacts",
+        re.compile(
+            r"当然可以[！!，,]|这是一个很好的问题"
+            r"|希望(?:这些|以上)?(?:内容|信息)?(?:对你|对您)?(?:有所)?帮助"
+            r"|如果(?:你|您)?还有(?:任何)?问题|随时(?:告诉|联系)我"
+            r"|需要我(?:继续|进一步)(?:展开|解释)?吗|很(?:高兴|乐意)为(?:你|您)解答"
+        ),
+        2.0,
+    ),
+    ProsePattern(
+        304,
+        "zh_borrowed_authority",
+        re.compile(r"众所周知|毫无疑问(?:地)?|不可否认(?:的是)?|毋庸置疑(?:的是)?|显而易见(?:的是)?"),
+        1.5,
+        {"docs": 0.5},
+    ),
+    ProsePattern(
+        305,
+        "zh_promotional_language",
+        re.compile(
+            r"一站式解决方案|全方位(?:的)?解决方案|革命性(?:的)?(?:突破|创新|产品)"
+            r"|颠覆性(?:的)?(?:变革|创新)|划时代(?:的)?|世界级(?:的)?|无与伦比(?:的)?"
+            r"|极致体验|不容错过|不可或缺的(?:利器|工具)|前所未有(?:的)?(?:体验|突破)"
+        ),
+        1.5,
+    ),
+    ProsePattern(
+        306,
+        "zh_ai_vocabulary",
+        re.compile(
+            r"深入探讨|深入剖析|深度解析|赋能|助力|打造(?:全)?新"
+            r"|引领(?:未来|潮流|行业)|开启(?:了)?(?:新|全新)?的?篇章|描绘(?:出)?(?:宏伟)?蓝图"
+            r"|保驾护航|至关重要|举足轻重|扮演着?(?:重要|关键|核心)的?角色"
+            r"|(?:全新|崭新)的?(?:范式|篇章|纪元)"
+        ),
+        1.2,
+    ),
+    ProsePattern(
+        307,
+        "zh_throat_clearing",
+        re.compile(r"值得注意的是|需要指出的是|必须指出的是|值得一提的是|不难(?:发现|看出)"),
+        1.0,
+        {"docs": 0.5, "commit": 0.0},
+    ),
+    ProsePattern(
+        308,
+        "zh_tutorial_scaffolding",
+        re.compile(
+            r"让我们(?:一起)?(?:来)?(?:探索|深入了解|揭开|看看)"
+            r"|接下来(?:，)?(?:我们|让我们)一起|在开始之前|废话不多说|闲言少叙"
+            r"|让我(?:们)?(?:一步步|带你)|带你(?:一探究竟|全面了解)"
+        ),
+        1.5,
+    ),
+    ProsePattern(
+        309,
+        "zh_fake_profundity",
+        re.compile(
+            r"归根结底[，,]?\s*(?:这|它)?(?:一切)?(?:都)?(?:是|在于)"
+            r"|本质(?:上)?[，,]?\s*(?:就是|是)|真正重要的(?:是|在于)"
+            r"|核心(?:在于|就是)|说到底[，,]"
+        ),
+        1.2,
+        {"docs": 0.5},
+    ),
+    ProsePattern(
+        310,
+        "zh_dramatic_closer",
+        re.compile(
+            r"让(?:我们)?(?:共同|一起)?(?:拥抱|迎接|见证)(?:这个|新的|新)?(?:时代|未来|篇章)"
+            r"|未来(?:已来|可期)|(?:是时候|现在正是)(?:行动|改变|拥抱)"
+            r"|携手(?:共创|并进)|开启(?:属于你的|你的)?(?:新)?(?:旅程|篇章)"
+            r"|梦想(?:的)?(?:起点|启航)"
+        ),
+        1.4,
+    ),
+    ProsePattern(
+        311,
+        "zh_citation_laundering",
+        re.compile(
+            r"研究表明|研究显示|数据显示|专家(?:指出|表示|认为)|调查(?:显示|表明)"
+            r"|据统计|科学(?:研究)?(?:证明|表明)|有(?:研究|数据)(?:表明|显示)"
+        ),
+        1.5,
+        {"commit": 0.0, "docs": 0.5},
+    ),
+    ProsePattern(
+        312,
+        "zh_methodology_puffery",
+        re.compile(
+            r"(?:全面|系统|深入|细致|严谨)(?:的)?(?:分析|研究|探讨|评估|梳理)"
+            r"|(?:多维度|多角度|全方位)(?:的)?(?:剖析|考察|分析)"
+        ),
+        1.3,
+    ),
+)
+
 UI_RULES: tuple[StaticRule, ...] = (
     StaticRule(
         "purple-gradient-slop",
@@ -297,6 +562,29 @@ UI_RULES: tuple[StaticRule, ...] = (
         "warn",
         "Avoid decorative animate-bounce / animate-pulse loops on static UI elements.",
         re.compile(r"\banimate-(?:bounce|pulse)\b"),
+    ),
+    StaticRule(
+        "tailwind-theme-purple-gradient",
+        "error",
+        "Do not hard-code purple-to-blue gradients inside a Tailwind v4 @theme block; define neutral tokens or a brand-specific palette.",
+        re.compile(
+            r"@theme\b[^{]*\{[^}]*?(?:linear-gradient|radial-gradient)\s*\([^;]*?"
+            r"(?:(?:purple|violet|indigo|fuchsia)[^;]*?(?:blue|cyan|pink|sky)"
+            r"|(?:blue|cyan|pink|sky)[^;]*?(?:purple|violet|indigo|fuchsia))[^;]*?\)",
+            re.IGNORECASE | re.DOTALL,
+        ),
+    ),
+    StaticRule(
+        "decorative-pulse-dot",
+        "warn",
+        "Remove decorative animate-pulse dots next to static labels; reserve pulse motion for real loading states and use role=\"status\" for live indicators.",
+        re.compile(
+            r"<span(?![^>]*\b(?:role=[\"']status[\"']|aria-live=))[^>]*\bclass=[\"'][^\"']*"
+            r"(?:animate-pulse[^\"']*(?:rounded-full|size-\d|h-\d(?:\.\d)?\s+w-\d)"
+            r"|(?:rounded-full|size-\d|h-\d(?:\.\d)?\s+w-\d)[^\"']*animate-pulse)"
+            r"[^\"']*[\"'][^>]*>\s*</span>",
+            re.IGNORECASE,
+        ),
     ),
 )
 
@@ -396,9 +684,14 @@ def line_number_for_offset(text: str, offset: int) -> int:
 
 def prose_patterns_for(lang: str) -> tuple[ProsePattern, ...]:
     """Return the pattern set for a prose language code."""
-    if lang == "id":
+    lexical_sets = {
+        "id": INDONESIAN_PROSE_PATTERNS,
+        "es": SPANISH_PROSE_PATTERNS,
+        "zh": CHINESE_PROSE_PATTERNS,
+    }
+    if lang in lexical_sets:
         shared = tuple(p for p in PROSE_PATTERNS if p.pid in SHARED_FORMAT_PATTERN_IDS)
-        return shared + INDONESIAN_PROSE_PATTERNS
+        return shared + lexical_sets[lang]
     return PROSE_PATTERNS
 
 
@@ -491,6 +784,25 @@ def _scan_static_rules(path: Path, text: str, rules: tuple[StaticRule, ...], mod
                     "line": 1,
                     "excerpt": "animation/@keyframes without prefers-reduced-motion",
                     "message": "Add @media (prefers-reduced-motion: reduce) when defining CSS animations.",
+                }
+            )
+
+    if mode == "ui":
+        font_sans = re.search(r"\bfont-sans\b", text)
+        references_inter = re.search(r"\bInter\b", text)
+        loads_inter = re.search(
+            r"@font-face\b|fonts\.googleapis\.com|next/font|fontsource|@import\s+[^;]*Inter",
+            text,
+            re.IGNORECASE,
+        )
+        if font_sans and references_inter and not loads_inter:
+            findings.append(
+                {
+                    "rule": "font-sans-inter-unloaded",
+                    "severity": "warn",
+                    "line": line_number_for_offset(text, font_sans.start()),
+                    "excerpt": "font-sans paired with Inter without a font-face, next/font, or hosted loader",
+                    "message": "Load Inter with next/font, @font-face, or a hosted stylesheet, or replace font-sans with a deliberate system or brand stack.",
                 }
             )
 
@@ -590,6 +902,114 @@ def print_github_annotations(results: list[dict], max_score: int) -> None:
                 print(f"::{level} file={res['file']},line={f['line']}::[{f['rule']}] {f['message']}")
 
 
+def build_sarif(results: list[dict], max_score: int, passed: bool) -> dict:
+    """Build a SARIF 2.1.0 document for all audit findings."""
+    rules: dict[str, dict] = {}
+    sarif_results: list[dict] = []
+
+    def rule_index(rule_id: str, description: str, level: str, tag: str) -> int:
+        if rule_id not in rules:
+            rules[rule_id] = {
+                "id": rule_id,
+                "name": rule_id.replace("/", "-"),
+                "shortDescription": {"text": description},
+                "defaultConfiguration": {"level": level},
+                "properties": {"tags": [tag, "ai-slop"]},
+            }
+        return list(rules).index(rule_id)
+
+    def add_result(
+        rule_id: str,
+        description: str,
+        level: str,
+        result_message: str,
+        location: dict,
+        tag: str,
+        properties: dict | None = None,
+    ) -> None:
+        idx = rule_index(rule_id, description, level, tag)
+        result = {
+            "ruleId": rule_id,
+            "ruleIndex": idx,
+            "level": level,
+            "message": {"text": result_message},
+            "locations": [{"physicalLocation": location}],
+        }
+        if properties:
+            result["properties"] = properties
+        sarif_results.append(result)
+
+    for res in results:
+        uri = Path(res["file"]).as_posix()
+        if res["mode"] == "prose":
+            for finding in res["findings"]:
+                location = {
+                    "artifactLocation": {"uri": uri},
+                    "region": {"startLine": max(1, int(finding["line"]))},
+                }
+                weight = float(finding.get("weight", 0))
+                add_result(
+                    f"unslop/prose/{finding['pattern']}",
+                    f"Prose slop pattern: {finding['pattern']}",
+                    "warning" if weight >= 1.5 else "note",
+                    f"[{finding['pattern']}] {finding['excerpt']}",
+                    location,
+                    "prose",
+                    {"patternId": finding.get("pattern_id"), "weight": finding.get("weight")},
+                )
+            if res["score"] > max_score:
+                location = {"artifactLocation": {"uri": uri}, "region": {"startLine": 1}}
+                add_result(
+                    "unslop/prose/score-threshold",
+                    "Prose slop score exceeds the configured threshold.",
+                    "error",
+                    f"Prose slop score {res['score']}/100 exceeds threshold {max_score} ({res['verdict']}).",
+                    location,
+                    "prose",
+                    {"score": res["score"], "threshold": max_score, "verdict": res["verdict"]},
+                )
+        else:
+            for finding in res["findings"]:
+                location = {
+                    "artifactLocation": {"uri": uri},
+                    "region": {"startLine": max(1, int(finding["line"]))},
+                }
+                level = "error" if finding["severity"] == "error" else "warning"
+                add_result(
+                    f"unslop/{res['mode']}/{finding['rule']}",
+                    finding["message"],
+                    level,
+                    f"[{finding['rule']}] {finding['message']}",
+                    location,
+                    res["mode"],
+                    {"severity": finding["severity"], "excerpt": finding["excerpt"]},
+                )
+
+    return {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "unslop_audit",
+                        "informationUri": "https://github.com/seira-14/unslop",
+                        "rules": list(rules.values()),
+                    }
+                },
+                "automationDetails": {"id": "unslop/audit"},
+                "invocations": [{"executionSuccessful": True}],
+                "results": sarif_results,
+                "properties": {
+                    "passed": passed,
+                    "proseMaxScore": max_score,
+                    "uiCodeMaxErrors": 0,
+                },
+            }
+        ],
+    }
+
+
 def print_human_report(results: list[dict], max_score: int) -> None:
     """Render concise terminal report."""
     for res in results:
@@ -619,12 +1039,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--profile", choices=["blog", "docs", "academic", "commit"], default=None)
     parser.add_argument(
         "--lang",
-        choices=["en", "id"],
+        choices=["en", "id", "es", "zh"],
         default="en",
-        help="Prose pattern language: en (default) or id (Indonesian)",
+        help="Prose pattern language: en (default), id (Indonesian), es (Spanish), or zh (Chinese)",
     )
     parser.add_argument("--max-score", type=int, default=25, help="Max allowed prose slop score (default: 25)")
     parser.add_argument("--json", action="store_true", help="Output JSON report")
+    parser.add_argument("--sarif", action="store_true", help="Output SARIF 2.1.0 for code scanning")
     parser.add_argument("--github", action="store_true", help="Output GitHub Actions annotations")
     parser.add_argument("--strict", action="store_true", help="Exit 2 when any file exceeds threshold")
     args = parser.parse_args(argv)
@@ -643,6 +1064,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json:
         print(json.dumps({"passed": passed, "results": results}, indent=2))
+    elif args.sarif:
+        print(json.dumps(build_sarif(results, args.max_score, passed), indent=2))
     elif args.github:
         print_github_annotations(results, args.max_score)
     else:

@@ -16,13 +16,18 @@ npx skills add seira-14/unslop
 
 **Sudah terdaftar di:** [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) dan [awesome-antigravity-plugins](https://github.com/biTQ-m/awesome-antigravity-plugins).
 
+- **Satu instalasi, empat bidang**: prose, UI, kode, dan jawaban agen.
+- **Deterministik dan offline**: auditor Python 3.9+ tanpa dependensi eksternal, tanpa API key atau koneksi internet.
+- **Siap CI**: output manusia, JSON, anotasi GitHub, dan SARIF 2.1.0 dengan exit code ketat.
+- **Empat bahasa prose**: Inggris, Indonesia, Spanyol, dan Mandarin.
+
 ## Kenapa unslop dibuat
 
 Biasanya developer harus memasang 4–5 repo terpisah untuk memperbaiki kebiasaan buruk LLM: satu untuk menulis, satu untuk UI, satu untuk disiplin coding, dan satu lagi untuk verifikasi. `unslop` menggabungkan pola terbaik dari repo populer (`humanizer`, `stop-slop`, `humanize`, `impeccable`, `taste-skill`, `karpathy-guidelines`, `superpowers`, `anthropics/skills`) ke dalam **satu skill** dengan 6 lapisan pertahanan aktif.
 
 | Masalah | Kebiasaan default AI | Aturan di unslop |
 |---|---|---|
-| **Prose slop** | Kalimat klise (`delve`, `tapestry`), kebanyakan em-dash, kontras `not just X, but Y` | Subjek manusia aktif, ritme bervariasi, 29 pemeriksaan regex dari katalog 38 pola, kutipan/angka dijaga utuh |
+| **Prose slop** | Kalimat klise (`delve`, `tapestry`), kebanyakan em-dash, kontras `not just X, but Y` | Subjek manusia aktif, ritme bervariasi, 29 pemeriksaan regex Inggris dari katalog 38 pola, set 12 pola untuk Indonesia, Spanyol, dan Mandarin, kutipan/angka dijaga utuh |
 | **UI slop** | Gradasi ungu-biru, font Inter di mana-mana, kartu bertumpuk, ikon emoji | Palet sesuai domain, kontras $\ge$ 4.5:1, state error/empty jelas, `prefers-reduced-motion` |
 | **Code bloat** | Membuat class abstrak berlebihan, menyentuh file yang tidak diminta, `except: pass` | 4 aturan Karpathy, Red-Green TDD, debugging 4 fase dari akar masalah |
 | **Sycophancy** | Membuka dengan pujian (`Great question!`), menebak diam-diam, klaim `Fixed!` tanpa tes | Nyatakan asumsi di awal, koreksi premis salah, wajib lampirkan hasil tes asli |
@@ -36,7 +41,7 @@ Biasanya developer harus memasang 4–5 repo terpisah untuk memperbaiki kebiasaa
 | 3. **Skill terpadu** | [skills/unslop/SKILL.md](skills/unslop/SKILL.md) | *Progressive disclosure*: memuat playbook yang relevan saja |
 | 4. **Hook otomatis** | [hooks/unslop_hook.py](hooks/unslop_hook.py) | Memeriksa file otomatis setelah `Write` / `Edit` (Windows, macOS, Linux) |
 | 5. **Subagent reviewer** | [agents/unslop-reviewer.md](agents/unslop-reviewer.md) | Audit pra-commit / pra-PR untuk teks, UI, dan diff kode |
-| 6. **Audit CLI** | [unslop_audit.py](skills/unslop/scripts/unslop_audit.py) | Auditor Python tanpa dependensi eksternal (`prose`, `ui`, `code`) |
+| 6. **Audit CLI** | [unslop_audit.py](skills/unslop/scripts/unslop_audit.py) | Auditor Python tanpa dependensi eksternal (`prose`, `ui`, `code`) untuk terminal, CI, dan unggah SARIF |
 
 ## Instalasi cepat
 
@@ -57,17 +62,28 @@ python skills/unslop/scripts/unslop_audit.py --profile=docs --strict README.md R
 # Audit prose Bahasa Indonesia (12 klise AI: "Di era digital yang serba cepat ini", "Bukan sekadar X, melainkan Y", dll.)
 python skills/unslop/scripts/unslop_audit.py --lang=id --profile=blog --strict artikel.md
 
-# Audit UI (HTML/CSS/TSX/Vue/Svelte)
+# Audit prose Spanyol (12 klise AI: "En la era digital", "solución integral", dll.)
+python skills/unslop/scripts/unslop_audit.py --lang=es --profile=blog --strict articulo.md
+
+# Audit prose Mandarin (12 klise AI: "在当今快速发展的数字时代", "值得注意的是", dll.)
+python skills/unslop/scripts/unslop_audit.py --lang=zh --profile=blog --strict wenzhang.md
+
+# Audit UI (HTML/CSS/TSX/Vue/Svelte), termasuk gradasi tema Tailwind v4, Inter yang belum dimuat, dan pulse dot dekoratif
 python skills/unslop/scripts/unslop_audit.py --mode=ui --strict src/
 
 # Audit kode (Python/JS/TS/Go/Rust)
 python skills/unslop/scripts/unslop_audit.py --mode=code --strict src/
 
+# Ekspor SARIF 2.1.0 untuk GitHub code scanning
+python skills/unslop/scripts/unslop_audit.py --mode=ui --sarif src/ > unslop-ui.sarif
+
 # Jalankan unit test
 python -m unittest discover -s tests -v
 ```
 
-Untuk melatih dan menguji model AI Anda sebelum vs sesudah memakai `unslop`, gunakan 5 skenario benchmark di [eval-prompts.json](skills/unslop/assets/eval-prompts.json). Khusus tulisan Indonesia, opsi `--lang=id` mengganti pemeriksaan leksikal Inggris dengan 12 pola klise AI Bahasa Indonesia dan tetap menjalankan pemeriksaan format netral bahasa (em-dash, huruf tebal berlebihan, daftar berjudul inline, emoji bullet).
+Untuk melatih dan menguji model AI Anda sebelum vs sesudah memakai `unslop`, gunakan 5 skenario benchmark di [eval-prompts.json](skills/unslop/assets/eval-prompts.json). Opsi `--lang=id`, `--lang=es`, dan `--lang=zh` mengganti pemeriksaan leksikal Inggris dengan 12 pola klise AI untuk bahasa masing-masing dan tetap menjalankan pemeriksaan format netral bahasa (em-dash, huruf tebal berlebihan, daftar berjudul inline, emoji bullet).
+
+`--sarif` menghasilkan SARIF 2.1.0 untuk semua mode. Temuan UI dan kode mempertahankan level `error` atau `warning`; temuan prose dipetakan ke `unslop/prose/<pattern>`, dan file yang melewati ambang skor mendapat error `unslop/prose/score-threshold`. Flag `--strict` tetap keluar dengan kode `2` saat target gagal. Berkas SARIF dapat diunggah dengan `github/codeql-action/upload-sarif@v4`.
 
 ## Benchmark
 
@@ -103,7 +119,7 @@ Repo lain di ruang ini kuat pada satu bidang. Peta di bawah membandingkan cakupa
 |---|---|---|---|
 | Skill humanizer prose | [blader/humanizer](https://github.com/blader/humanizer), [theclaymethod/unslop](https://github.com/theclaymethod/unslop), [MohamedAbdallah-14/unslop](https://github.com/MohamedAbdallah-14/unslop) | Edit tulisan mendalam, pencocokan suara, evaluasi prose | Minim aturan UI, kode, dan jawaban agen |
 | Skill UI unslop | [heydamir/unslop](https://github.com/heydamir/unslop), [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything), [felipebasurto/unslop-ui](https://github.com/felipebasurto/unslop-ui) | Membersihkan tampilan dan copy antarmuka hasil AI | Cakupan prose, kode, dan kejujuran terbatas |
-| Skill terpadu | unslop (repo ini) | Satu instalasi untuk prose, UI, kode, dan jawaban agen, plus CLI deterministik | Lebih dangkal per bidang dibanding spesialis |
+| Skill terpadu | unslop (repo ini) | Satu instalasi untuk prose, UI, kode, dan jawaban agen, plus CLI deterministik, ekspor SARIF, dan set leksikal empat bahasa | Lebih dangkal per bidang dibanding spesialis |
 
 Pakai repo spesialis jika Anda hanya butuh satu bidang di kedalaman tinggi. Pakai `unslop` jika Anda ingin satu router, satu hook, dan satu auditor untuk empat bidang sekaligus.
 
@@ -113,14 +129,14 @@ Pakai repo spesialis jika Anda hanya butuh satu bidang di kedalaman tinggi. Paka
 |---|---|
 | Perlu API key atau koneksi internet? | Tidak. Skill berjalan di agen yang sudah Anda pakai, dan `unslop_audit.py` tidak butuh dependensi eksternal. |
 | Apakah ini detektor AI atau alat untuk menghindari detektor? | Bukan. Ini alat untuk kejelasan tulisan dan bahan review. |
-| Bahasa apa saja yang didukung? | Pola Inggris aktif secara default. `--lang=id` menambah 12 pemeriksaan klise Bahasa Indonesia dan pemeriksaan format bersama. Bahasa lain tetap mendapat pemeriksaan format. |
+| Bahasa apa saja yang didukung? | Pola Inggris aktif secara default. `--lang=id`, `--lang=es`, dan `--lang=zh` menambah 12 pemeriksaan klise Indonesia, Spanyol, atau Mandarin dan pemeriksaan format bersama. Bahasa lain tetap mendapat pemeriksaan format. |
 | Kenapa empat kasus benchmark bernilai 0/100 di kedua kolom? | Jawaban baseline sudah bebas dari pola yang diperiksa. Itu ceiling effect untuk audit leksikal kecil ini, bukan bukti kualitas menyeluruh; output lengkap tersimpan di `benchmarks/v1.1.0/`. |
 | Apakah auditor bisa salah? | Bisa. Auditor memakai regex dan ritme kalimat, jadi perlakukan temuan sebagai ajakan memeriksa, bukan vonis. |
 | Apakah gratis? | Ya, lisensi MIT. |
 
 ## Kontribusi
 
-Kontribusi terbuka untuk siapa saja, dalam bahasa Inggris atau Indonesia. Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk daftar issue pemula, cara menambah pola baru, dan perintah verifikasi yang dijalankan CI, lalu lihat [good first issues](https://github.com/seira-14/unslop/labels/good%20first%20issue). Perubahan terbaru dicatat di [CHANGELOG.md](CHANGELOG.md).
+Kontribusi terbuka untuk siapa saja, dalam bahasa Inggris, Indonesia, Spanyol, atau Mandarin. Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk daftar issue pemula, cara menambah pola baru, dan perintah verifikasi yang dijalankan CI, lalu lihat [good first issues](https://github.com/seira-14/unslop/labels/good%20first%20issue). Perubahan terbaru dicatat di [CHANGELOG.md](CHANGELOG.md).
 
 ## Lisensi
 

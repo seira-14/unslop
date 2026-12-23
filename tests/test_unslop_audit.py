@@ -81,6 +81,35 @@ RAM puncak turun ke 180 MB.
 Jalankan `ekspor --stream` untuk tabel di atas 500 MB.
 """
 
+SLOP_PROSE_ES = """
+¡Claro! Aquí tienes la guía definitiva. En la era digital, la innovación marca un antes y un después.
+Nuestra solución integral es más que una simple herramienta: no es solo software, sino una experiencia revolucionaria.
+No hay duda de que cabe destacar que los estudios demuestran que los expertos aseguran que este enfoque juega un papel crucial.
+Vamos a sumergirnos en este panorama digital. Sin más preámbulos, vamos a explorar el futuro con un análisis exhaustivo.
+En el fondo, todo se reduce a esto: es hora de dar el salto. ¡Únete a la revolución! Espero que esto ayude.
+"""
+
+CLEAN_PROSE_ES = """
+Exportar un conjunto de datos de 2 GB ahora tarda 11 minutos, antes tardaba 14.
+Cambiamos el serializador de CSV para escribir cada fila directamente en disco en lugar de guardarla en memoria.
+El uso máximo de RAM bajó de 3,4 GB a 180 MB en la máquina de pruebas.
+Ejecuta `export --stream` si procesas tablas de más de 500 MB.
+"""
+
+SLOP_PROSE_ZH = """
+当然可以！这是一个很好的问题。在当今快速发展的数字时代，人工智能正在深刻改变我们的生活。
+这款工具不仅是一个解决方案，更是引领未来的全新范式，为开发者赋能，助力企业开启新篇章。
+值得注意的是，研究表明，深入探讨这一话题至关重要。众所周知，它扮演着关键的角色。
+让我们一起来探索其中的奥秘。归根结底，真正重要的是行动。未来已来，让我们一起拥抱新时代！希望这些内容对你有所帮助。
+"""
+
+CLEAN_PROSE_ZH = """
+导出 2 GB 数据集现在需要 11 分钟，之前需要 14 分钟。
+我们重写了 CSV 序列化器，让每一行直接写入磁盘，不再先把整张表缓存在内存里。
+基准测试机器上的峰值内存从 3.4 GB 降到 180 MB。
+如果处理超过 500 MB 的表格，请运行 `export --stream`。
+"""
+
 
 class UnslopAuditTests(unittest.TestCase):
     def test_prose_slop_scores_high(self) -> None:
@@ -118,6 +147,42 @@ class UnslopAuditTests(unittest.TestCase):
         names = {f["pattern"] for f in res["findings"]}
         self.assertNotIn("id_significance_inflation", names)
         self.assertNotIn("id_tutorial_scaffolding", names)
+
+    def test_spanish_slop_scores_high(self) -> None:
+        res = unslop_audit.audit_prose(Path("articulo.md"), SLOP_PROSE_ES, "blog", lang="es")
+        self.assertEqual(res["lang"], "es")
+        self.assertGreater(res["score"], 40)
+        names = {f["pattern"] for f in res["findings"]}
+        self.assertIn("es_significance_inflation", names)
+        self.assertIn("es_negative_parallelism", names)
+        self.assertIn("es_chatbot_artifacts", names)
+        self.assertIn("es_borrowed_authority", names)
+        self.assertIn("es_ai_vocabulary", names)
+        self.assertIn("es_tutorial_scaffolding", names)
+        self.assertIn("es_citation_laundering", names)
+
+    def test_clean_spanish_scores_low(self) -> None:
+        res = unslop_audit.audit_prose(Path("articulo.md"), CLEAN_PROSE_ES, "blog", lang="es")
+        self.assertLessEqual(res["score"], 20)
+        self.assertEqual(res["verdict"], "clean")
+
+    def test_chinese_slop_scores_high(self) -> None:
+        res = unslop_audit.audit_prose(Path("wenzhang.md"), SLOP_PROSE_ZH, "blog", lang="zh")
+        self.assertEqual(res["lang"], "zh")
+        self.assertGreater(res["score"], 40)
+        names = {f["pattern"] for f in res["findings"]}
+        self.assertIn("zh_significance_inflation", names)
+        self.assertIn("zh_negative_parallelism", names)
+        self.assertIn("zh_chatbot_artifacts", names)
+        self.assertIn("zh_borrowed_authority", names)
+        self.assertIn("zh_ai_vocabulary", names)
+        self.assertIn("zh_tutorial_scaffolding", names)
+        self.assertIn("zh_citation_laundering", names)
+
+    def test_clean_chinese_scores_low(self) -> None:
+        res = unslop_audit.audit_prose(Path("wenzhang.md"), CLEAN_PROSE_ZH, "blog", lang="zh")
+        self.assertLessEqual(res["score"], 20)
+        self.assertEqual(res["verdict"], "clean")
 
     def test_strip_non_prose_ignores_code_frontmatter_and_blockquotes(self) -> None:
         doc = (
@@ -157,6 +222,57 @@ class UnslopAuditTests(unittest.TestCase):
         rules = {f["rule"] for f in res["findings"]}
         self.assertIn("missing-reduced-motion", rules)
         self.assertEqual(res["errors"], 1)
+
+    def test_tailwind_v4_theme_purple_gradient_flagged(self) -> None:
+        css = (
+            "@import \"tailwindcss\";\n"
+            "@theme {\n"
+            "  --background-image-hero: linear-gradient(135deg, var(--color-violet-500), var(--color-sky-400));\n"
+            "}\n"
+        )
+        res = unslop_audit.audit_ui(Path("theme.css"), css)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("tailwind-theme-purple-gradient", rules)
+        self.assertEqual(res["errors"], 1)
+
+    def test_tailwind_v4_theme_named_gradient_clean(self) -> None:
+        css = (
+            "@import \"tailwindcss\";\n"
+            "@theme {\n"
+            "  --background-image-hero: linear-gradient(135deg, var(--color-stone-100), var(--color-amber-200));\n"
+            "}\n"
+        )
+        res = unslop_audit.audit_ui(Path("theme.css"), css)
+        self.assertEqual(res["errors"], 0)
+        self.assertEqual(res["warnings"], 0)
+
+    def test_decorative_pulse_dot_flagged_but_status_indicator_clean(self) -> None:
+        decorative = '<span class="inline-block size-2 rounded-full bg-emerald-500 animate-pulse"></span><span>Online</span>'
+        res = unslop_audit.audit_ui(Path("Status.jsx"), decorative)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("decorative-pulse-dot", rules)
+        self.assertGreaterEqual(res["warnings"], 1)
+
+        status = '<span role="status" aria-live="polite" class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>'
+        res_status = unslop_audit.audit_ui(Path("LiveStatus.jsx"), status)
+        self.assertNotIn("decorative-pulse-dot", {f["rule"] for f in res_status["findings"]})
+
+    def test_font_sans_with_unloaded_inter_flagged(self) -> None:
+        html = (
+            '<div class="font-sans">Roti Pagi</div>\n'
+            "<style>body { font-family: Inter, sans-serif; }</style>\n"
+        )
+        res = unslop_audit.audit_ui(Path("page.html"), html)
+        rules = {f["rule"] for f in res["findings"]}
+        self.assertIn("font-sans-inter-unloaded", rules)
+
+        loaded = (
+            '<div class="font-sans">Roti Pagi</div>\n'
+            "<style>body { font-family: Inter, sans-serif; }</style>\n"
+            "<script>import { Inter } from 'next/font/google';</script>\n"
+        )
+        res_loaded = unslop_audit.audit_ui(Path("page.tsx"), loaded)
+        self.assertNotIn("font-sans-inter-unloaded", {f["rule"] for f in res_loaded["findings"]})
 
     def test_code_slop_flags_silent_except_and_stubs(self) -> None:
         res = unslop_audit.audit_code(Path("sync.py"), SLOP_CODE)
@@ -239,6 +355,104 @@ class UnslopAuditTests(unittest.TestCase):
             payload = json.loads(proc.stdout)
             self.assertEqual(payload["results"][0]["lang"], "id")
             self.assertGreater(payload["results"][0]["score"], 40)
+
+    def test_cli_lang_es_and_zh_set_lang_and_fail_strict(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for lang, name, sample in (
+                ("es", "articulo.md", SLOP_PROSE_ES),
+                ("zh", "wenzhang.md", SLOP_PROSE_ZH),
+            ):
+                slop_file = Path(tmp) / name
+                slop_file.write_text(sample, encoding="utf-8")
+                proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPTS_DIR / "unslop_audit.py"),
+                        f"--lang={lang}",
+                        "--strict",
+                        "--json",
+                        str(slop_file),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(proc.returncode, 2, msg=f"{lang}: {proc.stderr}")
+                payload = json.loads(proc.stdout)
+                self.assertEqual(payload["results"][0]["lang"], lang)
+                self.assertGreater(payload["results"][0]["score"], 40)
+
+    def test_cli_sarif_export_for_ui_findings_and_strict_exit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            slop_file = Path(tmp) / "Hero.tsx"
+            slop_file.write_text(SLOP_UI, encoding="utf-8")
+
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS_DIR / "unslop_audit.py"),
+                    "--mode=ui",
+                    "--strict",
+                    "--sarif",
+                    str(slop_file),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 2)
+            payload = json.loads(proc.stdout)
+            self.assertEqual(payload["version"], "2.1.0")
+            self.assertIn("sarif-2.1.0.json", payload["$schema"])
+            run = payload["runs"][0]
+            self.assertEqual(run["tool"]["driver"]["name"], "unslop_audit")
+            self.assertFalse(run["properties"]["passed"])
+            self.assertGreater(len(run["tool"]["driver"]["rules"]), 0)
+            self.assertGreater(len(run["results"]), 0)
+            rules_by_id = {rule["id"]: rule for rule in run["tool"]["driver"]["rules"]}
+            result = run["results"][0]
+            self.assertIn(result["ruleId"], rules_by_id)
+            self.assertIn(result["level"], {"error", "warning", "note"})
+            self.assertTrue(result["message"]["text"])
+            location = result["locations"][0]["physicalLocation"]
+            self.assertTrue(location["artifactLocation"]["uri"].endswith("Hero.tsx"))
+            self.assertGreaterEqual(location["region"]["startLine"], 1)
+            purple = [r for r in run["results"] if r["ruleId"].endswith("purple-gradient-slop")]
+            self.assertEqual(len(purple), 1)
+            self.assertEqual(purple[0]["level"], "error")
+
+    def test_cli_sarif_export_for_prose_threshold_and_clean_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            slop_file = Path(tmp) / "slop.md"
+            slop_file.write_text(SLOP_PROSE, encoding="utf-8")
+            clean_file = Path(tmp) / "clean.md"
+            clean_file.write_text(CLEAN_UI, encoding="utf-8")
+
+            proc = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "unslop_audit.py"), "--strict", "--sarif", str(slop_file)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 2)
+            payload = json.loads(proc.stdout)
+            run = payload["runs"][0]
+            threshold = [r for r in run["results"] if r["ruleId"] == "unslop/prose/score-threshold"]
+            self.assertEqual(len(threshold), 1)
+            self.assertEqual(threshold[0]["level"], "error")
+            self.assertIn("exceeds threshold", threshold[0]["message"]["text"])
+
+            proc_clean = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "unslop_audit.py"), "--strict", "--sarif", str(clean_file)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_clean.returncode, 0)
+            clean_payload = json.loads(proc_clean.stdout)
+            clean_run = clean_payload["runs"][0]
+            self.assertTrue(clean_run["properties"]["passed"])
+            self.assertEqual(clean_run["results"], [])
 
     def test_post_write_hook_warns_on_slop_without_failing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

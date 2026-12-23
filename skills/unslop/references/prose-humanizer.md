@@ -105,6 +105,44 @@ Pass `--lang=id` to `unslop_audit.py` to swap the English lexical checks for 12 
 | Citation laundering | "Penelitian menunjukkan", "Menurut para ahli" | Add the source or remove the claim |
 | Methodology puffery | "Analisis yang mendalam", "secara komprehensif" | Name the method, sample, and metric |
 
+## 4c. Spanish Pattern Set (`--lang=es`)
+
+Pass `--lang=es` to swap the English lexical checks for 12 Spanish AI clichés. The shared formatting checks (em-dash overuse, boldface decoration, inline-header lists, emoji bullets) still run.
+
+| Pattern | Examples to cut | Fix |
+|---|---|---|
+| Significance inflation | "En la era digital", "marca un antes y un después", "el panorama cambiante" | State the concrete change and date |
+| Negative parallelism | "No es solo software, sino...", "más que una simple herramienta" | State what the thing is |
+| Chatbot residue | "¡Claro! Aquí tienes...", "Espero que esto ayude", "No dudes en preguntar" | Start with the answer and stop after the last fact |
+| Borrowed authority | "No hay duda de que", "es bien sabido que", "es un secreto a voces" | Name the evidence or cut the claim |
+| Promotional language | "solución integral", "revolucionario", "de última generación", "de clase mundial" | Describe what it does |
+| AI vocabulary | "sumergirse en", "el panorama digital", "juega un papel crucial" | Use the plain verb |
+| Throat clearing | "Cabe destacar que", "es importante señalar que", "dicho esto" | Delete the opener and start with the point |
+| Tutorial scaffolding | "Vamos a sumergirnos", "sin más preámbulos", "te guiaré paso a paso" | Explain the thing |
+| Fake profundity | "En el fondo, todo se reduce a", "lo verdaderamente importante es", "la clave está en" | State the mechanism |
+| Dramatic closers | "Déjalo asimilar", "es hora de dar el salto", "únete a la revolución" | Stop after the evidence |
+| Citation laundering | "Los estudios demuestran", "los expertos aseguran", "según los expertos" | Add the source or remove the claim |
+| Methodology puffery | "análisis exhaustivo", "estudio riguroso", "de manera integral" | Name the method, sample, and metric |
+
+## 4d. Chinese Pattern Set (`--lang=zh`)
+
+Pass `--lang=zh` to swap the English lexical checks for 12 Chinese AI clichés. The shared formatting checks still run.
+
+| Pattern | Examples to cut | Fix |
+|---|---|---|
+| Significance inflation | "在当今快速发展的数字时代", "具有里程碑意义", "开启新的篇章" | State the concrete change and date |
+| Negative parallelism | "不仅是一个解决方案，更是...", "与其说...不如说..." | State what the thing is |
+| Chatbot residue | "当然可以！", "这是一个很好的问题", "希望这些内容对你有所帮助" | Start with the answer and stop after the last fact |
+| Borrowed authority | "众所周知", "毫无疑问", "不可否认的是" | Name the evidence or cut the claim |
+| Promotional language | "一站式解决方案", "革命性突破", "极致体验", "世界级" | Describe what it does |
+| AI vocabulary | "深入探讨", "赋能", "助力", "引领未来", "保驾护航", "至关重要" | Use the plain verb |
+| Throat clearing | "值得注意的是", "需要指出的是", "不难发现" | Delete the opener and start with the point |
+| Tutorial scaffolding | "让我们一起来探索", "在开始之前", "废话不多说", "带你一探究竟" | Explain the thing |
+| Fake profundity | "归根结底，...", "真正重要的是", "核心在于", "说到底" | State the mechanism |
+| Dramatic closers | "未来已来", "让我们一起拥抱新时代", "携手共创", "开启属于你的旅程" | Stop after the evidence |
+| Citation laundering | "研究表明", "数据显示", "专家指出", "据统计" | Add the source or remove the claim |
+| Methodology puffery | "全面分析", "系统研究", "多角度剖析" | Name the method, sample, and metric |
+
 ## 5. Two-Pass Workflow & 50-Point Rubric
 
 1. **Read full text first.** Identify the audience, point, and voice.
