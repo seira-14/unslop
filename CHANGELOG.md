@@ -9,6 +9,7 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 - SARIF 2.1.0 output via `--sarif` for prose, UI, and code findings, including rule metadata and code-scanning upload docs in both READMEs.
 - Spanish (`--lang=es`) and Chinese (`--lang=zh`) prose pattern sets with 12 lexical checks each, shared formatting checks, clean and slop tests, and matching reference and paste-prompt sections.
 - UI audit rules for purple-blue gradients inside Tailwind v4 `@theme` blocks, `font-sans` paired with an unloaded Inter font, and decorative `animate-pulse` dots next to static labels.
+- UI audit rule `clickable-div` flags `<div>` elements with click handlers but no `role` or `tabIndex`, nudging toward native buttons or keyboard-accessible controls.
 - `unslop-prompt.md`, a single paste-ready prompt that bundles `SKILL.md` and all four playbooks for use in any chat without installing anything. Both READMEs now link it from the no-terminal callout.
 - Dark hero banner `assets/hero-banner.png` at the top of both READMEs, also used as `assets/social-preview.png`. The animated before-and-after SVG now sits in the `What changes` section.
 - Code audit rule `type-suppression-shortcut` flags TypeScript suppression comments and any-casts; UI playbook adds a no-placebo-controls rule. Both mirrored in `unslop-prompt.md`.

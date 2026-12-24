@@ -68,7 +68,7 @@ python skills/unslop/scripts/unslop_audit.py --lang=es --profile=blog --strict a
 # Audit prose Mandarin (12 klise AI: "在当今快速发展的数字时代", "值得注意的是", dll.)
 python skills/unslop/scripts/unslop_audit.py --lang=zh --profile=blog --strict wenzhang.md
 
-# Audit UI (HTML/CSS/TSX/Vue/Svelte), termasuk gradasi tema Tailwind v4, Inter yang belum dimuat, dan pulse dot dekoratif
+# Audit UI (HTML/CSS/TSX/Vue/Svelte), termasuk gradasi tema Tailwind v4, Inter yang belum dimuat, pulse dot dekoratif, dan div yang bisa diklik tanpa dukungan keyboard
 python skills/unslop/scripts/unslop_audit.py --mode=ui --strict src/
 
 # Audit kode (Python/JS/TS/Go/Rust)

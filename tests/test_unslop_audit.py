@@ -274,6 +274,19 @@ class UnslopAuditTests(unittest.TestCase):
         res_loaded = unslop_audit.audit_ui(Path("page.tsx"), loaded)
         self.assertNotIn("font-sans-inter-unloaded", {f["rule"] for f in res_loaded["findings"]})
 
+    def test_clickable_div_without_role_or_tabindex_flagged(self) -> None:
+        clickable = '<div onClick={() => setOpen(true)} className="cursor-pointer">Open</div>'
+        res = unslop_audit.audit_ui(Path("Menu.jsx"), clickable)
+        self.assertIn("clickable-div", {f["rule"] for f in res["findings"]})
+        self.assertGreaterEqual(res["warnings"], 1)
+
+        accessible = (
+            '<div onClick={() => setOpen(true)} role="button" tabIndex={0}>Open</div>'
+            '<button type="button" onClick={() => setOpen(true)}>Open</button>'
+        )
+        res_accessible = unslop_audit.audit_ui(Path("Menu.jsx"), accessible)
+        self.assertNotIn("clickable-div", {f["rule"] for f in res_accessible["findings"]})
+
     def test_code_slop_flags_silent_except_and_stubs(self) -> None:
         res = unslop_audit.audit_code(Path("sync.py"), SLOP_CODE)
         rules = {f["rule"] for f in res["findings"]}

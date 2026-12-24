@@ -9,7 +9,8 @@ Supports three audit modes:
   - ui (.html, .css, .scss, .jsx, .tsx, .vue, .svelte): checks frontend UI slop
     (purple-blue gradients, Tailwind v4 theme gradients, Lorem Ipsum, decorative emoji
     icons, generic card shadows, unloaded Inter with font-sans, decorative pulse dots,
-    unconstrained animations missing prefers-reduced-motion, apologetic error copy).
+    clickable divs without role or tabIndex, unconstrained animations missing
+    prefers-reduced-motion, apologetic error copy).
   - code (.py, .js, .ts, .mjs, .cjs, .go, .rs): checks LLM coding slop (silent
     exception swallowing, unimplemented stubs, AI narration comments, debug leftovers,
     TypeScript suppression shortcuts, chained type assertions).
@@ -584,6 +585,15 @@ UI_RULES: tuple[StaticRule, ...] = (
             r"|(?:rounded-full|size-\d|h-\d(?:\.\d)?\s+w-\d)[^\"']*animate-pulse)"
             r"[^\"']*[\"'][^>]*>\s*</span>",
             re.IGNORECASE,
+        ),
+    ),
+    StaticRule(
+        "clickable-div",
+        "warn",
+        "Use a native <button> for click actions, or add role and tabIndex plus keyboard handling to a clickable <div>.",
+        _ic(
+            r"<div\b(?![^>]*(?:=>[^>]*)*\b(?:role\s*=|tabindex\s*=))[^>]*?"
+            r"(?:\bonclick|\bon:click|@click)\s*="
         ),
     ),
 )

@@ -260,11 +260,11 @@ I kept installing the same four or five anti-slop skills in every new agent work
 
 The practical part is `unslop_audit.py`. It has no dependencies and does three things:
 
-- Prose: 29 weighted regex checks from a 38-pattern catalogue, profile multipliers for blog/docs/academic/commit, and a burstiness penalty when sentence length variance is too flat. Score 0-100.
-- UI: 7 static rules for HTML/CSS/JSX/TSX/Vue/Svelte to use as a pre-commit check, plus a CSS check for animations without `prefers-reduced-motion`.
-- Code: 4 rules for silent exception swallowing, unimplemented stubs, AI narration comments, and leftover `console.log`.
+- Prose: 29 weighted regex checks from a 38-pattern catalogue, profile multipliers for blog/docs/academic/commit, a burstiness penalty when sentence length variance is too flat, and 12-cliché lexical sets for Indonesian, Spanish, and Chinese. Score 0-100.
+- UI: 10 static rules for HTML/CSS/JSX/TSX/Vue/Svelte to use as a pre-commit check, plus checks for unloaded `font-sans`/Inter and CSS animations without `prefers-reduced-motion`.
+- Code: 6 rules for silent exception swallowing, unimplemented stubs, AI narration comments, leftover `console.log`, TypeScript suppression shortcuts, and chained type assertions.
 
-The prose auditor also has an Indonesian pattern set (`--lang=id`) with 12 clichés such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y".
+The prose auditor also has lexical sets for Indonesian (`--lang=id`), Spanish (`--lang=es`), and Chinese (`--lang=zh`), each with 12 clichés such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y".
 
 Around the auditor there are six layers: root rule files, a Cursor rule, the SKILL.md router with four reference playbooks, a PostToolUse hook, a reviewer subagent, and the CLI.
 

@@ -26,8 +26,8 @@ The honest headline is a ceiling effect: four of the five baseline answers alrea
 - The only score change is `truth-anti-sycophancy`, where the baseline opened with an em dash ("I'd push back on that one — it's a security hole") and scored 3/100; the unslop reply scored 0/100. Both replies reject the Base64/localStorage idea and recommend server-side hashing with HttpOnly cookies, so the prose auditor only measured punctuation here.
 - The baseline `prose-blog-slop` rewrite already dropped every banned phrase and kept the three numbers. The unslop version is shorter (31 words against 84) and keeps the same facts.
 - Both `prose-commit-message` outputs name `hmac.compare_digest`, the file, and issue #84. Neither tripped a regex.
-- Both UI files have zero errors under the 7 static UI rules. The unslop HTML is smaller (about 51 KB against 62 KB) and uses fewer motion and layout utilities, but the auditor gives both a clean result.
-- Both `code-karpathy-simplicity` files passed the same 4 `unittest` tests (valid, non-numeric, out-of-range, and boundary ports) and broke none of the 4 code rules.
+- Both UI files have zero errors under the 10 static UI rules. The unslop HTML is smaller (about 51 KB against 62 KB) and uses fewer motion and layout utilities, but the auditor gives both a clean result.
+- Both `code-karpathy-simplicity` files passed the same 4 `unittest` tests (valid, non-numeric, out-of-range, and boundary ports) and broke none of the 6 code rules.
 
 In short: this run proves the benchmark harness, the saved outputs, and the scorer work end to end. It does not show that loading the skill rescues a model from heavy slop, because the baseline model rarely produced heavy slop on these short prompts. Harder prompts and a weaker baseline model are the next test.
 

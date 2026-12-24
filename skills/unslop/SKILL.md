@@ -74,7 +74,7 @@ Useful options:
 - `python scripts/unslop_audit.py --lang=id --profile=blog artikel.md`: audit Indonesian prose for 12 common AI clichés such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y".
 - `python scripts/unslop_audit.py --lang=es --profile=blog articulo.md`: audit Spanish prose for 12 common AI clichés such as "En la era digital" and "solución integral".
 - `python scripts/unslop_audit.py --lang=zh --profile=blog wenzhang.md`: audit Chinese prose for 12 common AI clichés such as "在当今快速发展的数字时代" and "值得注意的是".
-- `python scripts/unslop_audit.py --mode=ui src/`: scan HTML/CSS/JSX/TSX/Vue/Svelte for UI slop tells (overused defaults, purple gradients, Tailwind v4 theme gradients, unloaded Inter, decorative pulse dots, placeholder text, unguarded animations).
+- `python scripts/unslop_audit.py --mode=ui src/`: scan HTML/CSS/JSX/TSX/Vue/Svelte for UI slop tells (overused defaults, purple gradients, Tailwind v4 theme gradients, unloaded Inter, decorative pulse dots, clickable divs without keyboard affordances, placeholder text, unguarded animations).
 - `python scripts/unslop_audit.py --mode=code src/`: scan Python/JS/TS/Go/Rust for silent exception swallowing, stubs, AI narration comments, debug logs, TypeScript suppression shortcuts, and double assertions.
 - `python scripts/unslop_audit.py --json --strict --github <target>`: machine-readable or GitHub Actions output; exits non-zero if thresholds fail.
 - `python scripts/unslop_audit.py --mode=ui --strict --sarif src/ > unslop-ui.sarif`: emit SARIF 2.1.0 for GitHub code scanning; exits non-zero under `--strict` if thresholds fail.

@@ -62,7 +62,7 @@ Useful options when the CLI is available:
 - `python skills/unslop/scripts/unslop_audit.py --lang=id --profile=blog artikel.md`: audit Indonesian prose for 12 common AI clichés such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y".
 - `python skills/unslop/scripts/unslop_audit.py --lang=es --profile=blog articulo.md`: audit Spanish prose for 12 common AI clichés such as "En la era digital" and "solución integral".
 - `python skills/unslop/scripts/unslop_audit.py --lang=zh --profile=blog wenzhang.md`: audit Chinese prose for 12 common AI clichés such as "在当今快速发展的数字时代" and "值得注意的是".
-- `python skills/unslop/scripts/unslop_audit.py --mode=ui src/`: scan HTML/CSS/JSX/TSX/Vue/Svelte for UI slop tells, Tailwind v4 theme gradients, unloaded Inter, and decorative pulse dots.
+- `python skills/unslop/scripts/unslop_audit.py --mode=ui src/`: scan HTML/CSS/JSX/TSX/Vue/Svelte for UI slop tells, Tailwind v4 theme gradients, unloaded Inter, decorative pulse dots, and clickable divs without keyboard affordances.
 - `python skills/unslop/scripts/unslop_audit.py --mode=code src/`: scan Python/JS/TS/Go/Rust for silent exception swallowing, stubs, AI narration comments, debug logs, TypeScript suppression shortcuts, and double assertions.
 - `python skills/unslop/scripts/unslop_audit.py --json --strict --github <target>`: machine-readable or GitHub Actions output; exits non-zero if thresholds fail.
 - `python skills/unslop/scripts/unslop_audit.py --mode=ui --strict --sarif src/ > unslop-ui.sarif`: emit SARIF 2.1.0 for GitHub code scanning; exits non-zero under `--strict` if thresholds fail.
@@ -313,7 +313,7 @@ Words in UI are navigation, not filler:
 
 ## B5. Review, Audit & Polish Loop
 
-1. **Static slop scan**: Run `python skills/unslop/scripts/unslop_audit.py --mode=ui src/` if the CLI is available, to catch banned defaults, hardcoded slop patterns, purple gradients in Tailwind v4 `@theme` blocks, `font-sans` paired with an unloaded Inter font, decorative `animate-pulse` dots, and missing reduced-motion guards.
+1. **Static slop scan**: Run `python skills/unslop/scripts/unslop_audit.py --mode=ui src/` if the CLI is available, to catch banned defaults, hardcoded slop patterns, purple gradients in Tailwind v4 `@theme` blocks, `font-sans` paired with an unloaded Inter font, decorative `animate-pulse` dots, clickable `div` elements without role and tabIndex, and missing reduced-motion guards.
 2. **Critique pass** (UX & Visual):
    - Is the primary user job clear in 3 seconds?
    - Remove one unnecessary badge, border, divider, or card ("Chanel restraint").
