@@ -2,7 +2,7 @@
 
 Notable changes to `unslop` are recorded here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-24
 
 ### Added
 
@@ -57,4 +57,5 @@ First tagged release.
 - Aligned `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` versions with `SKILL.md`.
 - Corrected the auditor description in docs and docstring: it runs 29 regex checks drawn from the 38-pattern catalogue, not 38 regex checks.
 
+[1.2.0]: https://github.com/seira-14/unslop/releases/tag/v1.2.0
 [1.1.0]: https://github.com/seira-14/unslop/releases/tag/v1.1.0
