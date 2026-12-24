@@ -19,6 +19,7 @@ No plan guarantees a star count. The numbers below are checkpoints for decisions
 What is already live:
 
 - `v1.1.0` release, CI on Python 3.9, 3.11, and 3.13 (green on `348dc83`), and the skills.sh listing.
+- `v1.2.0` release published 2026-12-24 with SARIF export, Spanish and Chinese profiles, and the new UI and code rules (tag `v1.2.0`, commit `0008e0b`).
 - Dark hero banner at the top of both READMEs, `unslop-prompt.md` paste-ready prompt, comparison and FAQ sections.
 - X thread posted 2026-12-16 and one reply under the viral @BenjaminUIX "10 skills that kill AI slop" post (974.1K views; 1 view on our reply at last check).
 - Directory listings: merged into awesome-ai-plugins (#1937, HOL AI Plugin Registry) on 2026-12-16 and awesome-antigravity-plugins (#123) on 2026-12-17. awesome-agent-capabilities #52 is still open. AgentSkillsHub is queued.
