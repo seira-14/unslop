@@ -63,7 +63,7 @@ Apply these structural fixes before word-level cleanup:
 18. **Boldface decoration**: bolding every noun or concept in prose paragraphs.
 19. **Inline-header lists**: `- **Speed:** Speed is faster.` -> merge into plain sentences unless comparing structured options.
 20. **Title Case Headings**: prefer sentence case in docs/blogs unless a house style specifies Title Case.
-21. **Emoji bullets & dividers**: strip decorative `🚀`, `✅`, `💡` used as bullet markers unless status semantics require them.
+21. **Emoji bullets & dividers**: remove decorative `🚀`, `✅`, `💡` used as bullet markers unless status semantics require them.
 22. **Curly quotes**: normalize curly quotes in technical markdown/docs while preserving direct quote delimiters where appropriate.
 23. **Heading restatement**: `## Uptime` followed immediately by *"Uptime is critical."* Delete the restatement.
 
@@ -159,6 +159,6 @@ Pass `--lang=zh` to swap the English lexical checks for 12 Chinese AI clichés. 
 
 ## 6. Failure Modes to Guard Against
 
-- **Over-correction / Voice stripping**: Do not turn expressive human writing into dry corporate telegraphese. Keep slang, humor, intentional fragments, and personal anecdotes.
+- **Over-correction / Voice erasure**: Do not turn expressive human writing into dry corporate telegraphese. Keep slang, humor, intentional fragments, and personal anecdotes.
 - **Slop substitution**: Do not replace an em-dash habit with a parenthetical-aside habit or mechanical short fragments.
 - **Meaning drift**: Compare numbers, qualifiers, and conclusions side-by-side against the source before finishing.

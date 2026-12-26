@@ -15,7 +15,7 @@ metadata:
 
 # Unslop
 
-One skill to strip AI tropes from writing, UI, code, and reasoning.
+One skill to remove AI tropes from writing, UI, code, and reasoning.
 
 Every default LLM habit has a signature: padded prose, purple-gradient SaaS cards, speculative abstractions, sycophantic agreement, and unverified "should work" claims. This skill replaces those defaults with concrete rules, progressive reference playbooks, a post-write hook, a reviewer subagent, and a deterministic audit script.
 

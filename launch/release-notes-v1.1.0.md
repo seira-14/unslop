@@ -1,6 +1,6 @@
 # unslop v1.1.0
 
-First tagged release. `unslop` is one skill that strips AI slop from prose, UI, code, and agent replies, backed by a deterministic Python auditor and five active layers around it.
+First tagged release. `unslop` is one skill that removes AI slop from prose, UI, code, and agent replies, backed by a deterministic Python auditor and five active layers around it.
 
 ## Install
 

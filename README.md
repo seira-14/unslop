@@ -1,12 +1,12 @@
 # unslop
 
-**One unified skill that strips AI slop from writing, UI, code, and agent replies.**
+**One unified skill that removes AI slop from writing, UI, code, and agent replies.**
 
 English | [Bahasa Indonesia](./README.id.md)
 
 [![CI](https://github.com/seira-14/unslop/actions/workflows/ci.yml/badge.svg)](https://github.com/seira-14/unslop/actions/workflows/ci.yml) [![GitHub stars](https://img.shields.io/github/stars/seira-14/unslop?style=flat)](https://github.com/seira-14/unslop/stargazers) [![Latest release](https://img.shields.io/github/v/release/seira-14/unslop?color=156649)](https://github.com/seira-14/unslop/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Agent Skills Standard](https://img.shields.io/badge/agentskills.io-SKILL.md-156649)](https://agentskills.io) [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](skills/unslop/scripts/unslop_audit.py) [![skills.sh](https://skills.sh/b/seira-14/unslop)](https://skills.sh/seira-14/unslop)
 
-![unslop banner: strips AI slop from writing, UI, code, and agent replies](assets/hero-banner.png)
+![unslop banner: removes AI slop from writing, UI, code, and agent replies](assets/hero-banner.png)
 
 ```bash
 npx skills add seira-14/unslop

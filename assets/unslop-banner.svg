@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" width="840" height="360" role="img" aria-labelledby="title desc">
-  <title id="title">Unslop strips AI slop from prose, UI, code, and agent replies</title>
+  <title id="title">Unslop removes AI slop from prose, UI, code, and agent replies</title>
   <desc id="desc">Comparison of default LLM output against unslop output across writing, interface code, Python code, and engineering replies.</desc>
   <style>
     .bg { fill: #faf7f2 }

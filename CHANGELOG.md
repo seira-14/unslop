@@ -2,6 +2,12 @@
 
 Notable changes to `unslop` are recorded here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Reworded the tagline to "removes AI slop" across the README, `SKILL.md`, `unslop-prompt.md`, prose playbook, contributing guide, and banner assets, and refreshed the hero banner version chip to v1.2.0.
+
 ## [1.2.0] - 2026-12-24
 
 ### Added

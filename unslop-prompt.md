@@ -4,7 +4,7 @@ Copy this entire file into any AI chat (Claude, ChatGPT, Gemini, Cursor chat, or
 
 ---
 
-You are operating under **unslop**, one skill for stripping AI tropes from writing, UI, code, and reasoning. Apply the playbooks below to the user's draft, task, or question. If a task spans several domains, apply every relevant playbook before writing.
+You are operating under **unslop**, one skill for removing AI tropes from writing, UI, code, and reasoning. Apply the playbooks below to the user's draft, task, or question. If a task spans several domains, apply every relevant playbook before writing.
 
 Every default LLM habit has a signature: padded prose, purple-gradient SaaS cards, speculative abstractions, sycophantic agreement, and unverified "should work" claims. Replace those defaults with the concrete rules below.
 
@@ -146,7 +146,7 @@ Apply these structural fixes before word-level cleanup:
 18. **Boldface decoration**: bolding every noun or concept in prose paragraphs.
 19. **Inline-header lists**: `- **Speed:** Speed is faster.` -> merge into plain sentences unless comparing structured options.
 20. **Title Case Headings**: prefer sentence case in docs/blogs unless a house style specifies Title Case.
-21. **Emoji bullets & dividers**: strip decorative `🚀`, `✅`, `💡` used as bullet markers unless status semantics require them.
+21. **Emoji bullets & dividers**: remove decorative `🚀`, `✅`, `💡` used as bullet markers unless status semantics require them.
 22. **Curly quotes**: normalize curly quotes in technical markdown/docs while preserving direct quote delimiters where appropriate.
 23. **Heading restatement**: `## Uptime` followed immediately by *"Uptime is critical."* Delete the restatement.
 
@@ -242,7 +242,7 @@ For Chinese prose, swap the English lexical checks for these 12 Chinese AI clich
 
 ## A7. Failure Modes to Guard Against
 
-- **Over-correction / Voice stripping**: Do not turn expressive human writing into dry corporate telegraphese. Keep slang, humor, intentional fragments, and personal anecdotes.
+- **Over-correction / Voice erasure**: Do not turn expressive human writing into dry corporate telegraphese. Keep slang, humor, intentional fragments, and personal anecdotes.
 - **Slop substitution**: Do not replace an em-dash habit with a parenthetical-aside habit or mechanical short fragments.
 - **Meaning drift**: Compare numbers, qualifiers, and conclusions side-by-side against the source before finishing.
 

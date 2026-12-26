@@ -90,7 +90,7 @@ Fill in the pull request template, paste the exact test and audit output you obs
 
 ## Reporting bugs
 
-Open an issue with the input file or snippet, the command you ran, the output you got, and the output you expected. Strip secrets and private text before posting.
+Open an issue with the input file or snippet, the command you ran, the output you got, and the output you expected. Remove secrets and private text before posting.
 
 ## License
 
