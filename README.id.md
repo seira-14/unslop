@@ -83,6 +83,26 @@ python -m unittest discover -s tests -v
 
 Untuk melatih dan menguji model AI Anda sebelum vs sesudah memakai `unslop`, gunakan 5 skenario benchmark di [eval-prompts.json](skills/unslop/assets/eval-prompts.json). Opsi `--lang=id`, `--lang=es`, dan `--lang=zh` mengganti pemeriksaan leksikal Inggris dengan 12 pola klise AI untuk bahasa masing-masing dan tetap menjalankan pemeriksaan format netral bahasa (em-dash, huruf tebal berlebihan, daftar berjudul inline, emoji bullet).
 
+### Periksa hasil penyuntingan terhadap draf asli
+
+```bash
+python skills/unslop/scripts/unslop_audit.py --lang=id --against asli.md --strict revisi.md
+```
+
+Bandingkan satu berkas prose hasil suntingan dengan draf asli. Auditor
+melaporkan angka (beserta satuan umum), kode inline, URL HTTP(S), dan opsi
+CLI yang hilang, termasuk jumlah kemunculannya. Urutan boleh berubah.
+Perubahan jumlah kata negasi diperiksa sesuai `--lang`. Frontmatter, blok
+kode berpagar, dan penomoran daftar tidak diperiksa.
+
+Dengan `--strict`, hilangnya unsur tersebut atau berkurangnya jumlah negasi
+menghasilkan kode keluar `2`, meskipun skor prose lolos. Bertambahnya negasi
+menghasilkan peringatan. Semua format laporan memisahkan temuan perbandingan
+dari skor prose. Pemeriksaan ini bersifat literal; periksa sendiri perubahan
+makna, konversi satuan yang setara, dan fakta lain.
+
+### SARIF untuk pemindaian kode
+
 `--sarif` menghasilkan SARIF 2.1.0 untuk semua mode. Temuan UI dan kode mempertahankan level `error` atau `warning`; temuan prose dipetakan ke `unslop/prose/<pattern>`, dan file yang melewati ambang skor mendapat error `unslop/prose/score-threshold`. Flag `--strict` tetap keluar dengan kode `2` saat target gagal. Berkas SARIF dapat diunggah dengan `github/codeql-action/upload-sarif@v4`.
 
 ## Benchmark

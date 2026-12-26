@@ -18,6 +18,7 @@ Supports three audit modes:
 Usage:
   python unslop_audit.py README.md
   python unslop_audit.py --profile=docs --strict README.md docs/
+  python unslop_audit.py --against original.md --strict revised.md
   python unslop_audit.py --lang=id --strict artikel.md
   python unslop_audit.py --lang=es --strict articulo.md
   python unslop_audit.py --lang=zh --strict article.md
@@ -33,6 +34,7 @@ import json
 import re
 import statistics
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
@@ -671,6 +673,89 @@ def strip_non_prose(text: str) -> str:
     return text
 
 
+# These checks compare surface anchors rather than the meaning of the sentences.
+_REVISION_ARTIFACT = re.compile(
+    r"(?<!`)(?P<ticks>`+)(?!`)(?P<code>[^\n]*?)(?<!`)(?P=ticks)(?!`)"
+    r"|(?P<url>https?://[^\s<>\"'`]+)"
+    r"|(?P<flag>(?<![\w-])(?:--[A-Za-z][\w-]*|-[A-Za-z][A-Za-z0-9]*))",
+)
+_REVISION_NUMBER = re.compile(
+    r"(?<!\w)(?P<number>[+−-]?(?:\d+(?:[.,]\d+)*|\.\d+)(?:[eE][+-]?\d+)?)"
+    r"(?:[ \t]*(?P<unit>%|°[CF]|[kKMGT]i?B|[kKMGT]b|bytes?|B|"
+    r"ns|µs|μs|ms|s|min|h|seconds?|minutes?|hours?|days?|weeks?|months?|years?|"
+    r"mm|cm|km|m|mg|kg|g|mL|ml|L|Hz|kHz|MHz|GHz|W|kW|V|mV|A|mA|"
+    r"USD|EUR|IDR|INR))?(?!\w)"
+)
+_REVISION_NEGATIONS = {
+    "en": _ic(r"\b(?:not|no|never|neither|nor|without|cannot)\b|n['’]t\b"),
+    "id": _ic(r"\b(?:tidak|tak|bukan|belum|jangan|tanpa)\b"),
+    "es": _ic(r"\b(?:no|nunca|jamás|ni|sin|tampoco)\b"),
+    "zh": re.compile(r"不|没|無|无|未|非|勿"),
+}
+
+
+def _revision_anchors(text: str, lang: str) -> tuple[Counter, int]:
+    """Count literal prose anchors, including repeated occurrences."""
+    text = re.sub(r"\A---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|\Z)", "", text)
+    text = re.sub(
+        r"^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^ {0,3}\1[`~]*[ \t]*$|\Z)",
+        "", text, flags=re.MULTILINE,
+    )
+    text = re.sub(r"^ {0,3}\d+[.)][ \t]+", "", text, flags=re.MULTILINE)
+    anchors = Counter()
+
+    def capture_artifact(match: re.Match) -> str:
+        if match.group("code") is not None:
+            kind, value = "inline-code", match.group("code")
+            if value.startswith(" ") and value.endswith(" ") and value.strip():
+                value = value[1:-1]
+        elif match.group("url"):
+            kind, value = "url", match.group("url").rstrip(".,;:!?")
+            # Keep balanced parentheses in URLs while dropping Markdown delimiters.
+            for opening, closing in (("(", ")"), ("[", "]"), ("{", "}")):
+                while value.endswith(closing) and value.count(closing) > value.count(opening):
+                    value = value[:-1]
+            value = value.rstrip(".,;:!?")
+        else:
+            kind, value = "cli-flag", match.group("flag")
+        anchors[kind, value] += 1
+        return " " * len(match.group(0))
+
+    prose = _REVISION_ARTIFACT.sub(capture_artifact, text)
+    for match in _REVISION_NUMBER.finditer(prose):
+        value = match.group("number")
+        if match.group("unit"):
+            value += " " + match.group("unit")
+        anchors["number", value] += 1
+
+    return anchors, len(_REVISION_NEGATIONS[lang].findall(prose))
+
+
+def compare_revisions(original: str, revised: str, lang: str = "en") -> list[dict]:
+    """Return missing anchors and changes in the count of negation markers."""
+    before, before_negations = _revision_anchors(original, lang)
+    after, after_negations = _revision_anchors(revised, lang)
+    findings = []
+    for (kind, value), count in sorted((before - after).items()):
+        findings.append({
+            "rule": f"missing-{kind}",
+            "severity": "error",
+            "excerpt": value,
+            "count": count,
+            "message": f"Missing {kind}: {value!r} ({count} occurrence(s))",
+        })
+    if before_negations != after_negations:
+        change = after_negations - before_negations
+        findings.append({
+            "rule": "negation-count",
+            "severity": "error" if change < 0 else "warn",
+            "excerpt": f"{before_negations} -> {after_negations}",
+            "count": abs(change),
+            "message": f"Negation count changed from {before_negations} to {after_negations}.",
+        })
+    return findings
+
+
 def compute_burstiness_cv(prose: str) -> float:
     """Return coefficient of variation (stdev / mean) of sentence word counts."""
     cleaned = re.sub(r"^#{1,6}\s+.*$", "", prose, flags=re.MULTILINE)
@@ -868,6 +953,7 @@ def run_audit(
     profile: str | None = None,
     max_score: int = 25,
     lang: str = "en",
+    against: Path | None = None,
 ) -> tuple[list[dict], bool]:
     """Run audit across targets and return (results, passed)."""
     files = iter_target_files(targets, mode)
@@ -890,6 +976,13 @@ def run_audit(
             res = audit_prose(f, text, prof, lang=lang)
             if res["score"] > max_score:
                 passed = False
+            if against is not None:
+                findings = compare_revisions(
+                    against.read_text(encoding="utf-8", errors="replace"), text, lang
+                )
+                res["comparison"] = {"original": str(against), "findings": findings}
+                if any(f["severity"] == "error" for f in findings):
+                    passed = False
         results.append(res)
 
     return results, passed
@@ -906,6 +999,10 @@ def print_github_annotations(results: list[dict], max_score: int) -> None:
                 )
             for f in res["findings"][:5]:
                 print(f"::warning file={res['file']},line={f['line']}::[{f['pattern']}] {f['excerpt']}")
+            for f in res.get("comparison", {}).get("findings", []):
+                level = "error" if f["severity"] == "error" else "warning"
+                message = f["message"].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                print(f"::{level} file={res['file']},line=1::[{f['rule']}] {message}")
         else:
             for f in res["findings"]:
                 level = "error" if f["severity"] == "error" else "warning"
@@ -966,6 +1063,17 @@ def build_sarif(results: list[dict], max_score: int, passed: bool) -> dict:
                     location,
                     "prose",
                     {"patternId": finding.get("pattern_id"), "weight": finding.get("weight")},
+                )
+            for finding in res.get("comparison", {}).get("findings", []):
+                add_result(
+                    f"unslop/revision/{finding['rule']}",
+                    f"Revision check: {finding['rule']}",
+                    "error" if finding["severity"] == "error" else "warning",
+                    finding["message"],
+                    {"artifactLocation": {"uri": uri}, "region": {"startLine": 1}},
+                    "revision",
+                    {"excerpt": finding["excerpt"], "count": finding["count"],
+                     "original": res["comparison"]["original"]},
                 )
             if res["score"] > max_score:
                 location = {"artifactLocation": {"uri": uri}, "region": {"startLine": 1}}
@@ -1031,6 +1139,13 @@ def print_human_report(results: list[dict], max_score: int) -> None:
             )
             for f in res["findings"][:8]:
                 print(f"  L{f['line']} [{f['pattern']}] {f['excerpt']}")
+            if "comparison" in res:
+                comparison = res["comparison"]
+                print(f"  [REVISION] against {comparison['original']}")
+                if not comparison["findings"]:
+                    print("    No missing anchors or negation-count changes.")
+                for f in comparison["findings"]:
+                    print(f"    ({f['severity']}) [{f['rule']}] {f['message']}")
         else:
             tag = res["mode"].upper()
             print(f"[{tag}] {res['file']} -> errors={res['errors']}, warnings={res['warnings']}")
@@ -1057,8 +1172,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="Output JSON report")
     parser.add_argument("--sarif", action="store_true", help="Output SARIF 2.1.0 for code scanning")
     parser.add_argument("--github", action="store_true", help="Output GitHub Actions annotations")
-    parser.add_argument("--strict", action="store_true", help="Exit 2 when any file exceeds threshold")
+    parser.add_argument("--against", type=Path, help="Compare one revised prose file against an original")
+    parser.add_argument("--strict", action="store_true", help="Exit 2 on a failed audit or missing revision anchors")
     args = parser.parse_args(argv)
+
+    if args.against is not None:
+        if args.mode not in {"auto", "prose"} or len(args.targets) != 1:
+            parser.error("--against requires exactly one revised prose file")
+        revised = Path(args.targets[0])
+        for path in (args.against, revised):
+            if not path.is_file() or detect_mode(path) != "prose":
+                parser.error(f"--against requires existing prose files: {path}")
 
     try:
         results, passed = run_audit(
@@ -1067,6 +1191,7 @@ def main(argv: list[str] | None = None) -> int:
             profile=args.profile,
             max_score=args.max_score,
             lang=args.lang,
+            against=args.against,
         )
     except FileNotFoundError as exc:
         print(str(exc), file=sys.stderr)
