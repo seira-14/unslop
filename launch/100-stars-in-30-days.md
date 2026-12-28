@@ -90,7 +90,7 @@ Fill this in every Monday during the weekly repo check and at close.
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-17 (baseline) | 1 | 0 | 3 | 14 | github.com | not meaningful yet | X thread, X reply, directory PRs | Blocked on Reddit and Dev.to login |
 | 2026-12-21 | 1 | 0 | 6 | 23 | github.com | 16.7 (n too small) | Quickdraw, profile completion, 2 directory listings merged, issue #10 opened | 1 < 5: pause new channels, rewrite the first README screen, ask 5 target users directly; promotion still blocked pending approval |
-| 2026-12-28 | | | | | | | | |
+| 2026-12-28 | 1 | 0 | 30 | 69 | github.com | 3.3 (n too small) | v1.2.0 release (12-24), issue #11 and external PR #12, tagline and banner refresh, branch ruleset Protect main active | 1 < 12: double down only on the top referrer (github.com), drop the rest; promotion posts still awaiting explicit user approval; directory PR #52 has 0 comments |
 | 2027-01-04 | | | | | | | | |
 | 2027-01-11 | | | | | | | | |
 | 2027-01-15 (close) | | | | | | | | |
