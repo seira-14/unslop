@@ -8,6 +8,10 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 
 - Reworded the tagline to "removes AI slop" across the README, `SKILL.md`, `unslop-prompt.md`, prose playbook, contributing guide, and banner assets, and refreshed the hero banner version chip to v1.2.0.
 
+### Added
+
+- `--against` compares a revised prose file with its original and reports missing numeric quantities, inline code, URLs, CLI flags, and changes in negation count across all report formats. Strict mode fails on missing anchors or a reduced negation count.
+
 ## [1.2.0] - 2026-12-24
 
 ### Added

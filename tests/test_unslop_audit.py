@@ -467,6 +467,111 @@ class UnslopAuditTests(unittest.TestCase):
             self.assertTrue(clean_run["properties"]["passed"])
             self.assertEqual(clean_run["results"], [])
 
+    def test_revision_reports_dropped_anchors(self) -> None:
+        original = "The limit is 2 GB and 2 GB. Use `parse(x)`, https://example.org/a, --dry-run. Do not retry."
+        revised = "The limit is 2 GB and 2 MB. Retry."
+        result = unslop_audit.compare_revisions(original, revised)
+        self.assertEqual(
+            {(f["rule"], f["excerpt"], f["count"]) for f in result},
+            {
+                ("missing-number", "2 GB", 1),
+                ("missing-inline-code", "parse(x)", 1),
+                ("missing-url", "https://example.org/a", 1),
+                ("missing-cli-flag", "--dry-run", 1),
+                ("negation-count", "1 -> 0", 1),
+            },
+        )
+        self.assertTrue(all(f["severity"] == "error" for f in result))
+
+    def test_revision_preserves_anchors_after_reordering(self) -> None:
+        original = "Use `--safe` with -v and 3.5ms. Do not retry. See [docs](https://example.org/a?x=1)."
+        revised = "Never retry. See https://example.org/a?x=1; run -v with 3.5 ms and `--safe`. Added 9 tests."
+        self.assertEqual(unslop_audit.compare_revisions(original, revised), [])
+
+    def test_revision_protects_signs_units_and_code(self) -> None:
+        original = "Use -2.5 kg, 5%, 1,024 MB, and ``a ` b``. See https://example.org/a_(b)."
+        revised = "Use 2.5 kg, 5, 1,024 Mb, and ``a ` c``. See https://example.org/a_(b)."
+        findings = unslop_audit.compare_revisions(original, revised)
+        self.assertEqual({f["excerpt"] for f in findings}, {"-2.5 kg", "5 %", "1,024 MB", "a ` b"})
+
+    def test_revision_negation_count_increase_is_warning(self) -> None:
+        findings = unslop_audit.compare_revisions("The job runs.", "The job doesn't run.")
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["severity"], "warn")
+        self.assertEqual(findings[0]["excerpt"], "0 -> 1")
+
+    def test_revision_negation_markers_follow_language(self) -> None:
+        for lang, original, revised in (
+            ("id", "Sistem tidak berjalan.", "Sistem berjalan."),
+            ("es", "El sistema no funciona.", "El sistema funciona."),
+            ("zh", "系统不会启动。", "系统会启动。"),
+            ("en", "It can’t run.", "It can run."),
+        ):
+            with self.subTest(lang=lang):
+                findings = unslop_audit.compare_revisions(original, revised, lang)
+                self.assertEqual(len(findings), 1)
+                self.assertEqual(findings[0]["rule"], "negation-count")
+                self.assertEqual(findings[0]["severity"], "error")
+
+    def test_revision_ignores_frontmatter_and_fenced_code(self) -> None:
+        original = "---\nversion: 4\n---\n```sh\nrun --limit=5\n```\n~~~\n6 GB\n~~~\nThe job runs."
+        self.assertEqual(unslop_audit.compare_revisions(original, "The job runs."), [])
+
+    def test_cli_revision_reports_and_exit_codes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            original = Path(tmp) / "original.md"
+            revised = Path(tmp) / "revised.md"
+            original.write_text("The job reads 2 GB.", encoding="utf-8")
+            revised.write_text("The job reads data.", encoding="utf-8")
+            base = [sys.executable, str(SCRIPTS_DIR / "unslop_audit.py")]
+
+            def run(*flags):
+                return subprocess.run(base + list(flags) + [str(revised)], capture_output=True, text=True)
+
+            default = run("--json", "--strict")
+            self.assertEqual(default.returncode, 0)
+            self.assertNotIn("comparison", json.loads(default.stdout)["results"][0])
+            flags = ("--against", str(original))
+            report = run(*flags, "--json")
+            self.assertEqual(report.returncode, 0)
+            payload = json.loads(report.stdout)
+            self.assertFalse(payload["passed"])
+            result = payload["results"][0]
+            self.assertEqual(result["score"], json.loads(default.stdout)["results"][0]["score"])
+            self.assertEqual(result["comparison"]["original"], str(original))
+            self.assertEqual(result["comparison"]["findings"][0]["excerpt"], "2 GB")
+            for fmt in ("--json", "--sarif", "--github"):
+                with self.subTest(format=fmt):
+                    proc = run(*flags, "--strict", fmt)
+                    self.assertEqual(proc.returncode, 2, proc.stderr)
+                    self.assertIn("missing-number", proc.stdout)
+                    if fmt == "--sarif":
+                        results = json.loads(proc.stdout)["runs"][0]["results"]
+                        self.assertEqual(results[0]["ruleId"], "unslop/revision/missing-number")
+                    if fmt == "--github":
+                        self.assertIn("::error file=", proc.stdout)
+            self.assertIn("2 GB", run(*flags).stdout)
+            revised.write_text("The job reads 2 GB of data.", encoding="utf-8")
+            self.assertEqual(run(*flags, "--strict").returncode, 0)
+            revised.write_text("The job does not read 2 GB.", encoding="utf-8")
+            warning = run(*flags, "--strict", "--json")
+            self.assertEqual(warning.returncode, 0)
+            self.assertEqual(json.loads(warning.stdout)["results"][0]["comparison"]["findings"][0]["severity"], "warn")
+            self.assertNotEqual(run("--against", str(original.with_name("missing.md"))).returncode, 0)
+
+    def test_cli_revision_rejects_invalid_targets(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            original = Path(tmp) / "original.md"
+            original.write_text("2 GB", encoding="utf-8")
+            revised = Path(tmp) / "revised.py"
+            revised.write_text("x = 2", encoding="utf-8")
+            base = [sys.executable, str(SCRIPTS_DIR / "unslop_audit.py"), "--against", str(original)]
+            for args in ([str(revised)], [str(tmp)], [str(original), str(original)], ["--mode=code", str(original)]):
+                with self.subTest(args=args):
+                    proc = subprocess.run(base + args, capture_output=True, text=True)
+                    self.assertNotEqual(proc.returncode, 0)
+                    self.assertIn("--against", proc.stderr)
+
     def test_post_write_hook_warns_on_slop_without_failing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             slop_file = Path(tmp) / "draft.md"

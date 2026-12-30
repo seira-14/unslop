@@ -271,6 +271,24 @@ Threshold: prose <= 25/100, UI/code errors == 0.
 
 Prose score bands: `0-20` clean, `21-40` mild AI residue, `41-60` obvious slop, `61-100` heavy slop. The default English prose score runs 29 weighted regex checks drawn from the 38-pattern catalogue, applies profile multipliers, and adds 8 points when sentence-length variation (CV) drops below `0.35`. `--lang=id`, `--lang=es`, and `--lang=zh` swap the lexical checks for 12 language-specific clichés and keep the language-neutral formatting checks for em-dashes, bold decoration, inline-header lists, and emoji bullets.
 
+### Check an edited draft against its original
+
+```bash
+python skills/unslop/scripts/unslop_audit.py --against original.md --strict revised.md
+```
+
+Pass one revised prose file and its original. The audit lists missing numeric
+values (with common units), inline code spans, HTTP(S) URLs, and CLI flags.
+It counts repeated anchors and reports a change in negation count using
+`--lang`. Reordering anchors is allowed. Frontmatter, fenced code, and
+ordered-list markers are outside this check.
+
+With `--strict`, missing anchors or a reduced negation count cause exit code
+`2`, even when the prose score passes. An increased negation count produces
+a warning. All report formats include comparison findings, separately from the
+prose score. This is a literal check; review changes to meaning, equivalent
+unit conversions, and facts that do not contain these anchors yourself.
+
 ### SARIF for code scanning
 
 `--sarif` emits SARIF 2.1.0 for every mode. UI and code findings keep their `error` or `warning` level. Prose findings map to `unslop/prose/<pattern>`, and a file over the score threshold adds a `unslop/prose/score-threshold` error. `--strict` still exits `2` when a target fails.
