@@ -25,7 +25,7 @@ Filled from observed README and API data. Update a row when a peer ships somethi
 | Zero-dependency audit CLI for prose, UI, and code | Yes | Dotnet/UI linters exist as separate tools | Add checks when a documented rival rule is missing |
 | Indonesian prose pattern set (`--lang=id`) | Yes, 12 checks | None seen in tracked peers | Promote as the differentiator in Indonesian posts |
 | Paste-ready prompt without install (`unslop-prompt.md`) | Yes | None seen in tracked peers | Keep synced with SKILL.md and references |
-| Terminal demo GIF | No (issue #5) | Many popular rivals show one | High priority: record once the audit output is stable |
+| Terminal demo GIF | Yes (2026-12-31): 20-second `assets/audit-demo.gif` shows a strict 92/100 failure (exit 2) then a 0/100 clean pass (exit 0) after rewrite | Many popular rivals show one | Shipped; issue #5 closed |
 | Benchmark on a second model family | No (issue #7) | Usually one model or none | High priority for credibility |
 | UI rule coverage for Tailwind v4 and Next.js | Yes (2026-12-23): Tailwind v4 `@theme` gradient, unloaded Inter, decorative pulse dot; `clickable-div` added 2026-12-24 | UI specialists go deeper | Shipped in `30857a8`; add checks only when a peer rule fits static regex scope |
 | SARIF export for code scanning | Yes (2026-12-23): `--sarif` emits SARIF 2.1.0 | Rare among peers | Shipped in `30857a8`; CI upload docs in both READMEs |

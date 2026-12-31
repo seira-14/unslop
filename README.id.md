@@ -12,6 +12,8 @@
 npx skills add seira-14/unslop
 ```
 
+![Demo terminal: unslop_audit.py --strict memberi skor 92/100 pada catatan rilis berisi slop dan keluar dengan kode 2, lalu memberi skor 0/100 pada versi tulisan ulang dan keluar dengan kode 0](assets/audit-demo.gif)
+
 **Tidak pakai terminal?** Buka [unslop-prompt.md](unslop-prompt.md), salin seluruh file ke chat AI apa pun, lalu tempel draf atau tugas di bawahnya. Keempat playbook sudah lengkap di dalam satu file itu.
 
 **Sudah terdaftar di:** [awesome-ai-plugins](https://github.com/hashgraph-online/awesome-ai-plugins) dan [awesome-antigravity-plugins](https://github.com/biTQ-m/awesome-antigravity-plugins).

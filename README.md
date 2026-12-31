@@ -12,6 +12,8 @@ English | [Bahasa Indonesia](./README.id.md)
 npx skills add seira-14/unslop
 ```
 
+![Terminal demo: unslop_audit.py --strict scores a slop release note 92/100 and exits with code 2, then scores the rewritten note 0/100 and exits with code 0](assets/audit-demo.gif)
+
 [Try it](#try-it) · [What changes](#what-changes) · [Benchmark](#benchmark) · [Six layers](#six-layers-of-defense) · [Install](#installation) · [Audit CLI](#audit-cli) · [Contributing](#contributing)
 
 **No terminal?** Open [unslop-prompt.md](unslop-prompt.md), copy the whole file into any chat, and paste your draft or task underneath. It bundles the skill and all four playbooks in one paste-ready prompt.
