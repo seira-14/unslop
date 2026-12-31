@@ -93,7 +93,7 @@ PROSE_PATTERNS: tuple[ProsePattern, ...] = (
     ProsePattern(18, "boldface_decoration", re.compile(r"\*\*[^*\n]{1,35}\*\*"), 0.25, {"docs": 0.1}),
     ProsePattern(19, "inline_header_lists", re.compile(r"^\s*[-*]\s*\*\*[A-Z][^*\n]{1,40}\*\*[: ]", re.MULTILINE), 0.7, {"docs": 0.2}),
     ProsePattern(21, "emoji_bullets", re.compile(r"^\s*(?:[-*]\s*)?[\U0001f300-\U0001faff✅❌💡🚀🔥✨]", re.MULTILINE), 1.4),
-    ProsePattern(24, "chatbot_artifacts", _ic(r"\b(great question!?|you['’]?re absolutely right|i hope this helps|happy to help|let me know if you['’]?d like|want me to go deeper)\b"), 2.2),
+    ProsePattern(24, "chatbot_artifacts", _ic(r"\b(great question!?|you['’]?re absolutely right|i hope this helps|happy to help|let me know if you['’]?d like|want me to go deeper|certainly[!,]\s+(?:here(?:'s| is)|below is)|as an ai(?: language model)?)\b"), 2.2),
     ProsePattern(25, "cutoff_disclaimers", _ic(r"\b(as of my (?:last )?(?:training|knowledge)|training cutoff)\b"), 2.0),
     ProsePattern(27, "meta_narration", _ic(r"\b(the rest of this (?:essay|post)|in this section,?\s+we['’]?ll|let me walk you through)\b"), 1.4),
     ProsePattern(29, "hyphenated_spam", _ic(r"\b(cross-functional|data-driven|battle-tested|ai-powered|client-facing|mission-critical|next-generation)\b"), 0.8),

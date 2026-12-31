@@ -151,7 +151,7 @@ Apply these structural fixes before word-level cleanup:
 23. **Heading restatement**: `## Uptime` followed immediately by *"Uptime is critical."* Delete the restatement.
 
 ### Chat & Document Residue (24-29)
-24. **Chatbot artifacts**: *"Great question!"*, *"You're absolutely right!"*, *"I hope this helps!"*, *"Let me know if you want to go deeper!"*.
+24. **Chatbot artifacts**: *"Great question!"*, *"You're absolutely right!"*, *"I hope this helps!"*, *"Let me know if you want to go deeper!"*, *"Certainly! Here's the updated..."*, *"As an AI language model..."*.
 25. **Knowledge-cutoff / hedging disclaimers**: *"As of my training cutoff..."* or speculating on motives from missing data.
 26. **Sycophantic openings**: flattery before answering.
 27. **Document meta-narration**: *"The table below compares..."*, *"In this essay, we will..."*.

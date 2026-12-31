@@ -125,6 +125,15 @@ class UnslopAuditTests(unittest.TestCase):
         self.assertLessEqual(res["score"], 20)
         self.assertEqual(res["verdict"], "clean")
 
+    def test_chatbot_preamble_variants_are_flagged(self) -> None:
+        doc = (
+            "Certainly! Here's the updated README for your project.\n"
+            "As an AI language model, I cannot verify that claim.\n"
+        )
+        res = unslop_audit.audit_prose(Path("reply.md"), doc, "blog")
+        findings = [f for f in res["findings"] if f["pattern"] == "chatbot_artifacts"]
+        self.assertGreaterEqual(len(findings), 2)
+
     def test_indonesian_slop_scores_high(self) -> None:
         res = unslop_audit.audit_prose(Path("artikel.md"), SLOP_PROSE_ID, "blog", lang="id")
         self.assertEqual(res["lang"], "id")

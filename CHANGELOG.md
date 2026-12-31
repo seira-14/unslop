@@ -12,6 +12,10 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 
 - `--against` compares a revised prose file with its original and reports missing numeric quantities, inline code, URLs, CLI flags, and changes in negation count across all report formats. Strict mode fails on missing anchors or a reduced negation count.
 
+### Fixed
+
+- Expanded the `chatbot_artifacts` prose check to flag `Certainly! Here's the updated...` preambles and `As an AI language model...` disclaimers.
+
 ## [1.2.0] - 2026-12-24
 
 ### Added
