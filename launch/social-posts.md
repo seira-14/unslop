@@ -280,7 +280,7 @@ Benchmark (v1.1.0, n=1 per prompt, same model with and without the skill, scored
 
 Honest read: the baseline already passed the lexical audit in 4 of 5 cases, so this is a ceiling effect. The only score change is one em dash in the truth prompt. Saved outputs, prompts, and scorer: `benchmarks/v1.1.0/`
 
-The obvious limitation: regex is easy to fool, and prose patterns exist for English and Indonesian only. The scoring rewards shorter, varied sentences and punishes listed phrases; it does not judge meaning. I would rather label that clearly than claim it detects AI writing.
+The obvious limitation: regex is easy to fool. English has 29 weighted lexical and formatting checks from a 38-pattern catalogue; Indonesian, Spanish, and Chinese each have 12 lexical clichés plus shared formatting checks. The scoring rewards shorter, varied sentences and punishes listed phrases; it does not judge meaning. I would rather label that clearly than claim it detects AI writing.
 
 Install: `npx skills add seira-14/unslop`
 Code and benchmark outputs: https://github.com/seira-14/unslop
