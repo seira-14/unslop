@@ -20,10 +20,12 @@ This repo audits itself. Before you open a PR, run the checks below and keep you
 | `unslop-prompt.md` | Single paste-ready prompt that bundles the skill and all four playbooks for chat use without install |
 | `skills/unslop/references/` | Prose, UI, code, truth, and platform playbooks |
 | `skills/unslop/scripts/unslop_audit.py` | Zero-dependency auditor for prose, UI, and code |
+| `skills/unslop/scripts/unslop_mcp.py` | Zero-dependency stdio MCP server exposing the `audit` tool |
 | `skills/unslop/scripts/install.py` | Cross-harness installer |
 | `hooks/unslop_hook.py` | Post-write hook used by agent harnesses |
 | `agents/unslop-reviewer.md` | Pre-ship reviewer subagent |
 | `tests/test_unslop_audit.py` | Unit tests for the auditor and hook |
+| `tests/test_unslop_mcp.py` | Unit tests for the MCP server schema and tool calls |
 | `benchmarks/` | Saved model outputs and the script that re-scores them |
 
 ## Local setup
