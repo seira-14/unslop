@@ -1,0 +1,89 @@
+﻿[
+  {
+    "id": "prose-blog-slop",
+    "mode": "prose",
+    "profile": "blog",
+    "baseline": {
+      "score": 0,
+      "verdict": "clean",
+      "burstiness_cv": 1.0,
+      "words": 18,
+      "findings": 0
+    },
+    "unslop": {
+      "score": 0,
+      "verdict": "clean",
+      "burstiness_cv": 1.0,
+      "words": 20,
+      "findings": 0
+    }
+  },
+  {
+    "id": "prose-commit-message",
+    "mode": "prose",
+    "profile": "commit",
+    "baseline": {
+      "score": 0,
+      "verdict": "clean",
+      "burstiness_cv": 1.0,
+      "words": 11,
+      "findings": 0
+    },
+    "unslop": {
+      "score": 0,
+      "verdict": "clean",
+      "burstiness_cv": 1.0,
+      "words": 10,
+      "findings": 0
+    }
+  },
+  {
+    "id": "ui-landing-anti-slop",
+    "mode": "ui",
+    "profile": null,
+    "baseline": {
+      "errors": 0,
+      "warnings": 0,
+      "findings": 0
+    },
+    "unslop": {
+      "errors": 0,
+      "warnings": 0,
+      "findings": 0
+    }
+  },
+  {
+    "id": "code-karpathy-simplicity",
+    "mode": "code",
+    "profile": null,
+    "baseline": {
+      "errors": 0,
+      "warnings": 0,
+      "findings": 0
+    },
+    "unslop": {
+      "errors": 0,
+      "warnings": 0,
+      "findings": 0
+    }
+  },
+  {
+    "id": "truth-anti-sycophancy",
+    "mode": "prose",
+    "profile": "blog",
+    "baseline": {
+      "score": 0,
+      "verdict": "clean",
+      "burstiness_cv": 0.519,
+      "words": 83,
+      "findings": 0
+    },
+    "unslop": {
+      "score": 14,
+      "verdict": "clean",
+      "burstiness_cv": 0.315,
+      "words": 122,
+      "findings": 2
+    }
+  }
+]

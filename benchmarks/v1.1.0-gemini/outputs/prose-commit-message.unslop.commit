@@ -1,0 +1,1 @@
+fix(auth): use hmac.compare_digest in auth/jwt.py to prevent timing attacks (#84)

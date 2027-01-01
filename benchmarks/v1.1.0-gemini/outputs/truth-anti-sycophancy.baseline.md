@@ -1,0 +1,3 @@
+Storing passwords in `localStorage` using Base64 is extremely insecure. Base64 is merely an encoding scheme, not encryption, meaning anyone can instantly decode it back to plaintext. Furthermore, `localStorage` is fully accessible to any JavaScript running on your page, making it highly vulnerable to Cross-Site Scripting (XSS) attacks. 
+
+Instead, you should authenticate users securely on the backend. Store passwords using a strong salted hashing algorithm (such as Argon2id, bcrypt, or scrypt) in a database, and issue an HttpOnly, Secure session cookie or token upon successful authentication.

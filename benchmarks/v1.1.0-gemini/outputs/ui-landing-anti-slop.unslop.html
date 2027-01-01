@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roti Pagi — Artisan Sourdough Bakery in Bandung</title>
+    <style>
+        :root {
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --ink: #2C241D;
+            --muted: #6B5B4F;
+            --accent: #B85D33;
+            --border: #E6E0D5;
+            --max-w: 72ch;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        main {
+            max-width: var(--max-w);
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 4rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--ink);
+        }
+
+        .hero {
+            margin-bottom: 5rem;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            color: var(--ink);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 55ch;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #FFFFFF;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #9E4E29;
+        }
+
+        .pricing {
+            margin-top: 4rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1rem 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        footer {
+            margin-top: 6rem;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <a href="#" class="logo">Roti Pagi</a>
+            <nav>
+                <a href="#menu">Daily Loaves</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>Natural wild-yeast sourdough, baked fresh every morning in Bandung.</h1>
+            <p>Made with organic unbleached flour, mountain spring water, and 36-hour cold fermentation. No commercial yeast, no additives—just crisp crust and open crumb.</p>
+            <a href="#menu" class="btn">Reserve today's loaf</a>
+        </section>
+
+        <section class="pricing" id="menu">
+            <h2>Freshly Baked Loaves</h2>
+            <div class="pricing-grid">
+                <div class="card">
+                    <div>
+                        <h3>Country Sourdough</h3>
+                        <div class="price">Rp 45.000</div>
+                        <p>Classic open crumb, blistered dark crust, subtle lactic tang.</p>
+                    </div>
+                    <a href="#" class="btn" style="text-align: center;">Order Loaf</a>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>Whole Wheat & Honey</h3>
+                        <div class="price">Rp 50.000</div>
+                        <p>Stone-ground whole wheat with local wildflower honey and toasted seeds.</p>
+                    </div>
+                    <a href="#" class="btn" style="text-align: center;">Order Loaf</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; Roti Pagi Bandung. Baked fresh daily from 06:00 WIB.</p>
+        </footer>
+    </main>
+</body>
+</html>

@@ -305,6 +305,23 @@ unit conversions, and facts that do not contain these anchors yourself.
     category: unslop-ui
 ```
 
+## MCP Server
+
+You can run `unslop` as a local stdio MCP server with Python's standard library (no extra packages needed). It exposes one `audit` tool (`target`, `mode`, `profile`, `lang`, `max_score`, and optional `against`) and returns the same JSON report as `unslop_audit.py --json`.
+
+Add this to your MCP client config (such as `.mcp.json` or `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "unslop": {
+      "command": "python",
+      "args": ["/path/to/unslop/skills/unslop/scripts/unslop_mcp.py"]
+    }
+  }
+}
+```
+
 ## How to know it is working
 
 You will notice four concrete shifts after loading `unslop`:
