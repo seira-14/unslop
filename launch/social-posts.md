@@ -262,7 +262,7 @@ The practical part is `unslop_audit.py`. It has no dependencies and does three t
 
 - Prose: 29 weighted regex checks from a 38-pattern catalogue, profile multipliers for blog/docs/academic/commit, a burstiness penalty when sentence length variance is too flat, and 12-cliché lexical sets for Indonesian, Spanish, and Chinese. Score 0-100.
 - UI: 10 static rules for HTML/CSS/JSX/TSX/Vue/Svelte to use as a pre-commit check, plus checks for unloaded `font-sans`/Inter and CSS animations without `prefers-reduced-motion`.
-- Code: 6 rules for silent exception swallowing, unimplemented stubs, AI narration comments, leftover `console.log`, TypeScript suppression shortcuts, and chained type assertions.
+- Code: 7 rules for silent exception swallowing, unimplemented stubs, elided code placeholders, AI narration comments, leftover `console.log`, TypeScript suppression shortcuts, and chained type assertions.
 
 The prose auditor also has lexical sets for Indonesian (`--lang=id`), Spanish (`--lang=es`), and Chinese (`--lang=zh`), each with 12 clichés such as "Di era digital yang serba cepat ini" and "Bukan sekadar X, melainkan Y".
 

@@ -12,8 +12,8 @@ Supports three audit modes:
     clickable divs without role or tabIndex, unconstrained animations missing
     prefers-reduced-motion, apologetic error copy).
   - code (.py, .js, .ts, .mjs, .cjs, .go, .rs): checks LLM coding slop (silent
-    exception swallowing, unimplemented stubs, AI narration comments, debug leftovers,
-    TypeScript suppression shortcuts, chained type assertions).
+    exception swallowing, unimplemented stubs, elided code placeholders, AI narration
+    comments, debug leftovers, TypeScript suppression shortcuts, chained type assertions).
 
 Usage:
   python unslop_audit.py README.md
@@ -612,6 +612,18 @@ CODE_RULES: tuple[StaticRule, ...] = (
         "error",
         "Replace placeholder NotImplementedError or TODO-only stubs with working implementation.",
         re.compile(r"\braise\s+NotImplementedError\b|(?:#|//)\s*(?:TODO|FIXME)\s*:?\s*(?:implement|add logic|handle)", re.IGNORECASE),
+    ),
+    StaticRule(
+        "elided-code",
+        "error",
+        "Replace elided code placeholders such as '... existing code ...' with the actual implementation.",
+        re.compile(
+            r"(?im)(?://|#|/\*|\*|<!--)[ \t]*(?:\.{3,}|…)[ \t]*"
+            r"(?:existing|rest of|remaining|unchanged|other|previous|omitted|elided|same|implementation|code)\b"
+            r"|(?://|#|/\*|\*|<!--)[ \t]*"
+            r"(?:rest of (?:the )?(?:code|file|implementation|function|method)|"
+            r"existing code (?:stays|remains|follows|goes here))\b",
+        ),
     ),
     StaticRule(
         "ai-narration-comment",

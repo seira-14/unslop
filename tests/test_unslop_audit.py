@@ -304,6 +304,24 @@ class UnslopAuditTests(unittest.TestCase):
         self.assertIn("ai-narration-comment", rules)
         self.assertEqual(res["errors"], 2)
 
+    def test_code_audit_flags_elided_code_placeholders(self) -> None:
+        elided = (
+            "// ... existing code ...\n"
+            "export function sync() {\n"
+            "  # ... rest of the file ...\n"
+            "  return true;\n"
+            "}\n"
+        )
+        res = unslop_audit.audit_code(Path("sync.ts"), elided)
+        self.assertEqual({f["rule"] for f in res["findings"]}, {"elided-code"})
+        self.assertEqual(res["errors"], 2)
+        self.assertEqual(res["warnings"], 0)
+
+        complete = "export const merged = { ...defaults, ...overrides };\n"
+        res_complete = unslop_audit.audit_code(Path("merge.ts"), complete)
+        self.assertEqual(res_complete["errors"], 0)
+        self.assertEqual(res_complete["warnings"], 0)
+
     def test_clean_code_has_zero_findings(self) -> None:
         res = unslop_audit.audit_code(Path("ports.py"), CLEAN_CODE)
         self.assertEqual(res["errors"], 0)

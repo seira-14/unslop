@@ -10,6 +10,7 @@ Notable changes to `unslop` are recorded here. Versions follow [Semantic Version
 
 ### Added
 
+- Code audit rule `elided-code` flags placeholder comments such as `// ... existing code ...` and `# ... rest of the file ...` that leave generated code unfinished.
 - 20-second terminal demo GIF (`assets/audit-demo.gif`) showing a strict 92/100 failure on a slop release note and a 0/100 clean pass after rewrite, embedded near the top of both READMEs.
 - `--against` compares a revised prose file with its original and reports missing numeric quantities, inline code, URLs, CLI flags, and changes in negation count across all report formats. Strict mode fails on missing anchors or a reduced negation count.
 

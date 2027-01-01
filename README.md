@@ -245,7 +245,7 @@ python skills/unslop/scripts/unslop_audit.py README.md
 # 2. Audit frontend UI files for template slop, Tailwind v4 theme gradients, unloaded Inter, pulse dots, clickable divs, and missing reduced-motion
 python skills/unslop/scripts/unslop_audit.py --mode=ui --strict src/
 
-# 3. Audit Python/JS/TS code for silent except:pass, TODO stubs, AI narration comments, suppression shortcuts, and double assertions
+# 3. Audit Python/JS/TS code for silent except:pass, TODO stubs, elided code placeholders, AI narration comments, suppression shortcuts, and double assertions
 python skills/unslop/scripts/unslop_audit.py --mode=code --strict src/
 
 # 4. Audit Indonesian prose for 12 common AI clichés ("Di era digital yang serba cepat ini", "Bukan sekadar X, melainkan Y")

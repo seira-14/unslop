@@ -129,7 +129,7 @@ Empat dari lima jawaban baseline sudah lolos audit leksikal, jadi hasil ini menu
 
 - Memperbaiki fakta yang salah. Auditor hanya mencocokkan pola permukaan, jadi periksa ulang angka dan klaim sendiri.
 - Menembus detektor AI. Ini alat kejelasan dan review, bukan alat penghindaran detektor.
-- Menulis ulang kode. `--mode=code` menandai pola seperti `except: pass`, tetapi perbaikannya tetap dikerjakan agen.
+- Menulis ulang kode. `--mode=code` menandai pola seperti `except: pass` dan placeholder `... existing code ...`, tetapi perbaikannya tetap dikerjakan agen.
 - Mengubah teks yang sudah bersih. File tanpa temuan mendapat skor 0 dan tidak perlu diedit.
 - Menggantikan selera manusia. Alat ini menangkap kebiasaan umum, bukan semua keputusan desain atau argumen yang lemah.
 
