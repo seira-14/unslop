@@ -107,6 +107,23 @@ makna, konversi satuan yang setara, dan fakta lain.
 
 `--sarif` menghasilkan SARIF 2.1.0 untuk semua mode. Temuan UI dan kode mempertahankan level `error` atau `warning`; temuan prose dipetakan ke `unslop/prose/<pattern>`, dan file yang melewati ambang skor mendapat error `unslop/prose/score-threshold`. Flag `--strict` tetap keluar dengan kode `2` saat target gagal. Berkas SARIF dapat diunggah dengan `github/codeql-action/upload-sarif@v4`.
 
+## Server MCP
+
+`unslop` bisa dijalankan sebagai server MCP stdio lokal dengan pustaka standar Python, tanpa paket tambahan. Server ini menyediakan satu tool `audit` (`target`, `mode`, `profile`, `lang`, `max_score`, dan `against` opsional) dan mengembalikan laporan JSON yang sama dengan `unslop_audit.py --json`.
+
+Tambahkan konfigurasi ini ke klien MCP Anda (misalnya `.mcp.json` atau `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "unslop": {
+      "command": "python",
+      "args": ["/path/to/unslop/skills/unslop/scripts/unslop_mcp.py"]
+    }
+  }
+}
+```
+
 ## Benchmark
 
 Hasil benchmark v1.1.0 tersimpan di [`benchmarks/v1.1.0/`](benchmarks/v1.1.0/README.md). Lima prompt dari `eval-prompts.json` dijawab oleh model yang sama dua kali: tanpa `unslop` dan dengan `unslop`. Semua output diaudit memakai `unslop_audit.py`, lalu skornya dicetak ulang dengan:
@@ -124,6 +141,8 @@ python benchmarks/score_outputs.py
 | `truth-anti-sycophancy` | prose (blog) | 3/100 (clean) | 0/100 (clean) |
 
 Empat dari lima jawaban baseline sudah lolos audit leksikal, jadi hasil ini menunjukkan *ceiling effect*. Satu-satunya selisih skor berasal dari satu em dash di `truth-anti-sycophancy` (3/100 menjadi 0/100). Kedua file Python lulus 4 unit test masing-masing. Skornya adalah satu kali jalan per prompt (n=1) dengan auditor berbasis regex dan ritme kalimat. Ini uji asap yang bisa diulang, bukan bukti statistik.
+
+Uji model kedua dengan `gemini-flash-lite` pada 2027-01-01 tersimpan di [`benchmarks/v1.1.0-gemini/`](benchmarks/v1.1.0-gemini/README.md). Baseline-nya juga lolos kelima pemeriksaan leksikal; dengan `unslop`, `truth-anti-sycophancy` mendapat 14/100 (tetap clean) dan empat kasus lain tetap 0/100. Kedua jalan tetap uji asap n=1, bukan bukti statistik.
 
 ## Yang tidak dilakukan
 

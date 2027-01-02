@@ -14,7 +14,7 @@ npx skills add seira-14/unslop
 
 ![Terminal demo: unslop_audit.py --strict scores a slop release note 92/100 and exits with code 2, then scores the rewritten note 0/100 and exits with code 0](assets/audit-demo.gif)
 
-[Try it](#try-it) · [What changes](#what-changes) · [Benchmark](#benchmark) · [Six layers](#six-layers-of-defense) · [Install](#installation) · [Audit CLI](#audit-cli) · [Contributing](#contributing)
+[Try it](#try-it) · [What changes](#what-changes) · [Benchmark](#benchmark) · [Six layers](#six-layers-of-defense) · [Install](#installation) · [Audit CLI](#audit-cli) · [MCP Server](#mcp-server) · [Contributing](#contributing)
 
 **No terminal?** Open [unslop-prompt.md](unslop-prompt.md), copy the whole file into any chat, and paste your draft or task underneath. It bundles the skill and all four playbooks in one paste-ready prompt.
 
@@ -42,6 +42,7 @@ npx skills add seira-14/unslop
   - [Gemini CLI](#gemini-cli)
   - [OpenCode](#opencode)
 - [Audit CLI](#audit-cli)
+- [MCP Server](#mcp-server)
 - [How to know it is working](#how-to-know-it-is-working)
 - [Evidence and limits](#evidence-and-limits)
 - [What it won't do](#what-it-wont-do)
@@ -133,6 +134,8 @@ Benchmark v1.1.0 sent the five prompts from [eval-prompts.json](skills/unslop/as
 | `truth-anti-sycophancy` | prose (blog) | 3/100 (clean) | 0/100 (clean) |
 
 **Honest read:** four of five baseline answers already passed the lexical audit, so this is a ceiling effect, not a dramatic before-and-after. The one score change is a single em dash in `truth-anti-sycophancy` (3/100 to 0/100). Both Python outputs passed 4 unit tests each. The scorer is a smoke test for listed patterns and sentence rhythm; it does not judge argument quality or design taste.
+
+A second-model check with `gemini-flash-lite` on 2027-01-01 is saved in [`benchmarks/v1.1.0-gemini/`](benchmarks/v1.1.0-gemini/README.md). Its baseline also passed all five lexical checks; with `unslop`, `truth-anti-sycophancy` scored 14/100 (still clean) while the other four stayed 0/100. Both runs are n=1 smoke tests, not statistical evidence.
 
 ## Match your voice
 
